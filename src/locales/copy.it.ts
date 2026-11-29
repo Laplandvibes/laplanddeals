@@ -166,13 +166,13 @@ const it: SectionCopy = {
     h1Italic: 'Auto pronte per l\'inverno',
     h1: 'tariffe partner in tempo reale.',
     sub:
-      "Gomme chiodate, 4x4, chilometraggio libero per inseguire l'aurora. Ritiro in ogni aeroporto della Lapponia, confronti su EconomyBookings.",
+      "Gomme chiodate, 4x4, chilometraggio libero per inseguire l'aurora. Ritiro in ogni aeroporto della Lapponia, confronti su DiscoverCars.",
     seoTitle: 'Offerte autonoleggio Lapponia, Gomme chiodate, 4x4',
     seoDesc:
-      "Tariffe EconomyBookings in tempo reale sull'autonoleggio negli aeroporti di Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka). Gomme chiodate invernali incluse.",
+      "Confronti l'autonoleggio negli aeroporti di Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) su DiscoverCars e veda i prezzi per le Sue date. Gomme chiodate invernali incluse.",
     bottomTitle: 'Ritiro a Helsinki o riconsegna in altra città?',
-    bottomLead: 'EconomyBookings supporta noleggi a senso unico tra la maggior parte degli aeroporti finlandesi.',
-    bottomCta: 'Apri EconomyBookings →',
+    bottomLead: 'Su DiscoverCars sceglie Lei l\'aeroporto di ritiro, anche Helsinki, e nella ricerca può indicare un altro luogo di riconsegna. Un noleggio di sola andata può comportare un supplemento: lo verifichi nell\'offerta prima di prenotare.',
+    bottomCta: 'Apri DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Perché non vendiamo un pacchetto chiuso',
@@ -255,19 +255,10 @@ const it: SectionCopy = {
       "colLarge": "Prima le più grandi"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · verificato il {date}",
-      "title": "Autonoleggio in aeroporto, totali reali",
       "titleGuide": "Quale auto per il Suo viaggio in Lapponia?",
-      "leadPriced": "Prezzo totale di un noleggio di 4 giorni, tasse incluse, negli aeroporti di Rovaniemi, Kittilä o Ivalo. Ogni riga apre la stessa ricerca con le stesse date.",
-      "lead": "Scelga un aeroporto e la classe adatta al Suo viaggio. Ogni riga apre la ricerca di EconomyBookings per quell’aeroporto, dove vede quali auto sono disponibili e quanto costano nelle Sue date.",
-      "window": "Ritiro {from}, riconsegna {to}",
-      "total": "Totale 4 giorni",
-      "priceAt": "Prezzo su EconomyBookings",
-      "operator": "Noleggiatore",
+      "lead": "Scelga l'aeroporto e la classe adatta al Suo viaggio. Il pulsante apre il confronto prezzi di DiscoverCars per quell'aeroporto: inserisca lì le date e vedrà quali auto sono disponibili e quanto costano.",
+      "priceAt": "Prezzo su DiscoverCars",
       "orSimilar": "o simile",
-      "auto": "Automatico",
-      "manual": "Manuale",
-      "cta": "Apri questa ricerca",
       "classNames": [
         "Mini",
         "Economy",
@@ -284,10 +275,8 @@ const it: SectionCopy = {
         "Spazio per sci e attrezzatura",
         "Strade invernali e famiglie"
       ],
-      "colAutoFirst": "Automatici prima",
       "airport": "Aeroporto",
-      "seats": "posti",
-      "days": "giorni"
+      "seats": "posti"
     },
     "activities": {
       "eyebrow": "GetYourGuide · disponibilità in tempo reale",
@@ -318,7 +307,7 @@ const it: SectionCopy = {
       "kicker": "Voli · Hotel · Baite · Auto",
       "h2": "La Lapponia oggi",
       "lead": "Tutto per il viaggio in Lapponia in una sola pagina: i voli più economici da Helsinki, un letto per stanotte, baite in tutta la Lapponia e l’auto a noleggio in aeroporto. Ogni riga apre esattamente quell’offerta.",
-      "note": "I prezzi sono letti dai feed e dalle pagine dei partner e cambiano senza preavviso; la pagina del partner ha l’ultima parola. Foto: Lomarengas. Tariffe e loghi delle compagnie: Travelpayouts. Totali autonoleggio: EconomyBookings."
+      "note": "I prezzi sono letti dai feed e dalle pagine dei partner e cambiano senza preavviso; la pagina del partner ha l’ultima parola. Foto: Lomarengas. Tariffe e loghi delle compagnie: Travelpayouts."
     },
     "list": {
       "sortBy": "Ordina",

@@ -166,13 +166,13 @@ const ptBR: SectionCopy = {
     h1Italic: 'Carros prontos para o inverno',
     h1: 'preços reais do parceiro.',
     sub:
-      'Pneus com cravos, 4x4, autonomia livre para caçar aurora. Retirada em todos os aeroportos da Lapônia, compare no EconomyBookings.',
+      'Pneus com cravos, 4x4, autonomia livre para caçar aurora. Retirada em todos os aeroportos da Lapônia, compare na DiscoverCars.',
     seoTitle: 'Aluguel de carro na Lapônia, Pneus com cravos, 4x4',
     seoDesc:
-      'Preços em tempo real no EconomyBookings para aluguel de carro nos aeroportos de Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka). Pneus com cravos inclusos.',
+      'Compare o aluguel de carro nos aeroportos de Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) na DiscoverCars e veja os preços para as suas datas. Pneus com cravos inclusos.',
     bottomTitle: 'Retirar em Helsinque ou devolver em outro aeroporto?',
-    bottomLead: 'O EconomyBookings aceita aluguel one-way entre a maioria dos aeroportos finlandeses.',
-    bottomCta: 'Abrir o EconomyBookings →',
+    bottomLead: 'Na DiscoverCars você escolhe o aeroporto de retirada, inclusive Helsinque, e na busca pode indicar outro local de devolução. A locação de mão única pode ter taxa de devolução, então confira na oferta antes de reservar.',
+    bottomCta: 'Abrir a DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Por que não vendemos pacote fechado',
@@ -255,19 +255,10 @@ const ptBR: SectionCopy = {
       "colLarge": "Maiores primeiro"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · verificado em {date}",
-      "title": "Aluguel de carro no aeroporto, totais reais",
       "titleGuide": "Qual carro combina com a sua viagem à Lapônia?",
-      "leadPriced": "Preço total de 4 dias de aluguel, impostos incluídos, nos aeroportos de Rovaniemi, Kittilä ou Ivalo. Cada linha abre a mesma busca com as mesmas datas.",
-      "lead": "Escolha um aeroporto e a classe que combina com a sua viagem. Cada linha abre a busca da EconomyBookings para esse aeroporto, onde você vê quais carros estão disponíveis e quanto custam nas suas datas.",
-      "window": "Retirada {from}, devolução {to}",
-      "total": "Total de 4 dias",
-      "priceAt": "Preço na EconomyBookings",
-      "operator": "Locadora",
+      "lead": "Escolha o aeroporto e a classe que combina com a sua viagem. O botão abre a comparação de preços da DiscoverCars para esse aeroporto: informe lá as suas datas e veja quais carros estão disponíveis e quanto custam.",
+      "priceAt": "Preço na DiscoverCars",
       "orSimilar": "ou similar",
-      "auto": "Automático",
-      "manual": "Manual",
-      "cta": "Abrir esta busca",
       "classNames": [
         "Mini",
         "Economy",
@@ -284,10 +275,8 @@ const ptBR: SectionCopy = {
         "Espaço para esquis e equipamento",
         "Estradas de inverno e famílias"
       ],
-      "colAutoFirst": "Automáticos primeiro",
       "airport": "Aeroporto",
-      "seats": "lugares",
-      "days": "dias"
+      "seats": "lugares"
     },
     "activities": {
       "eyebrow": "GetYourGuide · disponibilidade ao vivo",
@@ -318,7 +307,7 @@ const ptBR: SectionCopy = {
       "kicker": "Voos · Hotéis · Cabanas · Carros",
       "h2": "Lapônia hoje",
       "lead": "Tudo para a sua viagem à Lapônia em uma só página: os voos mais baratos saindo de Helsinque, uma cama para hoje à noite, cabanas em toda a Lapônia e carro alugado no aeroporto. Cada linha abre exatamente essa oferta.",
-      "note": "Os preços são lidos dos feeds e páginas dos parceiros e mudam sem aviso; a página do parceiro tem a palavra final. Fotos: Lomarengas. Tarifas e marcas das companhias: Travelpayouts. Totais de carros: EconomyBookings."
+      "note": "Os preços são lidos dos feeds e páginas dos parceiros e mudam sem aviso; a página do parceiro tem a palavra final. Fotos: Lomarengas. Tarifas e marcas das companhias: Travelpayouts."
     },
     "list": {
       "sortBy": "Ordenar",

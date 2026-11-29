@@ -166,13 +166,13 @@ const fr: SectionCopy = {
     h1Italic: 'Voitures prêtes pour l\'hiver',
     h1: 'tarifs partenaires en direct.',
     sub:
-      "Pneus cloutés, 4x4, kilométrage libre pour chasser les aurores. Prise en charge dans tous les aéroports de Laponie, comparez sur EconomyBookings.",
+      "Pneus cloutés, 4x4, kilométrage libre pour chasser les aurores. Prise en charge dans tous les aéroports de Laponie, comparez sur DiscoverCars.",
     seoTitle: 'Location voiture Laponie, Pneus cloutés, 4x4, aéroport',
     seoDesc:
-      'Tarifs EconomyBookings en direct sur la location de voitures aux aéroports de Rovaniemi, Kittilä, Ivalo et Kuusamo (Ruka). Pneus cloutés inclus.',
+      'Comparez la location de voitures aux aéroports de Rovaniemi, Kittilä, Ivalo et Kuusamo (Ruka) sur DiscoverCars et voyez les prix pour vos dates. Pneus cloutés inclus.',
     bottomTitle: 'Prise en charge à Helsinki ou retour en aller simple ?',
-    bottomLead: 'EconomyBookings prend en charge les locations en aller simple entre la plupart des aéroports finlandais.',
-    bottomCta: 'Ouvrir EconomyBookings →',
+    bottomLead: 'Sur DiscoverCars, vous choisissez vous-même l\'aéroport de prise en charge, Helsinki compris, et vous pouvez indiquer un autre lieu de restitution dans la recherche. Une location en aller simple peut entraîner des frais d\'abandon : vérifiez-les dans l\'offre avant de réserver.',
+    bottomCta: 'Ouvrir DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Pourquoi nous ne vendons pas de forfait tout compris',
@@ -255,19 +255,10 @@ const fr: SectionCopy = {
       "colLarge": "Les plus grands d’abord"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · vérifié le {date}",
-      "title": "Location de voiture à l’aéroport, vrais totaux",
       "titleGuide": "Quelle voiture pour votre voyage en Laponie ?",
-      "leadPriced": "Prix total d’une location de 4 jours, taxes comprises, aux aéroports de Rovaniemi, Kittilä ou Ivalo. Chaque ligne ouvre la même recherche aux mêmes dates.",
-      "lead": "Choisissez un aéroport et la catégorie adaptée à votre voyage. Chaque ligne ouvre la recherche EconomyBookings pour cet aéroport, où vous voyez les voitures disponibles et leur prix pour vos dates.",
-      "window": "Prise en charge {from}, retour {to}",
-      "total": "Total 4 jours",
-      "priceAt": "Prix sur EconomyBookings",
-      "operator": "Loueur",
+      "lead": "Choisissez votre aéroport et la catégorie adaptée à votre voyage. Le bouton ouvre le comparateur DiscoverCars de cet aéroport : saisissez-y vos dates pour voir les voitures disponibles et leur prix.",
+      "priceAt": "Prix sur DiscoverCars",
       "orSimilar": "ou similaire",
-      "auto": "Automatique",
-      "manual": "Manuelle",
-      "cta": "Ouvrir cette recherche",
       "classNames": [
         "Mini",
         "Économique",
@@ -284,10 +275,8 @@ const fr: SectionCopy = {
         "De la place pour les skis",
         "Routes d'hiver et familles"
       ],
-      "colAutoFirst": "Automatiques d’abord",
       "airport": "Aéroport",
-      "seats": "places",
-      "days": "jours"
+      "seats": "places"
     },
     "activities": {
       "eyebrow": "GetYourGuide · disponibilité en direct",
@@ -318,7 +307,7 @@ const fr: SectionCopy = {
       "kicker": "Vols · Hôtels · Chalets · Voitures",
       "h2": "La Laponie aujourd’hui",
       "lead": "Tout votre voyage en Laponie sur une seule page : les vols les moins chers au départ d’Helsinki, un lit pour ce soir, des chalets dans toute la Laponie et une voiture à l’aéroport. Chaque ligne ouvre exactement cette offre.",
-      "note": "Les prix sont lus dans les flux et pages des partenaires et changent sans préavis ; la page du partenaire a le dernier mot. Photos : Lomarengas. Tarifs et logos des compagnies : Travelpayouts. Totaux de location : EconomyBookings."
+      "note": "Les prix sont lus dans les flux et pages des partenaires et changent sans préavis ; la page du partenaire a le dernier mot. Photos : Lomarengas. Tarifs et logos des compagnies : Travelpayouts."
     },
     "list": {
       "sortBy": "Trier",

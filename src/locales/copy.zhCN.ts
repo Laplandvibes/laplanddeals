@@ -166,13 +166,13 @@ const zhCN: SectionCopy = {
     h1Italic: '冬季准备就绪的车辆',
     h1: '合作伙伴的实时价格。',
     sub:
-      '钉胎、四驱、可自由追逐极光的里程。所有拉普兰机场均可取车，在 EconomyBookings 上比价。',
+      '钉胎、四驱、可自由追逐极光的里程。所有拉普兰机场均可取车，在 DiscoverCars 上比价。',
     seoTitle: '拉普兰租车优惠，钉胎、4WD、机场取车',
     seoDesc:
-      'EconomyBookings 上在罗瓦涅米、基蒂莱、伊瓦洛和库萨莫（鲁卡）机场租车的实时价格。冬季驾驶专用钉胎。钉胎合法使用期为 11 月 1 日 – 3 月 31 日（可延长）。',
+      '在 DiscoverCars 上比较罗瓦涅米、基蒂莱、伊瓦洛和库萨莫（鲁卡）机场的租车，查看您所选日期的价格。冬季驾驶专用钉胎。钉胎合法使用期为 11 月 1 日 – 3 月 31 日（可延长）。',
     bottomTitle: '赫尔辛基取车或异地还车？',
-    bottomLead: 'EconomyBookings 支持大多数芬兰机场之间的单程租车。',
-    bottomCta: '打开 EconomyBookings →',
+    bottomLead: '在 DiscoverCars 上可自行选择取车机场（包括赫尔辛基），并可在搜索中设置不同的还车地点。异地还车可能产生还车费，预订前请在报价中确认。',
+    bottomCta: '打开 DiscoverCars →',
   },
   packagesPage: {
     introTitle: '我们为什么不卖打包好的套餐',
@@ -255,19 +255,10 @@ const zhCN: SectionCopy = {
       "colLarge": "从大到小"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · 核对于 {date}",
-      "title": "机场租车，真实总价",
       "titleGuide": "哪款车适合您的拉普兰之旅？",
-      "leadPriced": "在罗瓦涅米、基蒂莱或伊瓦洛机场租车4天的含税总价。打开任意一行即可以相同日期打开相同搜索。",
-      "lead": "选择机场和适合行程的车型级别。打开任意一行即可进入该机场的EconomyBookings搜索，查看仍可预订的车辆以及您所选日期的价格。",
-      "window": "取车 {from}，还车 {to}",
-      "total": "4天总价",
-      "priceAt": "价格见EconomyBookings",
-      "operator": "租车行",
+      "lead": "选择机场和适合行程的车型级别。点击按钮会在 DiscoverCars 上打开该机场的价格比较，在那里输入日期即可查看可预订的车辆和价格。",
+      "priceAt": "价格见 DiscoverCars",
       "orSimilar": "或同级",
-      "auto": "自动挡",
-      "manual": "手动挡",
-      "cta": "打开此搜索",
       "classNames": [
         "小型",
         "经济型",
@@ -284,10 +275,8 @@ const zhCN: SectionCopy = {
         "放得下雪板和装备",
         "冬季路况与家庭"
       ],
-      "colAutoFirst": "自动挡优先",
       "airport": "机场",
-      "seats": "座",
-      "days": "天"
+      "seats": "座"
     },
     "activities": {
       "eyebrow": "GetYourGuide · 实时可订",
@@ -318,7 +307,7 @@ const zhCN: SectionCopy = {
       "kicker": "航班 · 酒店 · 木屋 · 租车",
       "h2": "今日拉普兰",
       "lead": "拉普兰之旅所需尽在本页：赫尔辛基出发的最便宜航班、今晚的住处、拉普兰各地的木屋，以及机场租车。打开任意一行即可看到该优惠。",
-      "note": "价格读取自合作伙伴的数据和页面，随时可能变动；以合作伙伴页面为准。照片：Lomarengas。机票价格与航空公司标志：Travelpayouts。租车总价：EconomyBookings。"
+      "note": "价格读取自合作伙伴的数据和页面，随时可能变动；以合作伙伴页面为准。照片：Lomarengas。机票价格与航空公司标志：Travelpayouts。"
     },
     "list": {
       "sortBy": "排序",

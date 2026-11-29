@@ -166,13 +166,13 @@ const fi: SectionCopy = {
     h1Italic: 'Talvivalmiit autot',
     h1: 'kumppanin hinnat suoraan.',
     sub:
-      'Talvirenkaat, 4WD, riittävä matka revontulijahtiin. Nouto jokaiselta Lapin lentokentältä, vertaile EconomyBookingsissa.',
+      'Talvirenkaat, 4WD, riittävä matka revontulijahtiin. Nouto jokaiselta Lapin lentokentältä, vertaile DiscoverCarsissa.',
     seoTitle: 'Lapin autovuokraus: nastarenkaat, neliveto, kenttänouto',
     seoDesc:
-      'EconomyBookingsin senhetkiset hinnat autovuokraukseen Rovaniemen, Kittilän, Ivalon ja Kuusamon (Ruka) lentokentiltä. Talvirenkaat sisältyvät.',
+      'Vertaile autovuokrausta Rovaniemen, Kittilän, Ivalon ja Kuusamon (Ruka) lentoasemilla DiscoverCarsissa ja katso hinnat matkasi päiville. Talvirenkaat sisältyvät.',
     bottomTitle: 'Helsingin nouto vai yksisuuntainen palautus?',
-    bottomLead: 'EconomyBookings tukee yksisuuntaisia vuokrauksia useimpien Suomen lentokenttien välillä.',
-    bottomCta: 'Avaa EconomyBookings →',
+    bottomLead: 'DiscoverCarsissa valitset noutokentän itse, myös Helsinki-Vantaan, ja haussa voit valita palautuksen toiseen paikkaan. Yksisuuntaisesta vuokrauksesta voi tulla palautusmaksu, joten tarkista se tarjouksesta ennen kuin varaat.',
+    bottomCta: 'Avaa DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Miksi emme myy valmista pakettia',
@@ -255,19 +255,10 @@ const fi: SectionCopy = {
       "colLarge": "Suurimmat ensin"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · tarkistettu {date}",
-      "title": "Vuokra-auto lentokentältä, oikeat kokonaishinnat",
       "titleGuide": "Millainen auto sopii Lapin-matkallesi?",
-      "leadPriced": "4 päivän vuokran kokonaishinta veroineen Rovaniemen, Kittilän tai Ivalon lentokentältä. Rivi avaa saman haun samoilla päivillä.",
-      "lead": "Valitse lentoasema ja matkaasi sopiva autoluokka. Rivi avaa kentän haun EconomyBookingsissa, jossa näet, mitkä autot ovat vapaina ja mitä ne maksavat valitsemillasi päivillä.",
-      "window": "Nouto {from}, palautus {to}",
-      "total": "4 pv yhteensä",
-      "priceAt": "Hinta EconomyBookingsissa",
-      "operator": "Vuokraamo",
+      "lead": "Valitse lentoasema ja matkaasi sopiva autoluokka. Painike avaa kentän hintavertailun DiscoverCarsissa: syötä siellä matkasi päivät, niin näet vapaat autot ja niiden hinnat.",
+      "priceAt": "Hinta DiscoverCarsissa",
       "orSimilar": "tai vastaava",
-      "auto": "Automaatti",
-      "manual": "Manuaali",
-      "cta": "Avaa tämä haku",
       "classNames": [
         "Pikkuauto",
         "Economy",
@@ -284,10 +275,8 @@ const fi: SectionCopy = {
         "Tilaa suksille ja varusteille",
         "Talviteille ja perheelle"
       ],
-      "colAutoFirst": "Automaatit ensin",
       "airport": "Lentokenttä",
-      "seats": "paikkaa",
-      "days": "pv"
+      "seats": "paikkaa"
     },
     "activities": {
       "eyebrow": "GetYourGuide · vapaat paikat livenä",
@@ -318,7 +307,7 @@ const fi: SectionCopy = {
       "kicker": "Lennot · hotellit · mökit · autot",
       "h2": "Tänään Lapissa",
       "lead": "Kaikki Lapin matkaan samalla sivulla: halvimmat lennot Helsingistä, yöpaikka tälle yölle, mökit eri puolilla Lappia ja vuokra-auto kentältä. Jokainen rivi avaa juuri sen tarjouksen.",
-      "note": "Hinnat luetaan kumppanien syötteistä ja sivuilta, ja ne muuttuvat ilman varoitusta; kumppanin sivu sanoo viimeisen sanan. Kuvat: Lomarengas. Lentohinnat ja yhtiöiden merkit: Travelpayouts. Autojen kokonaishinnat: EconomyBookings."
+      "note": "Hinnat luetaan kumppanien syötteistä ja sivuilta, ja ne muuttuvat ilman varoitusta; kumppanin sivu sanoo viimeisen sanan. Kuvat: Lomarengas. Lentohinnat ja yhtiöiden merkit: Travelpayouts."
     },
     "list": {
       "sortBy": "Järjestä",

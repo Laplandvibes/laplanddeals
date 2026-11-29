@@ -166,13 +166,13 @@ const ko: SectionCopy = {
     h1Italic: '겨울 준비 완료 차량',
     h1: '파트너의 실시간 가격.',
     sub:
-      '스파이크 타이어, 4WD, 오로라 추격에 필요한 주행 거리. 라플란드 모든 공항에서 픽업, EconomyBookings에서 비교하세요.',
+      '스파이크 타이어, 4WD, 오로라 추격에 필요한 주행 거리. 라플란드 모든 공항에서 픽업, DiscoverCars에서 비교하세요.',
     seoTitle: '라플란드 렌터카 특가, 스파이크 타이어, 4WD, 공항 픽업',
     seoDesc:
-      'EconomyBookings 실시간 가격: 로바니에미, 키틸래, 이발로, 쿠사모(루카) 공항에서의 렌터카. 겨울 운전을 위한 스파이크 타이어 포함.',
+      'DiscoverCars에서 로바니에미, 키틸래, 이발로, 쿠사모(루카) 공항 렌터카를 비교하고 원하는 날짜의 가격을 확인하세요. 겨울 운전을 위한 스파이크 타이어 포함.',
     bottomTitle: '헬싱키 픽업이나 편도 반납을 원하시나요?',
-    bottomLead: 'EconomyBookings는 대부분의 핀란드 공항 간 편도 렌탈을 지원합니다.',
-    bottomCta: 'EconomyBookings 열기 →',
+    bottomLead: 'DiscoverCars에서는 헬싱키를 포함해 픽업 공항을 직접 고르고, 검색에서 다른 반납 장소도 지정할 수 있습니다. 편도 대여에는 반납 수수료가 붙을 수 있으니 예약 전에 조건을 확인하세요.',
+    bottomCta: 'DiscoverCars 열기 →',
   },
   packagesPage: {
     introTitle: '저희가 완성된 패키지를 팔지 않는 이유',
@@ -255,19 +255,10 @@ const ko: SectionCopy = {
       "colLarge": "큰 순"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · 확인일 {date}",
-      "title": "공항 렌터카, 실제 총액",
       "titleGuide": "라플란드 여행에 맞는 차는?",
-      "leadPriced": "로바니에미, 키틸래, 이발로 공항에서 4일 렌트할 때의 세금 포함 총액입니다. 각 줄을 열면 같은 날짜로 같은 검색이 나옵니다.",
-      "lead": "공항과 여행에 맞는 클래스를 고르세요. 각 줄을 열면 해당 공항의 EconomyBookings 검색이 나오고, 이용 가능한 차량과 원하는 날짜의 가격을 확인할 수 있습니다.",
-      "window": "인수 {from}, 반납 {to}",
-      "total": "4일 총액",
-      "priceAt": "가격은 EconomyBookings에서",
-      "operator": "렌터카사",
+      "lead": "공항과 여행에 맞는 클래스를 고르세요. 버튼을 누르면 해당 공항의 DiscoverCars 가격 비교가 열립니다. 그곳에서 날짜를 입력하면 이용 가능한 차량과 가격을 확인할 수 있습니다.",
+      "priceAt": "가격은 DiscoverCars에서",
       "orSimilar": "또는 동급",
-      "auto": "자동",
-      "manual": "수동",
-      "cta": "이 검색 열기",
       "classNames": [
         "미니",
         "이코노미",
@@ -284,10 +275,8 @@ const ko: SectionCopy = {
         "스키와 짐 수납",
         "겨울 도로와 가족"
       ],
-      "colAutoFirst": "자동 우선",
       "airport": "공항",
-      "seats": "인승",
-      "days": "일"
+      "seats": "인승"
     },
     "activities": {
       "eyebrow": "GetYourGuide · 실시간 예약 가능",
@@ -318,7 +307,7 @@ const ko: SectionCopy = {
       "kicker": "항공편 · 호텔 · 통나무집 · 렌터카",
       "h2": "오늘의 라플란드",
       "lead": "라플란드 여행에 필요한 것을 한 페이지에 모았습니다. 헬싱키 출발 최저가 항공편, 오늘 밤 묵을 곳, 라플란드 곳곳의 통나무집, 공항 렌터카까지 있습니다. 각 줄을 열면 해당 상품이 나옵니다.",
-      "note": "가격은 파트너의 피드와 페이지에서 읽어오며 예고 없이 바뀝니다. 최종 가격은 파트너 페이지가 정합니다. 사진: Lomarengas. 항공 요금과 항공사 로고: Travelpayouts. 렌터카 총액: EconomyBookings."
+      "note": "가격은 파트너의 피드와 페이지에서 읽어오며 예고 없이 바뀝니다. 최종 가격은 파트너 페이지가 정합니다. 사진: Lomarengas. 항공 요금과 항공사 로고: Travelpayouts."
     },
     "list": {
       "sortBy": "정렬",

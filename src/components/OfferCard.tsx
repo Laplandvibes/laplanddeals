@@ -19,7 +19,7 @@ const PARTNER_LABEL: Record<Offer['partner'], string> = {
   'lodging':         'Trip.com',
   'trip.com':        'Trip.com',
   'getyourguide':    'GetYourGuide',
-  'economybookings': 'EconomyBookings',
+  'discovercars':    'DiscoverCars',
 };
 
 // The card footer must name the partner the visitor actually lands on ("no hiding",

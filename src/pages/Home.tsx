@@ -29,8 +29,9 @@ import { OFFER_PHOTOS, TILE_PHOTOS, creditItems, isSummerSeason } from '../data/
  * Front page (rebuilt 2026-09-10, "Tänään Lapissa").
  *
  * Every section above the editor's picks is LIVE or DATED data from a partner
- * source — Travelpayouts fares, the Lomarengas feed, captured EconomyBookings
- * totals, the GetYourGuide widget — and each shows when it was checked. The
+ * source — Travelpayouts fares, the Lomarengas feed, the GetYourGuide widget —
+ * and each shows when it was checked; car hire is a class guide that opens
+ * DiscoverCars at the chosen airport (no prices since 29.11.2026). The
  * static "Today's pulse" (seasonal claims that were two months stale on
  * 10 September) and the duplicated card grids (the same 24 cards rendered up
  * to three times, 29 phone screens) are gone. The house ad for the main

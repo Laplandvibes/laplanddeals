@@ -170,13 +170,13 @@ const sv: SectionCopy = {
     h1Italic: 'Vintersäkra bilar',
     h1: 'partnerns priser i realtid.',
     sub:
-      'Dubbdäck, fyrhjulsdrift, räckvidd nog för norrskensjakt. Upphämtning på varje flygplats i Lappland, jämför på EconomyBookings.',
+      'Dubbdäck, fyrhjulsdrift, räckvidd nog för norrskensjakt. Upphämtning på varje flygplats i Lappland, jämför hos DiscoverCars.',
     seoTitle: 'Biluthyrning i Lappland: dubbdäck, fyrhjulsdrift, flygplats',
     seoDesc:
-      'EconomyBookings-priser i realtid på biluthyrning från flygplatserna i Rovaniemi, Kittilä, Ivalo och Kuusamo (Ruka). Dubbdäck ingår för vinterkörning.',
+      'Jämför biluthyrning på flygplatserna i Rovaniemi, Kittilä, Ivalo och Kuusamo (Ruka) hos DiscoverCars och se priserna för dina datum. Dubbdäck ingår för vinterkörning.',
     bottomTitle: 'Upphämtning i Helsingfors eller enkelresa?',
-    bottomLead: 'EconomyBookings stöder enkelresor mellan de flesta finska flygplatser.',
-    bottomCta: 'Öppna EconomyBookings →',
+    bottomLead: 'Hos DiscoverCars väljer du själv upphämtningsflygplats, även Helsingfors, och i sökningen kan du ange en annan återlämningsplats. En enkelresa kan kosta en avgift för återlämning, så kontrollera den i erbjudandet innan du bokar.',
+    bottomCta: 'Öppna DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Varför vi inte säljer ett färdigt paket',
@@ -259,19 +259,10 @@ const sv: SectionCopy = {
       "colLarge": "Största först"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · kontrollerat {date}",
-      "title": "Hyrbil på flygplatsen, riktiga totalpriser",
       "titleGuide": "Vilken bil passar din Lapplandsresa?",
-      "leadPriced": "Totalpris för 4 hyrdagar, skatter inkluderade, på flygplatsen i Rovaniemi, Kittilä eller Ivalo. Varje rad öppnar samma sökning med samma datum.",
-      "lead": "Välj flygplats och den bilklass som passar din resa. Varje rad öppnar sökningen hos EconomyBookings för flygplatsen, där du ser vilka bilar som är lediga och vad de kostar för dina datum.",
-      "window": "Upphämtning {from}, återlämning {to}",
-      "total": "Totalt 4 dagar",
-      "priceAt": "Pris hos EconomyBookings",
-      "operator": "Uthyrare",
+      "lead": "Välj flygplats och den bilklass som passar din resa. Knappen öppnar DiscoverCars prisjämförelse för flygplatsen. Fyll i dina datum där, så ser du vilka bilar som är lediga och vad de kostar.",
+      "priceAt": "Pris hos DiscoverCars",
       "orSimilar": "eller liknande",
-      "auto": "Automat",
-      "manual": "Manuell",
-      "cta": "Öppna denna sökning",
       "classNames": [
         "Minibil",
         "Economy",
@@ -288,10 +279,8 @@ const sv: SectionCopy = {
         "Plats för skidor och packning",
         "Vintervägar och familjer"
       ],
-      "colAutoFirst": "Automat först",
       "airport": "Flygplats",
-      "seats": "platser",
-      "days": "dagar"
+      "seats": "platser"
     },
     "activities": {
       "eyebrow": "GetYourGuide · tillgänglighet i realtid",
@@ -322,7 +311,7 @@ const sv: SectionCopy = {
       "kicker": "Flyg · Hotell · Stugor · Hyrbilar",
       "h2": "Lappland i dag",
       "lead": "Allt för resan till Lappland på en sida: de billigaste flygen från Helsingfors, en säng för i natt, stugor i hela Lappland och hyrbil på flygplatsen. Varje rad öppnar just det erbjudandet.",
-      "note": "Priserna läses från partnernas flöden och sidor och ändras utan förvarning; partnerns sida har sista ordet. Bilder: Lomarengas. Flygpriser och flygbolagens märken: Travelpayouts. Hyrbilstotaler: EconomyBookings."
+      "note": "Priserna läses från partnernas flöden och sidor och ändras utan förvarning; partnerns sida har sista ordet. Bilder: Lomarengas. Flygpriser och flygbolagens märken: Travelpayouts."
     },
     "list": {
       "sortBy": "Sortera",

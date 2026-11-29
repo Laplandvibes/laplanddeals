@@ -8,7 +8,7 @@ import type { Lang } from '../i18n/useLang';
  *
  * IMPORTANT BRAND RULE — NO FAKE PRICES.
  * Every offer here points to a LIVE partner search/category page (the lodging partner,
- * Trip.com, GetYourGuide, EconomyBookings). The partner shows today's actual
+ * Trip.com, GetYourGuide, DiscoverCars). The partner shows today's actual
  * price; we never invent percentages or expiry timers. Curation is ours;
  * pricing is theirs.
  *
@@ -27,7 +27,7 @@ import type { Lang } from '../i18n/useLang';
 
 export type OfferCategory = 'hotels' | 'activities' | 'flights' | 'cars' | 'packages';
 export type OfferFlag = 'last-minute' | 'end-of-season' | 'summer' | 'package' | 'editor-pick';
-export type OfferPartner = 'lodging' | 'trip.com' | 'getyourguide' | 'economybookings';
+export type OfferPartner = 'lodging' | 'trip.com' | 'getyourguide' | 'discovercars';
 
 /** A string translated into every supported site locale. */
 export type Localized = Record<Lang, string>;
@@ -61,11 +61,13 @@ function hotelsUrl(query: string, sid: string, lang: TripLang): string {
   return buildAffiliateHref({ partner: 'hotels', sid, destination: query, lang });
 }
 
+/** Car hire: the DiscoverCars page of the pick-up airport (Vesa 29.11.2026). No dates:
+ *  DiscoverCars takes none in the address, the reader picks them on its page. */
 function carsUrl(pickupIATA: string, sid: string, lang: TripLang): string {
   return buildAffiliateHref({
-    partner: 'cars',
+    partner: 'discovercars',
     sid,
-    query: { pickup_location: pickupIATA },
+    destination: pickupIATA,
     lang,
   });
 }
@@ -910,7 +912,7 @@ const rawOffers = (lang: TripLang): RawOffer[] => {
       nl: 'Spijkerbanden toegestaan van 1 nov t/m 31 mrt (verlengbaar). 4WD aanbevolen. Actieradius voor noorderlichtjachten: de meeste boerderijen en uitkijkpunten binnen 90 min.',
       sv: 'Dubbdäck tillåtna 1 november – 31 mars (kan förlängas). Fyrhjulsdrift rekommenderas. Räckvidd för norrskensjakt, de flesta gårdar och utsiktsplatser inom 90 min.',
     },
-    partner: 'economybookings',
+    partner: 'discovercars',
     href: carsUrl('RVN', 'card_car_rvn', lang),
     flag: 'last-minute',
   },
@@ -959,7 +961,7 @@ const rawOffers = (lang: TripLang): RawOffer[] => {
       nl: 'Levi 15 min, Ylläs 50 min. Winterbanden en kettingen vaak inbegrepen; controleer in december vóór ophalen wat is inbegrepen.',
       sv: 'Levi 15 min, Ylläs 50 min. Vinterdäck och kedjor ingår ofta; kontrollera vad som ingår före upphämtning om det är december.',
     },
-    partner: 'economybookings',
+    partner: 'discovercars',
     href: carsUrl('KTT', 'card_car_ktt', lang),
   },
   {
@@ -1007,7 +1009,7 @@ const rawOffers = (lang: TripLang): RawOffer[] => {
       nl: 'Saariselkä 30 min, Inari 40 min, Noorse grens 2 u. De rustigste wegen van Lapland, hele stukken van de E75 zonder een andere auto te zien.',
       sv: 'Saariselkä 30 min, Inari 40 min, norska gränsen 2 h. De lugnaste vägarna i Lappland, hela sträckor av E75 utan att du ser en enda annan bil.',
     },
-    partner: 'economybookings',
+    partner: 'discovercars',
     href: carsUrl('IVL', 'card_car_ivl', lang),
   },
 

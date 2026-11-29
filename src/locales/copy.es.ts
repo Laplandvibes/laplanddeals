@@ -166,13 +166,13 @@ const es: SectionCopy = {
     h1Italic: 'Coches listos para el invierno',
     h1: 'precios reales del socio.',
     sub:
-      'Neumáticos con clavos, 4x4, autonomía libre para perseguir auroras. Recogida en todos los aeropuertos de Laponia, compare en EconomyBookings.',
+      'Neumáticos con clavos, 4x4, autonomía libre para perseguir auroras. Recogida en todos los aeropuertos de Laponia, compare en DiscoverCars.',
     seoTitle: 'Alquiler de coches en Laponia, Neumáticos con clavos, 4x4',
     seoDesc:
-      'Precios en directo de EconomyBookings para alquiler de coches en los aeropuertos de Rovaniemi, Kittilä, Ivalo y Kuusamo (Ruka). Neumáticos con clavos incluidos.',
+      'Compare el alquiler de coches en los aeropuertos de Rovaniemi, Kittilä, Ivalo y Kuusamo (Ruka) en DiscoverCars y vea los precios para sus fechas. Neumáticos con clavos incluidos.',
     bottomTitle: '¿Recogida en Helsinki o devolución en otro lugar?',
-    bottomLead: 'EconomyBookings admite alquileres de una sola dirección entre la mayoría de aeropuertos finlandeses.',
-    bottomCta: 'Abrir EconomyBookings →',
+    bottomLead: 'En DiscoverCars usted elige el aeropuerto de recogida, también Helsinki, y en la búsqueda puede indicar otro lugar de devolución. Un alquiler de solo ida puede tener un cargo por devolución. Compruébelo en la oferta antes de reservar.',
+    bottomCta: 'Abrir DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Por qué no vendemos un paquete cerrado',
@@ -255,19 +255,10 @@ const es: SectionCopy = {
       "colLarge": "Más grandes primero"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · comprobado el {date}",
-      "title": "Coche de alquiler en el aeropuerto, totales reales",
       "titleGuide": "¿Qué coche le conviene para su viaje a Laponia?",
-      "leadPriced": "Precio total de un alquiler de 4 días, impuestos incluidos, en los aeropuertos de Rovaniemi, Kittilä o Ivalo. Cada fila abre la misma búsqueda con las mismas fechas.",
-      "lead": "Elija un aeropuerto y la clase que mejor se adapte a su viaje. Cada fila abre la búsqueda de EconomyBookings para ese aeropuerto, donde verá qué coches quedan disponibles y cuánto cuestan en sus fechas.",
-      "window": "Recogida {from}, devolución {to}",
-      "total": "Total 4 días",
-      "priceAt": "Precio en EconomyBookings",
-      "operator": "Operador",
+      "lead": "Elija su aeropuerto y la clase que mejor se adapte a su viaje. El botón abre el comparador de DiscoverCars para ese aeropuerto: introduzca allí sus fechas y verá qué coches quedan disponibles y cuánto cuestan.",
+      "priceAt": "Precio en DiscoverCars",
       "orSimilar": "o similar",
-      "auto": "Automático",
-      "manual": "Manual",
-      "cta": "Abrir esta búsqueda",
       "classNames": [
         "Mini",
         "Economy",
@@ -284,10 +275,8 @@ const es: SectionCopy = {
         "Espacio para esquís y equipo",
         "Carreteras invernales y familias"
       ],
-      "colAutoFirst": "Automáticos primero",
       "airport": "Aeropuerto",
-      "seats": "plazas",
-      "days": "días"
+      "seats": "plazas"
     },
     "activities": {
       "eyebrow": "GetYourGuide · disponibilidad en vivo",
@@ -318,7 +307,7 @@ const es: SectionCopy = {
       "kicker": "Vuelos · Hoteles · Cabañas · Coches",
       "h2": "Laponia hoy",
       "lead": "Todo para su viaje a Laponia en una sola página: los vuelos más baratos desde Helsinki, una cama para esta noche, cabañas en toda Laponia y coche de alquiler en el aeropuerto. Cada fila abre exactamente esa oferta.",
-      "note": "Los precios se leen de los feeds y páginas de los socios y cambian sin aviso; la página del socio tiene la última palabra. Fotos: Lomarengas. Tarifas y marcas de aerolíneas: Travelpayouts. Totales de coches: EconomyBookings."
+      "note": "Los precios se leen de los feeds y páginas de los socios y cambian sin aviso; la página del socio tiene la última palabra. Fotos: Lomarengas. Tarifas y marcas de aerolíneas: Travelpayouts."
     },
     "list": {
       "sortBy": "Ordenar",

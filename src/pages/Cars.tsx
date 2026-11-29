@@ -46,7 +46,7 @@ export default function Cars() {
       </section>
 
       <LiveSheet intro={false}>
-        <LiveCars limit={6} kicker />
+        <LiveCars limit={6} />
       </LiveSheet>
 
       <section className="relative py-16 sm:py-24">
@@ -65,13 +65,11 @@ export default function Cars() {
             {c.bottomLead}
           </p>
           <AffiliateCTA
-            partner="cars"
+            partner="discovercars"
             sid="cars_pillar_browse_all"
             // 🔴 destination=IATA on pakollinen: ilman sitä klikki putoaa
-            // EconomyBookingsin etusivulle TYHJÄLLÄ noutokentällä (EB pudottaa
-            // kaikki queryt ilman plc:tä — Worker mappaa RVN→plc 61909).
-            // RVN = Rovaniemi, verkoston oletusnoutopiste (vrt. offers.ts
-            // pickup_location). Lisätty 2026-08-14.
+            // DiscoverCarsin etusivulle. RVN = Rovaniemi, verkoston
+            // oletusnoutopiste (vrt. offers.ts). DiscoverCarsille 29.11.2026.
             destination="RVN"
             className="inline-flex items-center gap-2 bg-vibe-pink hover:bg-vibe-pink-2 text-ivory font-bold uppercase tracking-[0.1em] text-[13px] px-7 py-4 rounded-full no-underline"
           >

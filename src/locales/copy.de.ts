@@ -166,13 +166,13 @@ const de: SectionCopy = {
     h1Italic: 'Winterfeste Mietwagen',
     h1: 'Live-Partnerpreise.',
     sub:
-      'Spikereifen, 4WD, ausreichende Reichweite für die Polarlichtjagd. Abholung an jedem Lappland-Flughafen, vergleichen Sie auf EconomyBookings.',
+      'Spikereifen, 4WD, ausreichende Reichweite für die Polarlichtjagd. Abholung an jedem Lappland-Flughafen, vergleichen Sie bei DiscoverCars.',
     seoTitle: 'Lappland-Mietwagen: Spikereifen, 4WD, Flughafenabholung',
     seoDesc:
-      'EconomyBookings Live-Preise für Mietwagen an den Flughäfen Rovaniemi, Kittilä, Ivalo und Kuusamo (Ruka). Spikereifen für die Winterfahrt inklusive.',
+      'Mietwagen an den Flughäfen Rovaniemi, Kittilä, Ivalo und Kuusamo (Ruka) bei DiscoverCars vergleichen, mit den Preisen für Ihre Reisedaten. Spikereifen für die Winterfahrt inklusive.',
     bottomTitle: 'Abholung in Helsinki oder Einwegmiete?',
-    bottomLead: 'EconomyBookings unterstützt Einwegmieten zwischen den meisten finnischen Flughäfen.',
-    bottomCta: 'EconomyBookings öffnen →',
+    bottomLead: 'Bei DiscoverCars wählen Sie den Abholflughafen selbst, auch Helsinki, und können in der Suche einen anderen Rückgabeort angeben. Für eine Einwegmiete kann eine Rückführungsgebühr anfallen. Prüfen Sie sie im Angebot, bevor Sie buchen.',
+    bottomCta: 'DiscoverCars öffnen →',
   },
   packagesPage: {
     introTitle: 'Warum wir kein fertiges Paket verkaufen',
@@ -255,19 +255,10 @@ const de: SectionCopy = {
       "colLarge": "Größte zuerst"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · geprüft {date}",
-      "title": "Mietwagen am Flughafen, echte Gesamtpreise",
       "titleGuide": "Welches Auto passt zu Ihrer Lapplandreise?",
-      "leadPriced": "Gesamtpreis für 4 Miettage inklusive Steuern am Flughafen Rovaniemi, Kittilä oder Ivalo. Jede Zeile öffnet dieselbe Suche mit denselben Daten.",
-      "lead": "Wählen Sie einen Flughafen und die Klasse, die zu Ihrer Reise passt. Jede Zeile öffnet die Suche bei EconomyBookings für diesen Flughafen. Dort sehen Sie, welche Autos frei sind und was sie zu Ihren Terminen kosten.",
-      "window": "Abholung {from}, Rückgabe {to}",
-      "total": "Gesamt 4 Tage",
-      "priceAt": "Preis bei EconomyBookings",
-      "operator": "Vermieter",
+      "lead": "Wählen Sie Ihren Flughafen und die Klasse, die zu Ihrer Reise passt. Ein Klick öffnet den Preisvergleich von DiscoverCars für diesen Flughafen. Dort geben Sie Ihre Reisedaten ein und sehen, welche Autos frei sind und was sie kosten.",
+      "priceAt": "Preis bei DiscoverCars",
       "orSimilar": "oder ähnlich",
-      "auto": "Automatik",
-      "manual": "Schaltgetriebe",
-      "cta": "Diese Suche öffnen",
       "classNames": [
         "Kleinstwagen",
         "Economy",
@@ -284,10 +275,8 @@ const de: SectionCopy = {
         "Platz für Ski und Ausrüstung",
         "Winterstraßen und Familien"
       ],
-      "colAutoFirst": "Automatik zuerst",
       "airport": "Flughafen",
-      "seats": "Sitze",
-      "days": "Tage"
+      "seats": "Sitze"
     },
     "activities": {
       "eyebrow": "GetYourGuide · Verfügbarkeit in Echtzeit",
@@ -318,7 +307,7 @@ const de: SectionCopy = {
       "kicker": "Flüge · Hotels · Hütten · Mietwagen",
       "h2": "Lappland heute",
       "lead": "Alles für die Lappland-Reise auf einer Seite: die günstigsten Flüge ab Helsinki, ein Bett für heute Nacht, Hütten in ganz Lappland und ein Mietwagen am Flughafen. Jede Zeile öffnet genau dieses Angebot.",
-      "note": "Preise werden aus Partner-Feeds und -Seiten gelesen und ändern sich ohne Ankündigung; die Partnerseite hat das letzte Wort. Fotos: Lomarengas. Flugpreise und Airline-Marken: Travelpayouts. Mietwagen-Gesamtpreise: EconomyBookings."
+      "note": "Preise werden aus Partner-Feeds und -Seiten gelesen und ändern sich ohne Ankündigung; die Partnerseite hat das letzte Wort. Fotos: Lomarengas. Flugpreise und Airline-Marken: Travelpayouts."
     },
     "list": {
       "sortBy": "Sortieren",

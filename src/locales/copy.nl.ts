@@ -166,13 +166,13 @@ const nl: SectionCopy = {
     h1Italic: "Winterklare auto's",
     h1: 'live partnerprijzen.',
     sub:
-      "Spijkerbanden, 4x4, vrije actieradius voor noorderlichtjachten. Ophalen op elke Lapland-luchthaven, vergelijk op EconomyBookings.",
+      "Spijkerbanden, 4x4, vrije actieradius voor noorderlichtjachten. Ophalen op elke Lapland-luchthaven, vergelijk op DiscoverCars.",
     seoTitle: 'Lapland-autoverhuur: spijkerbanden, 4x4, luchthaven',
     seoDesc:
-      "Live EconomyBookings-prijzen voor autoverhuur op de luchthavens van Rovaniemi, Kittilä, Ivalo en Kuusamo (Ruka). Spijkerbanden inbegrepen voor winterrijden.",
+      "Vergelijk autohuur op de luchthavens van Rovaniemi, Kittilä, Ivalo en Kuusamo (Ruka) bij DiscoverCars en zie de prijzen voor uw reisdata. Spijkerbanden inbegrepen voor winterrijden.",
     bottomTitle: 'Ophalen in Helsinki of elders inleveren?',
-    bottomLead: 'EconomyBookings ondersteunt huur voor een enkele reis tussen de meeste Finse luchthavens.',
-    bottomCta: 'Open EconomyBookings →',
+    bottomLead: 'Bij DiscoverCars kiest u zelf de ophaalluchthaven, ook Helsinki, en in de zoekopdracht kunt u een andere inleverplaats opgeven. Voor huur voor een enkele reis kunnen inleverkosten gelden. Controleer die in de aanbieding voordat u boekt.',
+    bottomCta: 'Open DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Waarom wij geen kant-en-klaar pakket verkopen',
@@ -255,19 +255,10 @@ const nl: SectionCopy = {
       "colLarge": "Grootste eerst"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · gecontroleerd op {date}",
-      "title": "Huurauto op de luchthaven, echte totaalprijzen",
       "titleGuide": "Welke auto past bij uw Laplandreis?",
-      "leadPriced": "Totaalprijs voor 4 huurdagen, inclusief belastingen, op de luchthaven van Rovaniemi, Kittilä of Ivalo. Elke rij opent dezelfde zoekopdracht met dezelfde data.",
-      "lead": "Kies een luchthaven en de klasse die bij uw reis past. Elke rij opent de zoekopdracht bij EconomyBookings voor die luchthaven, waar u ziet welke auto’s beschikbaar zijn en wat ze op uw data kosten.",
-      "window": "Ophalen {from}, inleveren {to}",
-      "total": "Totaal 4 dagen",
-      "priceAt": "Prijs bij EconomyBookings",
-      "operator": "Verhuurder",
+      "lead": "Kies uw luchthaven en de klasse die bij uw reis past. De knop opent de prijsvergelijking van DiscoverCars voor die luchthaven. Vul daar uw reisdata in, dan ziet u welke auto's beschikbaar zijn en wat ze kosten.",
+      "priceAt": "Prijs bij DiscoverCars",
       "orSimilar": "of vergelijkbaar",
-      "auto": "Automaat",
-      "manual": "Handgeschakeld",
-      "cta": "Open deze zoekopdracht",
       "classNames": [
         "Mini",
         "Economy",
@@ -284,10 +275,8 @@ const nl: SectionCopy = {
         "Ruimte voor ski's en spullen",
         "Winterwegen en gezinnen"
       ],
-      "colAutoFirst": "Automaat eerst",
       "airport": "Luchthaven",
-      "seats": "zitplaatsen",
-      "days": "dagen"
+      "seats": "zitplaatsen"
     },
     "activities": {
       "eyebrow": "GetYourGuide · live beschikbaarheid",
@@ -318,7 +307,7 @@ const nl: SectionCopy = {
       "kicker": "Vluchten · Hotels · Hutten · Huurauto’s",
       "h2": "Lapland vandaag",
       "lead": "Alles voor uw reis naar Lapland op één pagina: de goedkoopste vluchten vanaf Helsinki, een bed voor vannacht, hutten in heel Lapland en een huurauto op de luchthaven. Elke rij opent precies dat aanbod.",
-      "note": "Prijzen worden gelezen uit feeds en pagina’s van partners en veranderen zonder bericht; de partnerpagina heeft het laatste woord. Foto’s: Lomarengas. Tarieven en luchtvaartlogo’s: Travelpayouts. Totaalprijzen huurauto: EconomyBookings."
+      "note": "Prijzen worden gelezen uit feeds en pagina’s van partners en veranderen zonder bericht; de partnerpagina heeft het laatste woord. Foto’s: Lomarengas. Tarieven en luchtvaartlogo’s: Travelpayouts."
     },
     "list": {
       "sortBy": "Sorteren",

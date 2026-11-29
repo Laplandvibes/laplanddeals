@@ -166,13 +166,13 @@ const ja: SectionCopy = {
     h1Italic: '冬装備のレンタカー',
     h1: '提携先のリアルタイム価格。',
     sub:
-      'スパイクタイヤ、四輪駆動、オーロラハントに十分な走行距離。ラップランドのすべての空港で受け取り可能です。EconomyBookingsで比較してください。',
+      'スパイクタイヤ、四輪駆動、オーロラハントに十分な走行距離。ラップランドのすべての空港で受け取り可能です。DiscoverCarsで比較してください。',
     seoTitle: 'ラップランドのレンタカーお得情報、スパイクタイヤ、4WD、空港受け取り',
     seoDesc:
-      'EconomyBookingsのロヴァニエミ、キッティラ、イヴァロ、クーサモ（ルカ）各空港発レンタカーのリアルタイム価格。冬季運転に必須のスパイクタイヤも込みです。',
+      'ロヴァニエミ、キッティラ、イヴァロ、クーサモ（ルカ）各空港のレンタカーをDiscoverCarsで比較し、ご希望の日程の料金を確認できます。冬季運転に必須のスパイクタイヤも込みです。',
     bottomTitle: 'ヘルシンキ受け取り、または片道返却ですか？',
-    bottomLead: 'EconomyBookingsはフィンランド国内の主要空港間で片道レンタルにも対応しています。',
-    bottomCta: 'EconomyBookingsを開く →',
+    bottomLead: 'DiscoverCarsでは受け取り空港（ヘルシンキも含む）を自分で選べ、検索で別の返却場所も指定できます。乗り捨てには返却手数料がかかることがあるので、予約前にプランの内容をご確認ください。',
+    bottomCta: 'DiscoverCarsを開く →',
   },
   packagesPage: {
     introTitle: 'なぜ完成品のパッケージを売らないのか',
@@ -255,19 +255,10 @@ const ja: SectionCopy = {
       "colLarge": "大きい順"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · 確認日 {date}",
-      "title": "空港レンタカーの実際の総額",
       "titleGuide": "ラップランドの旅に合う車は？",
-      "leadPriced": "ロヴァニエミ、キッティラ、イヴァロの各空港で借りる4日間レンタルの税込総額です。各行を開くと同じ日程で同じ検索が表示されます。",
-      "lead": "空港と、旅に合うクラスを選んでください。各行を開くとその空港のEconomyBookings検索が表示され、空いている車とご希望の日程での料金を確認できます。",
-      "window": "受取 {from}、返却 {to}",
-      "total": "4日間総額",
-      "priceAt": "料金はEconomyBookingsで",
-      "operator": "レンタル会社",
+      "lead": "空港と、旅に合うクラスを選んでください。ボタンを押すとDiscoverCarsでその空港の料金比較が開きます。そこで日程を入力すると、空いている車と料金を確認できます。",
+      "priceAt": "料金はDiscoverCarsで",
       "orSimilar": "または同等クラス",
-      "auto": "AT",
-      "manual": "MT",
-      "cta": "この検索を開く",
       "classNames": [
         "ミニ",
         "エコノミー",
@@ -284,10 +275,8 @@ const ja: SectionCopy = {
         "スキー板と荷物の積載に",
         "冬道とファミリーに"
       ],
-      "colAutoFirst": "AT優先",
       "airport": "空港",
-      "seats": "席",
-      "days": "日間"
+      "seats": "席"
     },
     "activities": {
       "eyebrow": "GetYourGuide · 空き状況はリアルタイム",
@@ -318,7 +307,7 @@ const ja: SectionCopy = {
       "kicker": "航空券 · ホテル · コテージ · レンタカー",
       "h2": "今日のラップランド",
       "lead": "ラップランド旅行に必要なものをこのページにまとめました。ヘルシンキ発の最安航空券、今夜泊まれる宿、ラップランド各地のコテージ、空港で借りるレンタカーです。各行を開くとそのオファーが表示されます。",
-      "note": "価格はパートナーのフィードやページから読み取ったもので、予告なく変わります。最終的な価格はパートナーのページが決めます。写真：Lomarengas。航空運賃と航空会社のロゴ：Travelpayouts。レンタカー総額：EconomyBookings。"
+      "note": "価格はパートナーのフィードやページから読み取ったもので、予告なく変わります。最終的な価格はパートナーのページが決めます。写真：Lomarengas。航空運賃と航空会社のロゴ：Travelpayouts。"
     },
     "list": {
       "sortBy": "並べ替え",

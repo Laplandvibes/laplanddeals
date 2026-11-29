@@ -166,13 +166,13 @@ const en: SectionCopy = {
     h1Italic: 'Winter-ready cars',
     h1: 'live partner prices.',
     sub:
-      'Studded tyres, 4WD, free aurora-chasing range. Pickup at every Lapland airport, compare on EconomyBookings.',
+      'Studded tyres, 4WD, free aurora-chasing range. Pickup at every Lapland airport, compare on DiscoverCars.',
     seoTitle: 'Lapland Car Hire Deals, Studded Tyres, 4WD, Airport Pickup',
     seoDesc:
-      'Live EconomyBookings prices on car hire from Rovaniemi, Kittilä, Ivalo and Kuusamo (Ruka) airports. Studded tyres included for winter driving.',
+      'Compare car hire at Rovaniemi, Kittilä, Ivalo and Kuusamo (Ruka) airports on DiscoverCars and see the prices for your dates. Studded tyres included for winter driving.',
     bottomTitle: 'Helsinki pickup or one-way drop-off?',
-    bottomLead: 'EconomyBookings supports one-way rentals between most Finnish airports.',
-    bottomCta: 'Open EconomyBookings →',
+    bottomLead: 'On DiscoverCars you choose the pick-up airport yourself, Helsinki included, and can set a different return place in the search. A one-way hire can carry a drop-off fee, so check it in the offer before you book.',
+    bottomCta: 'Open DiscoverCars →',
   },
   packagesPage: {
     introTitle: 'Why we do not sell a sealed package',
@@ -255,19 +255,10 @@ const en: SectionCopy = {
       "colLarge": "Largest first"
     },
     "cars": {
-      "eyebrow": "EconomyBookings · checked {date}",
-      "title": "Airport car hire, real totals",
       "titleGuide": "Which car suits your Lapland trip?",
-      "leadPriced": "Total price for a 4-day hire at Rovaniemi, Kittilä or Ivalo airport, taxes included. Each row opens the same search with the same dates.",
-      "lead": "Pick an airport and the class that fits your trip. Each row opens the EconomyBookings search for that airport, where you see which cars are available and what they cost on your dates.",
-      "window": "Pick-up {from}, return {to}",
-      "total": "4-day total",
-      "priceAt": "Price on EconomyBookings",
-      "operator": "Operator",
+      "lead": "Pick your airport and the class that fits your trip. The button opens the DiscoverCars price comparison for that airport: enter your dates there to see which cars are available and what they cost.",
+      "priceAt": "Price on DiscoverCars",
       "orSimilar": "or similar",
-      "auto": "Automatic",
-      "manual": "Manual",
-      "cta": "Open this search",
       "classNames": [
         "Mini",
         "Economy",
@@ -284,10 +275,8 @@ const en: SectionCopy = {
         "Skis and gear space",
         "Winter roads and families"
       ],
-      "colAutoFirst": "Automatic first",
       "airport": "Airport",
-      "seats": "seats",
-      "days": "days"
+      "seats": "seats"
     },
     "activities": {
       "eyebrow": "GetYourGuide · live availability",
@@ -318,7 +307,7 @@ const en: SectionCopy = {
       "kicker": "Flights · Hotels · Cabins · Car hire",
       "h2": "Lapland today",
       "lead": "Everything for a Lapland trip on one page: the cheapest flights from Helsinki, a bed for tonight, cabins across Lapland and car hire at the airport. Each row opens that exact offer.",
-      "note": "Prices are read from partner feeds and pages and change without notice; the partner’s page has the final word. Photos: Lomarengas. Fares and carrier marks: Travelpayouts. Car totals: EconomyBookings."
+      "note": "Prices are read from partner feeds and pages and change without notice; the partner’s page has the final word. Photos: Lomarengas. Fares and carrier marks: Travelpayouts."
     },
     "list": {
       "sortBy": "Sort",

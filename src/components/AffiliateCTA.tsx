@@ -1,11 +1,12 @@
 import type { ReactNode, AnchorHTMLAttributes } from 'react';
 import { useLang } from '../i18n/useLang';
 import { GYG_WORKER_LANG, gygLocalePath } from '../lib/gyg';
+import { discoverCarsUrl } from '../lib/discoverCars';
 
 /**
- * LaplandVibes affiliate CTA. All CJ-routed clicks (lodging, EconomyBookings)
- * are funnelled through https://go.laplandvibes.com — the Cloudflare Worker
- * handles per-domain CJ Website ID attribution via Referer.
+ * LaplandVibes affiliate CTA. Every partner click (lodging, car hire via
+ * DiscoverCars, activities) is funnelled through https://go.laplandvibes.com:
+ * the Cloudflare Worker tags it with this site (Referer) and the placement (sid).
  *
  * Activities (GetYourGuide) also go through the Worker — see ../lib/gyg.ts,
  * which was migrated back on 2026-08-03. This component kept building direct
@@ -22,7 +23,7 @@ export type AffiliatePartner =
   | 'hotels'
   | 'hotels-seasonal'
   | 'hotels-budget'
-  | 'cars'
+  | 'discovercars'
   | 'activities';
 
 export interface AffiliateCTAProps
@@ -31,11 +32,11 @@ export interface AffiliateCTAProps
   /** Placement tag, e.g. 'hero_cta', 'inline_paragraph', 'card'. snake_case. Max 50 chars. */
   sid: string;
   /**
-   * For hotels/cars: search query passed as `?ss=...`.
+   * For hotels: search query passed as `?ss=...`. For discovercars: the pick-up airport (IATA).
    * For activities: GYG slug appended to the path.
    */
   destination?: string;
-  /** Extra query params (checkin, pickup_date, currency, …). Merged after sid + ss. */
+  /** Extra query params (checkin, currency, …). Merged after sid + ss. Not used for discovercars. */
   query?: Record<string, string>;
   children: ReactNode;
 }
@@ -56,20 +57,6 @@ const HOTELS_LOCALE: Record<_Lang, string> = {
   it: "it_IT",
   nl: "nl_NL",
   sv: "sv_SE",
-};
-const CARS_LANG: Record<_Lang, string> = {
-  en: "en",
-  fi: "fi",
-  de: "de",
-  ja: "ja",
-  es: "es",
-  "pt-BR": "pt",
-  "zh-CN": "zh",
-  ko: "ko",
-  fr: "fr",
-  it: "it",
-  nl: "nl",
-  sv: "sv",
 };
 
 // `lang` is REQUIRED: it decides the hotels locale, and the go/hotels Worker routes
@@ -105,17 +92,16 @@ export function buildAffiliateHref({
     if (query) for (const [k, v] of Object.entries(query)) if (v) params.set(k, v);
     return `${REDIRECT_HOST}/go/activities${path ? `/${path}` : ''}?${params.toString()}`;
   }
-  const params = new URLSearchParams({ sid, ...(query || {}) });
-  // 🔴 cars käyttää pickup_location=IATA, EI ss:ää — ss=IATA valuu EB:n
-  // ?location=-tekstihakuun, jonka EB pudottaa tyhjäksi etusivuksi (3.8.2026).
-  if (destination) {
-    if (partner === "cars") params.set('pickup_location', destination);
-    else params.set('ss', anchorHotelsSs(partner, destination));
+  if (partner === 'discovercars') {
+    // DiscoverCars (Vesa 29.11.2026: every car-rental button): pick-up airport +
+    // DiscoverCars' own page in the page language, no dates (../lib/discoverCars.ts).
+    // EconomyBookings (/go/cars) stays only on social posts.
+    return discoverCarsUrl(destination || query?.pickup_location || 'RVN', lang, sid);
   }
+  const params = new URLSearchParams({ sid, ...(query || {}) });
+  if (destination) params.set('ss', anchorHotelsSs(partner, destination));
   if (partner === "hotels" || partner === "hotels-seasonal" || partner === "hotels-budget") {
     params.set("locale", HOTELS_LOCALE[lang]);
-  } else if (partner === "cars") {
-    params.set("lang", CARS_LANG[lang]);
   }
   return `${REDIRECT_HOST}/go/${partner}?${params.toString()}`;
 }
@@ -145,7 +131,7 @@ export default function AffiliateCTA({
  * Anchor any hotels search to Finnish Lapland. A bare "Lapland"/"Levi"/etc.
  * makes the lodging partner geocode to *Lapland, Indiana, USA* — a real revenue/trust
  * bug (Vesa 2026-07-08). Force ", Finland" onto every hotels query that does
- * not already name the country; leave cars/activities queries untouched.
+ * not already name the country; leave other queries untouched.
  * Callers cannot re-introduce the bug.
  */
 function anchorHotelsSs(partner: string, destination: string): string {
