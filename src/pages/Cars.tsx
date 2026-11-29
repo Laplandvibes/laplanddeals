@@ -68,9 +68,9 @@ export default function Cars() {
             partner="discovercars"
             sid="cars_pillar_browse_all"
             // 🔴 destination=IATA on pakollinen: ilman sitä klikki putoaa
-            // DiscoverCarsin etusivulle. RVN = Rovaniemi, verkoston
-            // oletusnoutopiste (vrt. offers.ts). DiscoverCarsille 29.11.2026.
-            destination="RVN"
+            // DiscoverCarsin etusivulle. HEL, koska osio kysyy Helsingin
+            // noudosta tai yksisuuntaisesta vuokrauksesta (29.11.2026; ennen RVN).
+            destination="HEL"
             className="inline-flex items-center gap-2 bg-vibe-pink hover:bg-vibe-pink-2 text-ivory font-bold uppercase tracking-[0.1em] text-[13px] px-7 py-4 rounded-full no-underline"
           >
             {c.bottomCta}
