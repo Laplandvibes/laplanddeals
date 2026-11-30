@@ -173,7 +173,7 @@ const sv: SectionCopy = {
       'Dubbdäck, fyrhjulsdrift, räckvidd nog för norrskensjakt. Upphämtning på varje flygplats i Lappland, jämför hos DiscoverCars.',
     seoTitle: 'Biluthyrning i Lappland: dubbdäck, fyrhjulsdrift, flygplats',
     seoDesc:
-      'Jämför biluthyrning på flygplatserna i Rovaniemi, Kittilä, Ivalo och Kuusamo (Ruka) hos DiscoverCars och se priserna för dina datum. Dubbdäck ingår för vinterkörning.',
+      'Jämför biluthyrning på flygplatserna i Rovaniemi, Kittilä, Ivalo och Kuusamo (Ruka) hos DiscoverCars och se priserna för dina datum.',
     bottomTitle: 'Upphämtning i Helsingfors eller enkelresa?',
     bottomLead: 'Hos DiscoverCars väljer du själv upphämtningsflygplats, även Helsingfors, och i sökningen kan du ange en annan återlämningsplats. En enkelresa kan kosta en avgift för återlämning, så kontrollera den i erbjudandet innan du bokar.',
     bottomCta: 'Öppna DiscoverCars →',

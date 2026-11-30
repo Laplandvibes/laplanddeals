@@ -169,7 +169,7 @@ const fi: SectionCopy = {
       'Talvirenkaat, 4WD, riittävä matka revontulijahtiin. Nouto jokaiselta Lapin lentokentältä, vertaile DiscoverCarsissa.',
     seoTitle: 'Lapin autovuokraus: nastarenkaat, neliveto, kenttänouto',
     seoDesc:
-      'Vertaile autovuokrausta Rovaniemen, Kittilän, Ivalon ja Kuusamon (Ruka) lentoasemilla DiscoverCarsissa ja katso hinnat matkasi päiville. Talvirenkaat sisältyvät.',
+      'Vertaile autovuokrausta Rovaniemen, Kittilän, Ivalon ja Kuusamon (Ruka) lentoasemilla DiscoverCarsissa ja katso hinnat matkasi päiville.',
     bottomTitle: 'Helsingin nouto vai yksisuuntainen palautus?',
     bottomLead: 'DiscoverCarsissa valitset noutokentän itse, myös Helsinki-Vantaan, ja haussa voit valita palautuksen toiseen paikkaan. Yksisuuntaisesta vuokrauksesta voi tulla palautusmaksu, joten tarkista se tarjouksesta ennen kuin varaat.',
     bottomCta: 'Avaa DiscoverCars →',

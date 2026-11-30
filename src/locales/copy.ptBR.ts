@@ -169,7 +169,7 @@ const ptBR: SectionCopy = {
       'Pneus com cravos, 4x4, autonomia livre para caçar aurora. Retirada em todos os aeroportos da Lapônia, compare na DiscoverCars.',
     seoTitle: 'Aluguel de carro na Lapônia, Pneus com cravos, 4x4',
     seoDesc:
-      'Compare o aluguel de carro nos aeroportos de Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) na DiscoverCars e veja os preços para as suas datas. Pneus com cravos inclusos.',
+      'Compare o aluguel de carro nos aeroportos de Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) na DiscoverCars e veja os preços para as suas datas.',
     bottomTitle: 'Retirar em Helsinque ou devolver em outro aeroporto?',
     bottomLead: 'Na DiscoverCars você escolhe o aeroporto de retirada, inclusive Helsinque, e na busca pode indicar outro local de devolução. A locação de mão única pode ter taxa de devolução, então confira na oferta antes de reservar.',
     bottomCta: 'Abrir a DiscoverCars →',

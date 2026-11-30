@@ -169,7 +169,7 @@ const de: SectionCopy = {
       'Spikereifen, 4WD, ausreichende Reichweite für die Polarlichtjagd. Abholung an jedem Lappland-Flughafen, vergleichen Sie bei DiscoverCars.',
     seoTitle: 'Lappland-Mietwagen: Spikereifen, 4WD, Flughafenabholung',
     seoDesc:
-      'Mietwagen an den Flughäfen Rovaniemi, Kittilä, Ivalo und Kuusamo (Ruka) bei DiscoverCars vergleichen, mit den Preisen für Ihre Reisedaten. Spikereifen für die Winterfahrt inklusive.',
+      'Mietwagen an den Flughäfen Rovaniemi, Kittilä, Ivalo und Kuusamo (Ruka) bei DiscoverCars vergleichen, mit den Preisen für Ihre Reisedaten.',
     bottomTitle: 'Abholung in Helsinki oder Einwegmiete?',
     bottomLead: 'Bei DiscoverCars wählen Sie den Abholflughafen selbst, auch Helsinki, und können in der Suche einen anderen Rückgabeort angeben. Für eine Einwegmiete kann eine Rückführungsgebühr anfallen. Prüfen Sie sie im Angebot, bevor Sie buchen.',
     bottomCta: 'DiscoverCars öffnen →',

@@ -169,7 +169,7 @@ const fr: SectionCopy = {
       "Pneus cloutés, 4x4, kilométrage libre pour chasser les aurores. Prise en charge dans tous les aéroports de Laponie, comparez sur DiscoverCars.",
     seoTitle: 'Location voiture Laponie, Pneus cloutés, 4x4, aéroport',
     seoDesc:
-      'Comparez la location de voitures aux aéroports de Rovaniemi, Kittilä, Ivalo et Kuusamo (Ruka) sur DiscoverCars et voyez les prix pour vos dates. Pneus cloutés inclus.',
+      'Comparez la location de voitures aux aéroports de Rovaniemi, Kittilä, Ivalo et Kuusamo (Ruka) sur DiscoverCars et voyez les prix pour vos dates.',
     bottomTitle: 'Prise en charge à Helsinki ou retour en aller simple ?',
     bottomLead: 'Sur DiscoverCars, vous choisissez vous-même l\'aéroport de prise en charge, Helsinki compris, et vous pouvez indiquer un autre lieu de restitution dans la recherche. Une location en aller simple peut entraîner des frais d\'abandon : vérifiez-les dans l\'offre avant de réserver.',
     bottomCta: 'Ouvrir DiscoverCars →',

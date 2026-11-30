@@ -169,7 +169,7 @@ const nl: SectionCopy = {
       "Spijkerbanden, 4x4, vrije actieradius voor noorderlichtjachten. Ophalen op elke Lapland-luchthaven, vergelijk op DiscoverCars.",
     seoTitle: 'Lapland-autoverhuur: spijkerbanden, 4x4, luchthaven',
     seoDesc:
-      "Vergelijk autohuur op de luchthavens van Rovaniemi, Kittilä, Ivalo en Kuusamo (Ruka) bij DiscoverCars en zie de prijzen voor uw reisdata. Spijkerbanden inbegrepen voor winterrijden.",
+      "Vergelijk autohuur op de luchthavens van Rovaniemi, Kittilä, Ivalo en Kuusamo (Ruka) bij DiscoverCars en zie de prijzen voor uw reisdata.",
     bottomTitle: 'Ophalen in Helsinki of elders inleveren?',
     bottomLead: 'Bij DiscoverCars kiest u zelf de ophaalluchthaven, ook Helsinki, en in de zoekopdracht kunt u een andere inleverplaats opgeven. Voor huur voor een enkele reis kunnen inleverkosten gelden. Controleer die in de aanbieding voordat u boekt.',
     bottomCta: 'Open DiscoverCars →',

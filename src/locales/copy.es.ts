@@ -169,7 +169,7 @@ const es: SectionCopy = {
       'Neumáticos con clavos, 4x4, autonomía libre para perseguir auroras. Recogida en todos los aeropuertos de Laponia, compare en DiscoverCars.',
     seoTitle: 'Alquiler de coches en Laponia, Neumáticos con clavos, 4x4',
     seoDesc:
-      'Compare el alquiler de coches en los aeropuertos de Rovaniemi, Kittilä, Ivalo y Kuusamo (Ruka) en DiscoverCars y vea los precios para sus fechas. Neumáticos con clavos incluidos.',
+      'Compare el alquiler de coches en los aeropuertos de Rovaniemi, Kittilä, Ivalo y Kuusamo (Ruka) en DiscoverCars y vea los precios para sus fechas.',
     bottomTitle: '¿Recogida en Helsinki o devolución en otro lugar?',
     bottomLead: 'En DiscoverCars usted elige el aeropuerto de recogida, también Helsinki, y en la búsqueda puede indicar otro lugar de devolución. Un alquiler de solo ida puede tener un cargo por devolución. Compruébelo en la oferta antes de reservar.',
     bottomCta: 'Abrir DiscoverCars →',

@@ -169,7 +169,7 @@ const it: SectionCopy = {
       "Gomme chiodate, 4x4, chilometraggio libero per inseguire l'aurora. Ritiro in ogni aeroporto della Lapponia, confronti su DiscoverCars.",
     seoTitle: 'Offerte autonoleggio Lapponia, Gomme chiodate, 4x4',
     seoDesc:
-      "Confronti l'autonoleggio negli aeroporti di Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) su DiscoverCars e veda i prezzi per le Sue date. Gomme chiodate invernali incluse.",
+      "Confronti l'autonoleggio negli aeroporti di Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) su DiscoverCars e veda i prezzi per le Sue date.",
     bottomTitle: 'Ritiro a Helsinki o riconsegna in altra città?',
     bottomLead: 'Su DiscoverCars sceglie Lei l\'aeroporto di ritiro, anche Helsinki, e nella ricerca può indicare un altro luogo di riconsegna. Un noleggio di sola andata può comportare un supplemento: lo verifichi nell\'offerta prima di prenotare.',
     bottomCta: 'Apri DiscoverCars →',

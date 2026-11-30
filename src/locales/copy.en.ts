@@ -169,7 +169,7 @@ const en: SectionCopy = {
       'Studded tyres, 4WD, free aurora-chasing range. Pickup at every Lapland airport, compare on DiscoverCars.',
     seoTitle: 'Lapland Car Hire Deals, Studded Tyres, 4WD, Airport Pickup',
     seoDesc:
-      'Compare car hire at Rovaniemi, Kittilä, Ivalo and Kuusamo (Ruka) airports on DiscoverCars and see the prices for your dates. Studded tyres included for winter driving.',
+      'Compare car hire at Rovaniemi, Kittilä, Ivalo and Kuusamo (Ruka) airports on DiscoverCars and see the prices for your dates.',
     bottomTitle: 'Helsinki pickup or one-way drop-off?',
     bottomLead: 'On DiscoverCars you choose the pick-up airport yourself, Helsinki included, and can set a different return place in the search. A one-way hire can carry a drop-off fee, so check it in the offer before you book.',
     bottomCta: 'Open DiscoverCars →',
