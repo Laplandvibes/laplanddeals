@@ -65,7 +65,7 @@ interface LiveListProps<T> {
 }
 
 /** Cards: a swipe row on a phone (bleeds to the tile edge, snaps card by card), a grid from sm. */
-const CARD_GRID = '-mx-3 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3';
+const CARD_GRID = '-mx-3 flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto px-3 pb-3 [mask-image:linear-gradient(to_right,#000_calc(100%_-_44px),transparent_100%)] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 sm:[mask-image:none] lg:grid-cols-3';
 
 /** True from `minPx` up; false while prerendering, so static HTML is the single column. */
 function useMinWidth(minPx: number): boolean {
