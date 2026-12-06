@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, BedDouble, Maximize2, Star, Users } from 'lucide-react';
 import LiveList, { type SortMode } from './live/LiveList';
 import LiveCard from './live/LiveCard';
-import { useLang, type Lang } from '../i18n/useLang';
+import { useLang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
 import { trackAffiliateClick } from '../lib/analytics';
+import { CABIN_STAMP_SHARE, cabinHref, cabinName, cachedCabins, fmtArea, lastMinuteHref, loadCabins, roundRobin, type ApiCabin, type CabinsApi } from '../lib/liveCabins';
 
 /**
  * Cabins in Lapland and Ruka, on the sheet. Source: the affiliate Worker's /_cabins endpoint
@@ -27,82 +28,16 @@ import { trackAffiliateClick } from '../lib/analytics';
  * feed carries no discount field.
  */
 
-type ApiCabin = {
-  id: string; name: string; img: string; slug: string; place: string; muni: string;
-  p: number | null; pe: number; sqm: number | null; br: number | null; stars: number | null; weeklyFrom: number | null;
-};
-type Api = { updatedAt: string; totals: Record<string, number>; groups: Record<string, ApiCabin[]> };
-
-const CABINS_API = 'https://go.laplandvibes.com/_cabins';
-const REDIRECT = 'https://go.laplandvibes.com/go/lomarengas';
-const MAX_ROWS = 12;
-const GROUP_ORDER = ['levi', 'yllas', 'saariselka', 'ruka', 'lapland'];
-
-let cache: Api | null = null;
-let inflight: Promise<Api | null> | null = null;
-function load(): Promise<Api | null> {
-  if (cache) return Promise.resolve(cache);
-  if (!inflight) {
-    inflight = fetch(CABINS_API)
-      .then((r) => (r.ok ? (r.json() as Promise<Api>) : null))
-      .then((d) => { if (d && d.groups) cache = d; return cache; })
-      .catch(() => null);
-  }
-  return inflight;
-}
-
-function cabinHref(slug: string, sid: string, lang: Lang): string {
-  const dest = lang === 'fi' ? `https://www.lomarengas.fi/mokit/${slug}` : `https://www.lomarengas.fi/en/cottages/${slug}`;
-  return `${REDIRECT}?sid=${encodeURIComponent(sid)}&dest=${encodeURIComponent(dest)}`;
-}
-function lastMinuteHref(lang: Lang): string {
-  const dest = lang === 'fi'
-    ? 'https://www.lomarengas.fi/mokkihaku/lappi?lastMinuteOffer=true'
-    : 'https://www.lomarengas.fi/en/cottage-search/lappi?lastMinuteOffer=true';
-  return `${REDIRECT}?sid=live_cabins_lastminute&dest=${encodeURIComponent(dest)}`;
-}
-
-/** The feed writes names in sentence case with unit codes in lower case ("Levin stara c 15",
- *  "Villa arcus a"); the card shows them as names ("Levin Stara C 15"). */
-function cabinName(name: string): string {
-  return name.split(' ').map((w) => (w === 'ja' ? w : w.charAt(0).toLocaleUpperCase('fi') + w.slice(1))).join(' ');
-}
-
-/** "82.5" → "82,5" in Finnish, German, French …: the reader's own decimal mark. */
-function fmtArea(sqm: number, lang: Lang): string {
-  try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(sqm); } catch { return String(sqm); }
-}
-
-/** Take one cabin from each resort group in turn until MAX_ROWS. */
-function roundRobin(groups: Record<string, ApiCabin[]>): ApiCabin[] {
-  const keys = [...GROUP_ORDER.filter((k) => groups[k]), ...Object.keys(groups).filter((k) => !GROUP_ORDER.includes(k))];
-  const seen = new Set<string>();
-  const out: ApiCabin[] = [];
-  for (let i = 0; out.length < MAX_ROWS; i++) {
-    let took = false;
-    for (const k of keys) {
-      const cab = groups[k][i];
-      if (!cab) continue;
-      took = true;
-      if (!cab.img || !cab.p || seen.has(cab.id)) continue;
-      seen.add(cab.id); out.push(cab);
-      if (out.length === MAX_ROWS) break;
-    }
-    if (!took) break;
-  }
-  return out;
-}
-
 export default function LiveCabins({ limit = 6, phoneLimit, kicker }: { limit?: number; phoneLimit?: number; kicker?: boolean }) {
   const lang = useLang();
   const c = COPY[lang].live.cabins;
   const cl = COPY[lang].live.list;
-  const [data, setData] = useState<Api | null>(cache);
+  const [data, setData] = useState<CabinsApi | null>(cachedCabins());
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let alive = true;
-    load().then((d) => { if (!alive) return; if (d) setData(d); else setFailed(true); });
+    loadCabins().then((d) => { if (!alive) return; if (d) setData(d); else setFailed(true); });
     return () => { alive = false; };
   }, []);
 
@@ -154,7 +89,7 @@ export default function LiveCabins({ limit = 6, phoneLimit, kicker }: { limit?: 
         return (
           <LiveCard
             index={i}
-            photo={{ src: cab.img, alt: `${cabinName(cab.name)}, ${cab.place}`, width: 600, height: 400, eager: i < 2, hideBottom: 0.2 }}
+            photo={{ src: cab.img, alt: `${cabinName(cab.name)}, ${cab.place}`, width: 600, height: 400, eager: i < 2, hideBottom: CABIN_STAMP_SHARE }}
             eyebrow={[cab.place, cab.muni && cab.muni !== cab.place ? cab.muni : null]}
             name={cabinName(cab.name)}
             facts={[

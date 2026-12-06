@@ -5,6 +5,7 @@ import LiveList, { type SortMode } from './live/LiveList';
 import LiveRow from './live/LiveRow';
 import { useLang, useLocalePath, type Lang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
+import { cachedFares, fareHref, loadFares, type Fare, type FlightsApi } from '../lib/liveFlights';
 
 /**
  * Cheapest Helsinki → Lapland fares, live, on the sheet. Data comes from this
@@ -19,31 +20,10 @@ import { COPY } from '../locales/copy';
  * nothing: an empty deals list is worse than no list.
  */
 
-type Fare = { price: number; date: string; airline: string; airlineCode?: string; oneWay: boolean; book: string };
-type Row = { code: string; city: string; cheapest: Fare | null; soon: Fare | null };
-type Api = { ts: number; soonDays: number; rows: Row[] };
 type Line = { key: string; sid: string; code: string; city: string; fare: Fare; soon: boolean };
 
-const REDIRECT = 'https://go.laplandvibes.com/go/aviasales';
 const LOGO = (code: string) => `https://pics.avs.io/120/60/${code}.png`;
 const MAX_ROWS = 8;
-
-let cache: Api | null = null;
-let inflight: Promise<Api | null> | null = null;
-function loadFares(): Promise<Api | null> {
-  if (cache) return Promise.resolve(cache);
-  if (!inflight) {
-    inflight = fetch('/api/live-flights')
-      .then((r) => (r.ok ? (r.json() as Promise<Api>) : null))
-      .then((d) => { if (d && Array.isArray(d.rows)) cache = d; return cache; })
-      .catch(() => null);
-  }
-  return inflight;
-}
-
-function goHref(book: string, sid: string): string {
-  return `${REDIRECT}?sid=${encodeURIComponent(sid)}&dest=${encodeURIComponent(book)}`;
-}
 
 function dateParts(iso: string, lang: Lang): { day: string; month: string } {
   const d = new Date(iso + 'T12:00:00Z');
@@ -62,7 +42,7 @@ export default function LiveFlights({ limit = 6, phoneLimit, kicker }: { limit?:
   const to = useLocalePath();
   const c = COPY[lang].live.flights;
   const cl = COPY[lang].live.list;
-  const [data, setData] = useState<Api | null>(cache);
+  const [data, setData] = useState<FlightsApi | null>(cachedFares());
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -135,7 +115,7 @@ export default function LiveFlights({ limit = 6, phoneLimit, kicker }: { limit?:
             facts={[<span key="c" className="font-medium text-finland-blue">{l.city} ({l.code})</span>, l.fare.airline || null, l.fare.oneWay ? c.oneWay : c.roundTrip]}
             price={fmt.format(l.fare.price)}
             seen={cl.seenAt.replace('{source}', 'Aviasales').replace('{d}', checkedAt)}
-            href={goHref(l.fare.book, l.sid)}
+            href={fareHref(l.fare.book, l.sid)}
             sid={l.sid}
             partner="aviasales"
             cta={cl.openFare}

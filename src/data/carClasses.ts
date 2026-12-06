@@ -17,6 +17,9 @@ export type CarAirport = 'RVN' | 'KTT' | 'IVL';
 
 export const CAR_AIRPORTS: CarAirport[] = ['RVN', 'KTT', 'IVL'];
 
+/** Pick-up airport names (place names: the same in every language the site uses). */
+export const CAR_AIRPORT_NAME: Record<CarAirport, string> = { RVN: 'Rovaniemi', KTT: 'Kittilä', IVL: 'Ivalo' };
+
 /** Order = index into copy live.cars.classNames / uses. Also the CarSilhouette shape key. */
 export const CAR_CLASS_KEYS = ['mini', 'economy', 'compact', 'midsize', 'estate', 'suv'] as const;
 

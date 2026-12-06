@@ -10,7 +10,7 @@ import { licenseLabel } from '../lib/licenseLabel';
 import { buildAffiliateHref } from './AffiliateCTA';
 import { useLang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
-import { CAR_AIRPORTS, CAR_CLASS_EXAMPLES, CAR_CLASS_KEYS, type CarAirport, type CarClassExample } from '../data/carClasses';
+import { CAR_AIRPORTS, CAR_AIRPORT_NAME as AIRPORT_NAME, CAR_CLASS_EXAMPLES, CAR_CLASS_KEYS, type CarAirport, type CarClassExample } from '../data/carClasses';
 
 /**
  * Car hire on the sheet: a class guide. The airport chips choose where the car is picked up,
@@ -31,8 +31,6 @@ import { CAR_AIRPORTS, CAR_CLASS_EXAMPLES, CAR_CLASS_KEYS, type CarAirport, type
  * A model without a photo keeps the drawn silhouette (CarSilhouette): an icon, never a
  * generated car, which invents plates and badges.
  */
-
-const AIRPORT_NAME: Record<CarAirport, string> = { RVN: 'Rovaniemi', KTT: 'Kittilä', IVL: 'Ivalo' };
 
 /** Commons credits for the card photos, one line under the grid, in card order and grouped by
  *  author and licence ("Kia Picanto, Volkswagen Polo: Alexander Migl, CC BY-SA 4.0"): each model

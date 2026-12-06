@@ -9,6 +9,7 @@ import { TONIGHT_PHOTOS } from '../data/tonightPhotos';
 import FitHeading from './live/FitHeading';
 import Units from './live/Units';
 import SemboUkCode from './SemboUkCode';
+import { TONIGHT_PLACES as PLACES, localIso, tonightStay } from '../lib/tonight';
 
 /**
  * "A bed tonight in …" — six resort buttons whose search is pinned to TONIGHT,
@@ -21,29 +22,15 @@ import SemboUkCode from './SemboUkCode';
  * Dates are computed at render in the visitor's local time.
  */
 
-const PLACES: { key: string; q: string }[] = [
-  { key: 'levi', q: 'Levi, Kittilä, Finland' },
-  { key: 'rovaniemi', q: 'Rovaniemi, Finland' },
-  { key: 'saariselka', q: 'Saariselkä, Finland' },
-  { key: 'yllas', q: 'Ylläs, Kolari, Finland' },
-  { key: 'ruka', q: 'Ruka, Kuusamo, Finland' },
-  { key: 'inari', q: 'Inari, Finland' },
-];
-
-function localIso(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
 export default function TonightStrip({ id = 'tonight', kicker, codeCard = true }: { id?: string; kicker?: boolean; codeCard?: boolean }) {
   const lang = useLang();
   const c = COPY[lang].live.tonight;
   const cl = COPY[lang].live.list;
   const { checkin, checkout, label } = useMemo(() => {
-    const now = new Date();
-    const next = new Date(now); next.setDate(now.getDate() + 1);
+    const { checkin, checkout, tonight } = tonightStay();
     let label = '';
-    try { label = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short' }).format(now); } catch { label = localIso(now); }
-    return { checkin: localIso(now), checkout: localIso(next), label };
+    try { label = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short' }).format(tonight); } catch { label = localIso(tonight); }
+    return { checkin, checkout, label };
   }, [lang]);
 
   return (

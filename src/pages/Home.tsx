@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Newspaper, Globe, ExternalLink } from 'lucide-react';
 import AffiliateDisclosure from '../components/AffiliateDisclosure';
 import PageSeo from '../components/PageSeo';
-import Hero from '../components/Hero';
+import HeroToday from '../components/heroToday/HeroToday';
 import CategoryTiles from '../components/CategoryTiles';
 import OffersGrid from '../components/OffersGrid';
 import NewsletterSection from '../components/NewsletterSection';
@@ -18,7 +18,7 @@ import FareCalendar from '../components/FareCalendar';
 import LiveSheet from '../components/LiveSheet';
 import HomeAdSlots, { MainPartnerBanner } from '../shared/HomeAdSlots';
 import { AD_SLOTS } from '../data/adSlots';
-import { getEditorPicks, getSummerOffers } from '../data/offers';
+import { getEditorPicks, getSummerOffers, offers } from '../data/offers';
 import { useLang, useLocalePath, type Lang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
 import { AppPromoHero } from '../components/AppPromo';
@@ -121,7 +121,9 @@ export default function Home() {
   const editorsPicks = getEditorPicks(4, lang);
   const summerPicks = getSummerOffers(4, lang);
   const summerOn = showSummerSection();
-  const heroKey = isSummerSeason() ? 'home-hero-summer' : 'home-hero';
+  // The hero's photograph (components/heroToday): Myllykoski in winter, the Äkäslompolo river in summer; plus the
+  // two credited card photos of the hero (the flight and the car card; tonight's photo is credited by TonightStrip).
+  const heroKey = isSummerSeason() ? 'home-hero-summer' : 'flight-hel-kao';
   const seo = SEO[lang];
   const pathSeg: Record<Lang, string> = { en: '', fi: '/fi', de: '/de', ja: '/ja', es: '/es', 'pt-BR': '/br', 'zh-CN': '/cn', ko: '/kr', fr: '/fr', it: '/it', nl: '/nl', sv: '/sv' };
   const path = pathSeg[lang] || '/';
@@ -166,7 +168,7 @@ export default function Home() {
         ]}
       />
 
-      <Hero />
+      <HeroToday />
 
       {/* ── THE SHEET: every live and dated partner price, on paper (11.9.2026,
           the same three layers as laplandhoteldeals: sheet → ice tile → white card). ── */}
@@ -252,6 +254,7 @@ export default function Home() {
       <PhotoCredits
         items={[
           { key: heroKey, label: OFFER_PHOTOS[heroKey].place },
+          ...['flight-hel-rvn', 'car-rvn'].map((key) => ({ key, label: offers(lang).find((o) => o.id === key)?.title ?? OFFER_PHOTOS[key].place })),
           ...creditItems(editorsPicks),
           ...creditItems(summerOn ? summerPicks : []),
           ...TILE_PHOTOS.map((t, i) => ({ key: t.photo, label: c.tiles[i].label })),

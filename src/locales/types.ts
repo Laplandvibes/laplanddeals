@@ -38,6 +38,45 @@ export type SectionCopy = {
     secondaryTo?: string;
     secondaryToSummer?: string;
   };
+  /**
+   * Front-page hero "what does a Lapland trip cost today?" (components/heroToday, draft 6.12.2026).
+   * Optional: written in fi and en first, the other languages by native writers later. A language
+   * without it keeps its old h1 as the headline and its old lead, and the hero takes its list and card
+   * words from strings the site already has in that language (sheet kicker, live list, nav).
+   * `{n}` cabin count, `{partner}` lodging partner's name.
+   */
+  heroToday?: {
+    /** The reader's question, the large line of the h1 (the old h1 stays as the small line above it). */
+    title: string;
+    /** Under the headline from 640 px. Tablet gate: ≤ ~105 characters (CJK ~48). */
+    lead: string;
+    /** aria-label of the category list. */
+    listLabel: string;
+    /** Category names in the list. */
+    flight: string;
+    cabin: string;
+    tonight: string;
+    car: string;
+    /** Datum of the cabin row: cabins in the feed. */
+    cabinCount: string;
+    /** Credit prefix of the card photo ("Kuva", one photo). */
+    photo: string;
+    /** Alt text of the winter hero photograph (Myllykoski, Kuusamo). */
+    photoAlt: string;
+    /** The cheapest fare that departs within the next 14 days (a text link under the card). */
+    soonFare: string;
+    /** Tonight's card: the stay, where the price is, the button. */
+    tonightStay: string;
+    tonightPrice: string;
+    tonightCta: string;
+    /** Car card: what the button opens. */
+    carPickup: string;
+    /** Heading of the text links under the card. */
+    others: string;
+    /** No category has data: one sentence and one button to the partner's own list. */
+    empty: string;
+    emptyCta: string;
+  };
   /** Live sections (2026-09-10). {time}/{date}/{from}/{to} are runtime placeholders. */
   live: {
     flights: { eyebrow: string; title: string; lead: string; soon: string; anyDate: string; oneWay: string; roundTrip: string; from: string; checked: string; all: string };
