@@ -411,7 +411,10 @@ export default function HeroToday() {
 
   // ── Headline: the site's own h1 words stay as the small line, the question is the large one ──
   // A language without the new copy keeps its h1 as the large line and its old lead.
-  const oldH1 = `${c.h1Line1Italic}${c.h1Line1Bold}${lang === 'ja' || lang === 'zh-CN' ? '' : ' '}${c.h1Line2}`.replace(/\s+/g, ' ').trim();
+  // The old h1 was two lines; a first line ending in a hyphen (de "Last-Minute-", sv "sista minuten-") is the
+  // first half of a compound and joins the second line without a space.
+  const line1 = `${c.h1Line1Italic}${c.h1Line1Bold}`.trimEnd();
+  const oldH1 = `${line1}${lang === 'ja' || lang === 'zh-CN' || line1.endsWith('-') ? '' : ' '}${c.h1Line2}`.replace(/\s+/g, ' ').trim();
   const title = t.title ?? oldH1;
   const small = t.title ? oldH1 : null;
   const summer = isSummerSeason();

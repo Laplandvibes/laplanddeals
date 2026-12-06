@@ -39,10 +39,10 @@ export type SectionCopy = {
     secondaryToSummer?: string;
   };
   /**
-   * Front-page hero "what does a Lapland trip cost today?" (components/heroToday, draft 6.12.2026).
-   * Optional: written in fi and en first, the other languages by native writers later. A language
-   * without it keeps its old h1 as the headline and its old lead, and the hero takes its list and card
-   * words from strings the site already has in that language (sheet kicker, live list, nav).
+   * Front-page hero "what does a Lapland trip cost today?" (components/heroToday, 7.12.2026).
+   * fi and en written first, the other ten languages by native writers on 7.12.2026. Kept optional so a
+   * new language can ship before its copy: without it the hero keeps the old h1 and lead and takes its
+   * list and card words from strings the site already has in that language (sheet kicker, live list, nav).
    * `{n}` cabin count, `{partner}` lodging partner's name.
    */
   heroToday?: {
