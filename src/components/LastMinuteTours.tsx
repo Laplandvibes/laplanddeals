@@ -234,7 +234,8 @@ function TourCard({ offer: o, index, onImageError }: { offer: TourOffer; index: 
 
         <div className="mt-auto border-t border-deep-night/10 px-4 pt-3 pb-3">
           {price ? (
-            <div className="mb-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            // Same minimum height as the Bókun note below, so the rules above the buttons stay level across cards.
+            <div className="mb-2.5 flex min-h-[2.6rem] flex-wrap content-end items-baseline gap-x-2 gap-y-0.5">
               <span className="whitespace-nowrap">
                 {price.from && fromBefore && <span className="text-sm font-medium text-deep-night/60">{fromBefore}</span>}
                 <span className="font-heading text-[1.9rem] leading-none text-deep-night">{formatEur(price.cents, lang)}</span>
@@ -249,7 +250,7 @@ function TourCard({ offer: o, index, onImageError }: { offer: TourOffer; index: 
               )}
             </div>
           ) : o.booking === 'external' ? (
-            <p className="mb-2.5 text-sm leading-snug text-deep-night/70">{c.priceInWindow}</p>
+            <p className="mb-2.5 flex min-h-[2.6rem] items-end text-sm leading-snug text-deep-night/70">{c.priceInWindow}</p>
           ) : null}
           <span className="btn-pink flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold">
             {c.book}
