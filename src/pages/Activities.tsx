@@ -7,6 +7,7 @@ import PillarHeader from '../components/PillarHeader';
 import PartnerAd from '../components/PartnerAd';
 import GygLive from '../components/GygLive';
 import TopActivities from '../components/TopActivities';
+import LastMinuteTours from '../components/LastMinuteTours';
 import { topViewedIds } from '../lib/topViewed';
 import { getOffers } from '../data/offers';
 import { GYG_CATEGORIES, gygLocalizeHref } from '../lib/gyg';
@@ -35,6 +36,11 @@ export default function Activities() {
         sub={c.sub}
         hero="activities"
       />
+
+      {/* Last-minute spots the operators post themselves (7.12.2026), on their own sheet right under the header:
+          this is the tours page, and a spot that frees up this week is its most time-bound content. Nothing renders
+          while the list is empty. */}
+      <LastMinuteTours sheet />
 
       <TopActivities cmp="lv_laplanddeals_activities_top_viewed" />
 

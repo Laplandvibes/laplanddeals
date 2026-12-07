@@ -13,6 +13,7 @@ import GygLive from '../components/GygLive';
 import TopActivities from '../components/TopActivities';
 import { topViewedIds } from '../lib/topViewed';
 import TonightStrip from '../components/TonightStrip';
+import LastMinuteTours from '../components/LastMinuteTours';
 import SemboUkCode from '../components/SemboUkCode';
 import FareCalendar from '../components/FareCalendar';
 import LiveSheet from '../components/LiveSheet';
@@ -173,6 +174,10 @@ export default function Home() {
       {/* ── THE SHEET: every live and dated partner price, on paper (11.9.2026,
           the same three layers as laplandhoteldeals: sheet → ice tile → white card). ── */}
       <LiveSheet>
+        {/* Last-minute tour spots the operators post themselves (7.12.2026): first on the sheet, because an
+            offer lives for days at most and would not survive four sections of scrolling. Renders nothing
+            while the list is empty, so the sheet then opens with the fares as before. */}
+        <LastMinuteTours />
         {/* Sembo UK's November code (English only, 1.–30.11.2026) first: under the
             town buttons it would sit 3.7 phone screens down. */}
         <SemboUkCode surface="home" />
