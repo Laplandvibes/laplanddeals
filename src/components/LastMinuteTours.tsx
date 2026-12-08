@@ -192,6 +192,7 @@ function TourCard({ offer: o, index, onImageError }: { offer: TourOffer; index: 
         data-umami-event="lastminute_click"
         data-umami-event-surface={SURFACE}
         data-umami-event-kind="tour"
+        data-umami-event-offer={o.id}
         className="group flex h-full flex-col text-deep-night no-underline"
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-[#E6ECF3]" data-card-photo>
