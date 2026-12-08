@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { CalendarClock, Users } from 'lucide-react';
+import { CalendarClock, Hourglass, Users } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
 import { LASTMINUTE_TOURS } from '../locales/lastMinute';
 import FitHeading from './live/FitHeading';
-import Units from './live/Units';
 import {
   CARD_ITEM_CLASS,
   cardGridClass,
@@ -179,7 +178,6 @@ function TourCard({ offer: o, index, onImageError }: { offer: TourOffer; index: 
   const href = tourBookHref(o, lang, SITE, SID);
   const unit = o.pricing === 'group' ? c.perGroup : c.perPerson;
   const [fromBefore, fromAfter] = c.from.split('{p}');
-  const when = [`${c.departs} ${formatStart(o.startsAt, lang)}`, o.durationMinutes ? formatDuration(o.durationMinutes, lang) : null];
 
   return (
     <li
@@ -220,10 +218,21 @@ function TourCard({ offer: o, index, onImageError }: { offer: TourOffer; index: 
             {title.text}
           </h3>
           <p className="text-sm leading-snug text-deep-night/70">{o.company.name}</p>
+          {/* Start and duration on their own lines: a " · " chain could leave the dot alone at a line edge. */}
           <div className="mt-1.5 flex items-start gap-2 text-sm leading-snug text-deep-night/80">
             <CalendarClock className="mt-0.5 h-4 w-4 shrink-0 text-deep-night/55" aria-hidden="true" />
-            <Units items={when} />
+            <span>
+              {c.departs} <span className="whitespace-nowrap">{formatStart(o.startsAt, lang)}</span>
+            </span>
           </div>
+          {o.durationMinutes && (
+            <div className="flex items-start gap-2 text-sm leading-snug text-deep-night/80">
+              <Hourglass className="mt-0.5 h-4 w-4 shrink-0 text-deep-night/55" aria-hidden="true" />
+              <span>
+                {c.duration} <span className="whitespace-nowrap">{formatDuration(o.durationMinutes, lang)}</span>
+              </span>
+            </div>
+          )}
           {o.seatsLeft !== null && (
             <div className="flex items-center gap-2 text-sm font-semibold leading-snug text-deep-night">
               <Users className="h-4 w-4 shrink-0 text-deep-night/55" aria-hidden="true" />
@@ -252,7 +261,8 @@ function TourCard({ offer: o, index, onImageError }: { offer: TourOffer; index: 
           ) : o.booking === 'external' ? (
             <p className="mb-2.5 flex min-h-[2.6rem] items-end text-sm leading-snug text-deep-night/70">{c.priceInWindow}</p>
           ) : null}
-          <span className="btn-pink flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold">
+          {/* Pink fill only, no coloured glow (calm colour line 16.11.2026): not the site's .btn-pink, whose shadow is pink. */}
+          <span className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#DB2777] px-5 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-[#BE185D]">
             {c.book}
           </span>
         </div>
