@@ -89,11 +89,22 @@ function fmt(lang: Lang, opts: Intl.DateTimeFormatOptions, d: Date): string {
   try { return new Intl.DateTimeFormat(lang, opts).format(d); } catch { return d.toISOString().slice(0, 10); }
 }
 
-/** A fare's departure day ("su 10. tammik."), with the year when it is not this year. */
+/** A date kept on one line: its spaces become no-break spaces (9.12.2026: "seg., 14 de / dez." and "Mon, Dec / 14" broke inside the date). */
+const oneLine = (s: string): string => s.replace(/ /g, NBSP);
+
+/**
+ * A date range that breaks only after its dash ("qua., 9 de dez. – / qui., 10 de dez."), never inside either date. The
+ * language's own spacing stays: the thin space before the dash becomes a narrow no-break space, the one after it stays a
+ * break, and an unspaced dash ("ke 9.12.–to 10.12.") is left as it is (a line may break after a dash).
+ */
+const rangeLine = (s: string): string =>
+  oneLine(s).replace(/ (?=[–—])/g, String.fromCharCode(0x202f)).replace(/([–—]) /g, '$1 ');
+
+/** A fare's departure day ("su 10. tammik."), with the year when it is not this year, on one line. */
 function fareDay(iso: string, lang: Lang): string {
   const d = new Date(`${iso}T12:00:00Z`);
   const year = d.getUTCFullYear() !== new Date().getFullYear();
-  return fmt(lang, { weekday: 'short', day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }, d);
+  return oneLine(fmt(lang, { weekday: 'short', day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' }, d));
 }
 
 /** When a price was read: the time if it was today, otherwise the day and the time. */
@@ -231,7 +242,7 @@ export default function HeroToday() {
         if (soon) {
           others.push({
             key: 'soon', href: fareHref(soon.book, `heron_flight_${HERO_AIRPORT.toLowerCase()}_soon`), sid: `heron_flight_${HERO_AIRPORT.toLowerCase()}_soon`, partner: 'aviasales',
-            label: <><span className="ddh-muu-p">{t.soonFare ?? live.flights.soon}</span> <span>{fareDay(soon.date, lang)}</span></>, value: eur(soon.price, lang),
+            label: <><span className="ddh-muu-p">{t.soonFare ?? live.flights.soon}</span> <span className="ddh-pvm">{fareDay(soon.date, lang)}</span></>, value: eur(soon.price, lang),
           });
         }
         for (const r of fresh.rows) {
@@ -239,7 +250,7 @@ export default function HeroToday() {
           const f = [r.cheapest, r.soon].filter(valid).sort((a, b) => a.price - b.price)[0];
           if (!f) continue;
           const sid = `heron_flight_${r.code.toLowerCase()}`;
-          others.push({ key: r.code, href: fareHref(f.book, sid), sid, partner: 'aviasales', label: <><span className="ddh-muu-p">{r.city} ({r.code})</span> <span>{fareDay(f.date, lang)}</span></>, value: eur(f.price, lang) });
+          others.push({ key: r.code, href: fareHref(f.book, sid), sid, partner: 'aviasales', label: <><span className="ddh-muu-p">{r.city} ({r.code})</span> <span className="ddh-pvm">{fareDay(f.date, lang)}</span></>, value: eur(f.price, lang) });
         }
         const sid = `hero_flight_${HERO_AIRPORT.toLowerCase()}`;
         out.push({
@@ -322,11 +333,11 @@ export default function HeroToday() {
     const place = TONIGHT_PLACES[placeIdx];
     const tph = TONIGHT_PHOTOS[place.key];
     const partnerName = SEMBO_LANGS.includes(lang) ? 'Sembo' : 'Trip.com';
-    const tonightLabel = fmt(lang, { weekday: 'short', day: 'numeric', month: 'short' }, stay.tonight);
+    const tonightLabel = oneLine(fmt(lang, { weekday: 'short', day: 'numeric', month: 'short' }, stay.tonight));
     const tonightSid = `hero_tonight_${place.key}`;
     const range = (() => {
       const f = new Intl.DateTimeFormat(lang, { weekday: 'short', day: 'numeric', month: 'short' }) as Intl.DateTimeFormat & { formatRange?: (a: Date, b: Date) => string };
-      try { return typeof f.formatRange === 'function' ? f.formatRange(stay.tonight, stay.tomorrow) : `${f.format(stay.tonight)} – ${f.format(stay.tomorrow)}`; } catch { return `${stay.checkin} – ${stay.checkout}`; }
+      try { return rangeLine(typeof f.formatRange === 'function' ? f.formatRange(stay.tonight, stay.tomorrow) : `${f.format(stay.tonight)} – ${f.format(stay.tomorrow)}`); } catch { return rangeLine(`${stay.checkin} – ${stay.checkout}`); }
     })();
     out.push({
       kind: 'tonight', name: t.tonight ?? parts[1] ?? 'Hotels',

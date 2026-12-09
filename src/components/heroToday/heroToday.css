@@ -144,6 +144,8 @@
 .ddh-muut li + li .ddh-muu { border-top: 1px solid #efe8dc; }
 .ddh-muu > span:first-child { min-width: 0; }
 .ddh-muu-p { font-weight: 700; }
+/* The fare's date stays on one line (also CJK, which breaks between characters); it moves under the city as a whole. */
+.ddh-pvm { white-space: nowrap; }
 .ddh-muu b { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ddh-muu > span:last-child { color: #0e7490; font-weight: 700; }
 .ddh-muu:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
