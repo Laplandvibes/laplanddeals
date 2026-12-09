@@ -48,7 +48,8 @@ type Kind = 'flight' | 'cabin' | 'tonight' | 'car';
 type HeroCopy = NonNullable<(typeof COPY)['en']['heroToday']>;
 
 const CJK = /[぀-ヿ㐀-鿿가-힯＀-￯]/;
-const NBSP = ' ';
+/** No-break space as a code point: a pasted U+00A0 literal had turned into a plain space here, so units and arrows broke onto their own line. */
+const NBSP = String.fromCharCode(0xa0);
 const SHY = '­';
 const DAY = 86_400_000;
 /** The fare list is regenerated every 15 minutes; an answer older than this is not "today". */
