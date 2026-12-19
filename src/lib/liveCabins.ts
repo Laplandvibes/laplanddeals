@@ -57,11 +57,6 @@ const FI_ONLY = new Set([
   'sodankyla-luosto-tunturitupas-17203',
 ]);
 
-/** Cabins that return 404 in both languages (19.12.2026), i.e. they have left Lomarengas's
- *  selection. They are left out of every list, including the hero's round-robin picks. */
-const GONE = new Set([
-  'saariselka-lymy-17765',
-]);
 
 /** Lomarengas's feed images carry the partner's own stamp in their bottom 18 % (measured 4.10.2026 on
  *  60 feed images): the share of the photo kept out of view at the bottom of every frame. */
@@ -126,7 +121,7 @@ export function roundRobin(groups: Record<string, ApiCabin[]>, max = MAX_CABINS)
       const cab = groups[k][i];
       if (!cab) continue;
       took = true;
-      if (!cab.img || !cab.p || seen.has(cab.id) || GONE.has(cab.slug)) continue;
+      if (!cab.img || !cab.p || seen.has(cab.id)) continue;
       seen.add(cab.id); out.push(cab);
       if (out.length === max) break;
     }
