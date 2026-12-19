@@ -22,6 +22,47 @@ const REDIRECT = 'https://go.laplandvibes.com/go/lomarengas';
 export const MAX_CABINS = 12;
 const GROUP_ORDER = ['levi', 'yllas', 'saariselka', 'ruka', 'lapland'];
 
+/** Lomarengas has no English page for these cabins (HEAD measured 19.12.2026: 404 in English,
+ *  200 in Finnish). Non-Finnish readers are sent to the Finnish page instead of a 404. */
+const FI_ONLY = new Set([
+  'enontekio-katkasuvanto-lohikoski-erakamppa-16213',
+  'inari-ivalo-inarijarven-kontio-erakamppa-13774',
+  'inari-saariselka-siularinne-c-19-14677',
+  'kittila-sirkka-villa-kuura-13570',
+  'kolari-akaslompolo-helmi-7135',
+  'kolari-akaslompolo-jankaluppo-2-16140',
+  'kolari-akaslompolo-kataja-15375',
+  'kolari-akaslompolo-myllykaltio-353-804385',
+  'kolari-akaslompolo-seitatupa-17392',
+  'kolari-akaslompolo-tunturin-vilina-16774',
+  'kolari-akaslompolo-valke-ii-16805',
+  'kolari-akaslompolo-venuskukkula-14668',
+  'kolari-akaslompolo-yllastar-3-as-607-6819',
+  'kolari-vetheinen-17338',
+  'kolari-yllasjarvi-nordic-chalet-9312-16262',
+  'kolari-yllasjarvi-tunturivanamo-a-7102',
+  'kolari-yllasjarvi-yllas-chalets-2301-14514',
+  'kolari-yllasjarvi-yllas-chalets-4206-16741',
+  'kolari-yllasjarvi-yllas-chalets-a205-16345',
+  'kolari-yllasjarvi-yllaskumpu-1-7359',
+  'kolari-yllasjarvi-yllaskumpu-3-sivakka-14488',
+  'kuusamo-lomaniemi-13521',
+  'kuusamo-rukatunturi-rukasammal-15612',
+  'kuusamo-uivelo-12769',
+  'pelkosenniemi-pyhatunturi-piekkola-16052',
+  'pelkosenniemi-pyhatunturi-skicamp-1-16078',
+  'pello-huvila-tornionjoen-rannalla-17475',
+  'posio-ylakiri-17411',
+  'salla-kelloselka-kelloselka-b-17473',
+  'sodankyla-luosto-tunturitupas-17203',
+]);
+
+/** Cabins that return 404 in both languages (19.12.2026), i.e. they have left Lomarengas's
+ *  selection. They are left out of every list, including the hero's round-robin picks. */
+const GONE = new Set([
+  'saariselka-lymy-17765',
+]);
+
 /** Lomarengas's feed images carry the partner's own stamp in their bottom 18 % (measured 4.10.2026 on
  *  60 feed images): the share of the photo kept out of view at the bottom of every frame. */
 export const CABIN_STAMP_SHARE = 0.2;
@@ -47,7 +88,9 @@ export function cachedCabins(): CabinsApi | null {
 }
 
 export function cabinHref(slug: string, sid: string, lang: Lang): string {
-  const dest = lang === 'fi' ? `https://www.lomarengas.fi/mokit/${slug}` : `https://www.lomarengas.fi/en/cottages/${slug}`;
+  const dest = lang === 'fi' || FI_ONLY.has(slug)
+    ? `https://www.lomarengas.fi/mokit/${slug}`
+    : `https://www.lomarengas.fi/en/cottages/${slug}`;
   return `${REDIRECT}?sid=${encodeURIComponent(sid)}&dest=${encodeURIComponent(dest)}`;
 }
 
@@ -83,7 +126,7 @@ export function roundRobin(groups: Record<string, ApiCabin[]>, max = MAX_CABINS)
       const cab = groups[k][i];
       if (!cab) continue;
       took = true;
-      if (!cab.img || !cab.p || seen.has(cab.id)) continue;
+      if (!cab.img || !cab.p || seen.has(cab.id) || GONE.has(cab.slug)) continue;
       seen.add(cab.id); out.push(cab);
       if (out.length === max) break;
     }
