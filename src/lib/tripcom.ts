@@ -86,7 +86,9 @@ export function buildTripFlightUrl(o: TripFlightOpts): string {
 }
 
 export function buildTripFlightHome(sid: string, lang: TripLang = 'en'): string {
-  return goUrl('flights', { locale: TRIP_LOCALE[lang] }, sid);
+  // Sama HEL → RVN -reitti kuin sivun tarjouskorteissa, jotta Trip.com avaa
+  // valmiiksi taytetyn Lapin lentohaun eika tyhjaa hakulomaketta.
+  return goUrl('flights', { dcity: 'hel', acity: 'rvn', locale: TRIP_LOCALE[lang] }, sid);
 }
 
 // ─── Hotels ─────────────────────────────────────────────────────────────
