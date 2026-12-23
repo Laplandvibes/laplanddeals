@@ -1,9 +1,7 @@
 import type { CSSProperties } from 'react';
 
-import { LV_SANAMERKKI, LV_SANAMERKKI_PIENI } from './lvSanamerkki';
-// Sanamerkin leveys 1 px:n fontilla (Bebas Neue + tracking-wide). Puhelin- ja tablettinavissa koko lasketaan
-// tästä ja vapaasta tilasta (index.css LV-NAV-SANAMERKKI): 24 px, pienempi vain kun ei mahdu.
-const WM_STYLE = { '--lv-wm-k': 5.35 } as CSSProperties;
+// Uusi logo (Vesa 20.12.2026): kuva public/brand, virallinen kopio kansiosta Shared/brandi. Leveys / korkeus; koko ja keskilinja: index.css LV-LOGO.
+const WM_STYLE = { '--lv-wm-s': 8.389 } as CSSProperties;
 
 interface LogoProps {
   className?: string;
@@ -20,19 +18,13 @@ interface LogoProps {
  * semibold pairing as the hero h1 so header → hero share one signature.
  */
 export default function Logo({ className = '', size = 'md', invert = false, nav = false }: LogoProps) {
-  // Yläpalkissa pienen koon muoto (kirjainten reiät auki 16–21 px:n koossa), muualla virallinen.
-  const LVS = nav ? LV_SANAMERKKI_PIENI : LV_SANAMERKKI;
   const sizeClass =
     size === 'lg' ? 'text-4xl md:text-5xl' :
     size === 'sm' ? 'text-xl md:text-2xl' :
     // Navin koko: työpöydällä verkoston 30 px (alle 1280 px:n koko tulee index.css:n LV-NAV-SANAMERKKI-lohkosta).
     'text-xl md:text-2xl xl:text-3xl';
 
-  // Dark deal theme (2026-07-06): the site chrome is deep-night everywhere, so
-  // LAPLAND is ALWAYS snow — the old non-invert ink (#0F172A) vanished against
-  // the dark nav (Vesa spotted it on /summer). `invert` kept for API compat.
   void invert;
-  const heavyColour = '#F9FAFB';
 
   // Standard #LAPLAND{BRAND} ecosystem signature (Bebas, # + brand word in
   // vibe-pink, LAPLAND in snow/ink) — a brand constant shared across every LV
@@ -43,13 +35,8 @@ export default function Logo({ className = '', size = 'md', invert = false, nav 
       data-lv-sanamerkki={nav ? '' : undefined}
       style={{ fontFamily: "'Bebas Neue', sans-serif", letterSpacing: '0.025em', ...(nav ? WM_STYLE : {}) }}
     >
-      {/* VIRALLINEN sanamerkki (Vesa 14.11.2026; yläpalkki 15.11.2026 "sama leveys kuin nyt"): piirros ./lvSanamerkki.ts,
-          leveys = entisen tekstin leveys, osat perivät entiset värinsä (currentColor). Teksti ruudunlukijalle ja hakukoneelle. */}
-      <svg viewBox={LVS.viewBox} aria-hidden="true" focusable="false" style={{ width: `${LVS.leveysEm}em`, height: 'auto', display: 'inline-block', verticalAlign: 'middle', overflow: 'visible' }}>
-        <path style={{ color: '#EC4899' }} fill="currentColor" fillRule="evenodd" d={LVS.d[0]} />
-        <path style={{ color: heavyColour }} fill="currentColor" fillRule="evenodd" d={LVS.d[1]} />
-        <path style={{ color: '#EC4899' }} fill="currentColor" fillRule="evenodd" d={LVS.d[2]} />
-      </svg>
+      {/* Virallinen logo kuvana, aina yhdellä rivillä (Vesa 20.12.2026). Teksti ruudunlukijalle ja hakukoneelle. */}
+      <img src="/brand/laplanddeals-tummalle.svg" alt="" width={1187} height={142} className="lv-merkki" draggable={false} />
       <span className="sr-only">#LAPLANDDEALS</span>
     </span>
   );
