@@ -3,7 +3,8 @@ import { useEffect, useLayoutEffect, useReducer, lazy, Suspense, type ReactNode 
 import Nav from './components/Nav';
 import ScrollToTop from './components/ScrollToTop';
 import SharedFooter from './components/Footer';
-import SharedCookieBanner from './shared/CookieBanner';
+import Evastelippu from './shared/evasteet/Evastelippu';
+import { EVASTEET } from './evasteasetukset';
 import NewsletterPopup from './components/NewsletterPopup';
 import LocaleAutoRedirect from './i18n/LocaleAutoRedirect';
 import { useHtmlLang, useLang, stripLocale } from './i18n/useLang';
@@ -259,7 +260,7 @@ function AppLayout() {
       </Wrapper>
       <SharedFooter pillarLinks={pillarLinks} dict={footerDict(lang)} />
       </CopyGate>
-      <SharedCookieBanner consentKey="laplanddeals_cookie_consent" lang={lang} />
+      <Evastelippu asetukset={EVASTEET} />
       <NewsletterPopup />
     </div>
   );
