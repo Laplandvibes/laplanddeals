@@ -28,6 +28,8 @@ const PARTNER_LABEL: Record<Offer['partner'], string> = {
 // and every other locale to Trip.com.
 const SEMBO_LANGS: ReadonlySet<Lang> = new Set<Lang>(['fi', 'sv', 'de', 'en']);
 function partnerLabel(partner: Offer['partner'], lang: Lang): string {
+  // en: linkkipalvelin vie britit ja irlantilaiset Semboon, muut Trip.comiin (21.12.2026), joten molemmat nimetään tekstinä, ei logoja.
+  if (partner === 'lodging' && lang === 'en') return 'Sembo or Trip.com';
   if (partner === 'lodging' && SEMBO_LANGS.has(lang)) return 'Sembo';
   return PARTNER_LABEL[partner];
 }

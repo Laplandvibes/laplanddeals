@@ -332,7 +332,7 @@ export default function HeroToday() {
     const placeIdx = Math.max(0, TONIGHT_PLACES.findIndex((p) => p.key === HERO_RESORT));
     const place = TONIGHT_PLACES[placeIdx];
     const tph = TONIGHT_PHOTOS[place.key];
-    const partnerName = SEMBO_LANGS.includes(lang) ? 'Sembo' : 'Trip.com';
+    const partnerName = lang === 'en' ? 'Sembo or Trip.com' : SEMBO_LANGS.includes(lang) ? 'Sembo' : 'Trip.com';
     const tonightLabel = oneLine(fmt(lang, { weekday: 'short', day: 'numeric', month: 'short' }, stay.tonight));
     const tonightSid = `hero_tonight_${place.key}`;
     const range = (() => {

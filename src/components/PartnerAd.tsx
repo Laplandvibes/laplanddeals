@@ -267,10 +267,17 @@ const SEMBO_FI: AdvertiserConfig = {
   note: {
     ...ADVERTISERS.lodging.note,
     fi: 'Avaa Sembon: vapaat huoneet ja hinnat reaaliajassa.',
-    en: 'Opens Sembo: live rooms and prices.',
+    en: 'Opens Sembo or Trip.com: live rooms and prices.',
     de: 'Öffnet Sembo: Zimmer und Preise in Echtzeit.',
     sv: 'Öppnar Sembo: rum och priser i realtid.',
   },
+};
+
+// en: linkkipalvelin vie britit ja irlantilaiset Semboon, muut Trip.comiin (21.12.2026), joten molemmat nimetään tekstinä, ei logoja.
+const SEMBO_OR_TRIP_EN: AdvertiserConfig = {
+  ...SEMBO_FI,
+  name: 'Sembo or Trip.com',
+  wordmark: { text: 'Sembo or Trip.com' },
 };
 
 /** Worker locale codes per site language, appended to the hotels ad href so the
@@ -300,7 +307,7 @@ function lomarengasHref(sid: string, lang: Lang): string {
 
 export default function PartnerAd({ advertiser, placement, className = '' }: Props) {
   const lang = useLang();
-  const a = advertiser === 'lodging' && SEMBO_LANGS.has(lang) ? SEMBO_FI : ADVERTISERS[advertiser];
+  const a = advertiser === 'lodging' && lang === 'en' ? SEMBO_OR_TRIP_EN : advertiser === 'lodging' && SEMBO_LANGS.has(lang) ? SEMBO_FI : ADVERTISERS[advertiser];
   if (!a) return null;
 
   const href =
@@ -336,7 +343,7 @@ export default function PartnerAd({ advertiser, placement, className = '' }: Pro
                 <img src={a.logo} alt={a.name} className="max-h-11 w-auto object-contain" loading="lazy" decoding="async" />
               ) : (
                 <span
-                  className="font-heading text-2xl font-semibold tracking-tight"
+                  className="font-heading text-2xl font-semibold leading-tight tracking-tight text-center"
                   style={{ color: a.plateBg === '#FFFFFF' ? a.accent : '#FFFFFF' }}
                 >
                   {a.wordmark?.text}

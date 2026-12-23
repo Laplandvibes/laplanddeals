@@ -115,7 +115,7 @@ const rawOffers = (lang: TripLang): RawOffer[] => {
       sv: 'Saariselkä · norrskensbältet',
     },
     blurb: {
-      en: 'Only a few dozen glass-igloo properties exist in the entire region. Christmas weeks book out by August, so open Sembo to see what\'s left tonight.',
+      en: 'Only a few dozen glass-igloo properties exist in the entire region. Christmas weeks book out by August, so check Sembo or Trip.com to see what\'s left tonight.',
       fi: 'Koko alueella on vain muutamia kymmeniä lasi-iglukohteita. Jouluviikot varataan loppuun jo elokuussa. Katso Sembosta, mitä tälle illalle on jäljellä.',
       de: 'In der gesamten Region gibt es nur einige Dutzend Glas-Iglu-Unterkünfte. Die Weihnachtswochen sind schon im August ausgebucht, öffnen Sie Sembo und sehen Sie, was heute Abend noch frei ist.',
       ja: '地域全体でもグラスイグルーの宿は数十軒しかありません。クリスマスの週は8月までに満室に。Trip.comを開いて今夜の空き状況をご確認ください。',
