@@ -2,7 +2,9 @@
 // Run on GitHub Actions before `npm run build` so og-jako.mjs picks up all 12-language cards.
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { createRequire } from 'node:module';
+const req = createRequire(import.meta.url);
+const { chromium } = req(process.env.PW_MODULE || 'playwright-core');
 import { SEO_META } from '../src/locales/seoMeta.ts';
 
 const ROOT = process.cwd();
