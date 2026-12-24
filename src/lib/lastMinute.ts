@@ -30,6 +30,7 @@ interface OfferBase {
   until: string;
   image: string;
   company: { name: string; businessId: string | null };
+  demo?: boolean;
 }
 
 export interface TourPrice {
