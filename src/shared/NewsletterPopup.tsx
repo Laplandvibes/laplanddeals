@@ -137,6 +137,15 @@ const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/laplandvibes',
 };
 
+/** Kirjoituskohta on lomakkeen kentässä tai toinen ikkuna on näkyvissä. */
+function visitorBusy(): boolean {
+  const el = document.activeElement;
+  if (el?.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]')) return true;
+  return [...document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]')].some(
+    (d) => d.getClientRects().length > 0 && getComputedStyle(d).visibility !== 'hidden',
+  );
+}
+
 type Status = 'hidden' | 'visible' | 'loading' | 'success' | 'already' | 'error';
 
 interface StoredState {
@@ -792,7 +801,7 @@ const KIRJE_STYLES = `
   .lvk.lvk .lvk-nappi { width: 100%; height: 50px; }
   .lvk.lvk .lvk-lomake .lvk-nappi { grid-column: 1; grid-row: auto; }
   .lvk.lvk .lvk-kiinni { right: 12px; top: 19px; }
-  .lvk.lvk .lvk-virhe { margin: 0 0 12px; }
+  .lvk.lvk .lvk-virhe { margin: 14px 0 2px; }
   }
 @media (max-width: 700px) and (orientation: portrait) and (max-height: 700px) {
   .lvk.lvk .lvk-aiheet img { height: 40px; }
@@ -981,6 +990,9 @@ export default function NewsletterPopup({
       // A newsletter prompt must not cover an unanswered cookie choice.
       if (document.querySelector('[data-lv-cookie-prompt]')) { pending = true; return; }
       fired = true;
+      // Kävijä kirjoittaa tai toinen ikkuna on auki (esim. alaosan yhteydenotto): ei avata tällä sivulla lainkaan. Ennen ikkuna
+      // aukesi lomakkeen päälle ja vei kirjoituskohdan (Sivustovahti 24.12.2026). Seuraavalla sivulla ikkuna voi taas aueta.
+      if (visitorBusy()) return;
       try { sessionStorage.setItem(sessionShownKey, '1'); } catch { /* private mode */ }
       setStatus('visible');
       trackView();
@@ -1108,9 +1120,11 @@ export default function NewsletterPopup({
       writeStored(storageKey, { subscribed: Date.now() });
       setEmail('');
     } catch (err: any) {
-      setErrorMsg(err?.message || D.errorGeneric);
+      // Lukija saa virheen omalla kielellään. Palvelimen ja selaimen omat lauseet ("Failed to fetch") ovat englantia, joten ne
+      // menevät vain mittaukseen (25.12.2026).
+      setErrorMsg(D.errorGeneric);
       setStatus('error');
-      track('nl_error', funnelData);
+      track('nl_error', { ...funnelData, reason: String(err?.message ?? '').slice(0, 60) });
     }
   };
 

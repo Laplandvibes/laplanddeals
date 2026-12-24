@@ -28,7 +28,7 @@ export default function Terms() {
   // ruudunlukijalle kaksi maamerkkiä. Verkostosweep 13.8.2026: tämä oli
   // ainoa sivusto 27:stä jolla vika oli jäljellä. Älä muuta takaisin.
   return (
-    <div className="pt-20">
+    <div className="asa-laki">
       <PageSeo
         title={META[lang].seoTitle}
         description={META[lang].seoDescription}

@@ -142,9 +142,9 @@ const it: SectionCopy = {
     h1: 'tariffe in tempo reale, stanotte.',
     sub:
       "Igloo di vetro sotto la fascia aurorale, hotel a bordo pista a Levi, lodge nella natura a Ylläs, hotel per famiglie a Rovaniemi. Confronti le tariffe di stanotte in tempo reale.",
-    seoTitle: 'Offerte hotel Lapponia, Igloo di vetro, pista, baite',
+    seoTitle: "Offerte hotel e baite in Lapponia. Camere libere",
     seoDesc:
-      'Tariffe in tempo reale per igloo di vetro, soggiorni a bordo pista, hotel per famiglie e lodge nella natura in tutta la Lapponia finlandese.',
+      "Hotel e proprietari di baite nella Lapponia finlandese pubblicano qui le notti disponibili a prezzo ridotto. Si prenota direttamente con la struttura.",
     bottomTitle: 'Non trova la Sua destinazione?',
     bottomLead: 'Cerchi qualsiasi località della Lapponia direttamente su Trip.com.',
     bottomCta: 'Sfoglia tutti gli hotel della Lapponia →',
@@ -155,9 +155,9 @@ const it: SectionCopy = {
     h1: 'disponibilità in tempo reale.',
     sub:
       "Safari con husky, cacce all'aurora, spedizioni in motoslitta, visite a fattorie di renne, pesca sul ghiaccio. Disponibilità in tempo reale su GetYourGuide, niente timer falsi, niente percentuali inventate.",
-    seoTitle: 'Offerte attività Lapponia, Husky, aurora, motoslitta',
+    seoTitle: "Escursioni last minute in Lapponia. Posti liberi",
     seoDesc:
-      "Tariffe GetYourGuide in tempo reale su safari con gli husky, cacce all'aurora, motoslitte, fattorie di renne e pesca sul ghiaccio in Lapponia finlandese.",
+      "Gli organizzatori della Lapponia finlandese pubblicano qui i posti liberi a prezzo ridotto. Orario di partenza, durata e prezzo si vedono prima di prenotare.",
     bottomTitle: 'Sfogli il catalogo completo della Lapponia',
     bottomLead: '900+ tour, escursioni giornaliere e avventure di più giorni su GetYourGuide.',
     bottomCta: 'Tutte le attività in Lapponia →',

@@ -1,0 +1,171 @@
+/* Alasivujen yhteinen vaalea yläosa ja lakisivut (malli: laplandgifts & laplandwork). */
+.asa {
+  padding: 28px 0 36px;
+  background: linear-gradient(180deg, #DCE9F7 0%, #EAF2FB 60%, var(--ev-lumi) 100%);
+  border-bottom: 1px solid #D5E2F0;
+  font-family: var(--font-body);
+  color: var(--ev-teksti);
+}
+.asa-sisus {
+  width: min(100% - 2 * var(--ev-reuna), var(--ev-max));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .asa { padding: 40px 0 48px; }
+  .asa--kuva .asa-sisus {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+.asa-teksti {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.asa-yla {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ev-pinkki);
+}
+.asa h1 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 760;
+  font-size: clamp(30px, 4.4vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -.032em;
+  color: var(--ev-muste);
+  text-wrap: balance;
+  hyphens: manual;
+}
+.asa-johdanto {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 17.5px;
+  line-height: 1.58;
+  color: var(--ev-teksti);
+}
+.asa-toiminnot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.asa-kuva {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ev-reunaviiva);
+  border-radius: 22px;
+  background: #C9D8E8;
+  box-shadow: var(--ev-varjo-iso);
+  aspect-ratio: 16 / 10;
+}
+.asa-kuva img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Lakisivut (shared/Legal) ja 404 */
+.asa-laki {
+  padding: 28px 0 calc(clamp(30px, 4.4vw, 64px) + 44px);
+  background: linear-gradient(180deg, #DCE9F7 0, #E8F1FA 160px, var(--ev-lumi) 340px);
+  color: var(--ev-teksti);
+  font-family: var(--font-body);
+  font-weight: 450;
+}
+.asa-laki .bg-deep-night {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ev-teksti);
+}
+.asa-laki section.bg-deep-night {
+  margin-top: 40px;
+  scroll-margin-top: 80px;
+}
+.asa-laki .bg-deep-night > .max-w-3xl,
+.asa-laki > .ev-sisus {
+  width: min(100% - 2 * var(--ev-reuna), var(--ev-max));
+  max-width: none;
+  margin-inline: auto;
+  padding: 0;
+}
+.asa-laki :is(h1, h2, h3) {
+  font-family: var(--font-body);
+  font-weight: 740;
+  letter-spacing: -.026em;
+  text-transform: none;
+  color: var(--ev-muste);
+}
+.asa-laki h1 {
+  margin: 4px 0 10px;
+  font-size: clamp(28px, 24px + 1.2vw, 44px);
+  line-height: 1.1;
+  hyphens: manual;
+}
+.asa-laki h2 {
+  margin-bottom: 8px;
+  font-size: clamp(20px, 18.5px + .4vw, 25px);
+  line-height: 1.22;
+}
+.asa-laki header h2 {
+  font-size: clamp(24px, 21px + .8vw, 34px);
+  line-height: 1.14;
+}
+.asa-laki h3 {
+  margin-bottom: 6px;
+  font-size: 18.5px;
+  line-height: 1.3;
+}
+.asa-laki :is(p, li, div, span, td, th, strong) { color: var(--ev-teksti); }
+.asa-laki :is(p, ul, ol) { max-width: 82ch; font-size: 16px; line-height: 1.62; }
+.asa-laki .uppercase {
+  margin-bottom: 4px;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: #BE185D;
+}
+.asa-laki :is(a, button) {
+  font-weight: 650;
+  color: var(--ev-sini);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.asa-laki .rounded-xl {
+  border: 1px solid #9DB4D2 !important;
+  background: #fff !important;
+  box-shadow: var(--ev-varjo);
+}
+.asa-laki .rounded-lg { border-color: #9DB4D2; }
+.asa-laki span.rounded-full {
+  border: 1px solid #9DB4D2;
+  background: #E4EDF8;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ev-sini);
+}
+.asa-laki :is(a, button).rounded-full {
+  min-height: 48px;
+  padding-inline: 24px;
+  border: 1.5px solid var(--ev-sini);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ev-sini);
+  text-decoration: none;
+}

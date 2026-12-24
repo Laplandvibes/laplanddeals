@@ -24,7 +24,7 @@ const META: Record<Lang, { seoTitle: string; seoDescription: string }> = {
 export default function PrivacyPolicy() {
   const lang = useLang();
   return (
-    <main className="pt-20">
+    <main className="asa-laki">
       <PageSeo
         title={META[lang].seoTitle}
         description={META[lang].seoDescription}

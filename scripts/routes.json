@@ -3,71 +3,21 @@
     "path": "/",
     "pageFile": "src/pages/Home.tsx",
     "harvestFiles": [
-      "src/pages/Home.tsx"
-    ],
-    "copyKey": "hero",
-    "harvestKeys": [
-      "flashBand",
-      "live",
-      "sections",
-      "tiles",
-      "trust",
-      "faq",
-      "related"
+      "src/pages/Home.tsx",
+      "src/locales/dealsUi.ts"
     ]
   },
   {
     "path": "/hotels",
     "copyKey": "hotelsPage",
-    "harvestRecord": [
-      {
-        "file": "src/data/offers.ts",
-        "key": "igloo-saariselka",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "levi-ski",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "rovaniemi-hotels",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "yllas-cabins",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "ruka-hotels",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "inari-stays",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "summer-midnight-sun",
-        "by": "id",
-        "mode": "localeMap"
-      }
-    ],
     "ogImage": "/og/hotels.jpg",
     "ogCard": {
       "hero": "/images/offer-igloo-saariselka.webp",
       "line": "Live hotel and cabin rates, tonight"
-    }
+    },
+    "harvestFiles": [
+      "src/locales/dealsUi.ts"
+    ]
   },
   {
     "path": "/cars",
@@ -136,55 +86,14 @@
   {
     "path": "/activities",
     "copyKey": "activitiesPage",
-    "harvestRecord": [
-      {
-        "file": "src/data/offers.ts",
-        "key": "husky-safaris",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "aurora-hunts",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "snowmobile",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "reindeer-tours",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "ice-fishing",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "day-trips",
-        "by": "id",
-        "mode": "localeMap"
-      },
-      {
-        "file": "src/data/offers.ts",
-        "key": "summer-hiking",
-        "by": "id",
-        "mode": "localeMap"
-      }
-    ],
     "ogImage": "/og/activities.jpg",
     "ogCard": {
       "hero": "/images/offer-husky-safaris.webp",
       "line": "Husky and reindeer tours, live slots"
-    }
+    },
+    "harvestFiles": [
+      "src/locales/dealsUi.ts"
+    ]
   },
   {
     "path": "/packages",
@@ -202,7 +111,8 @@
         "by": "id",
         "mode": "localeMap"
       }
-    ]
+    ],
+    "ogImage": "/og/packages.jpg"
   },
   {
     "path": "/summer",
@@ -220,7 +130,8 @@
         "by": "id",
         "mode": "localeMap"
       }
-    ]
+    ],
+    "ogImage": "/og/summer.jpg"
   },
   {
     "path": "/privacy",

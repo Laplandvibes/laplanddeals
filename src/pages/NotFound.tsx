@@ -15,7 +15,7 @@ export default function NotFound() {
   // page's <main>. Without it the 404 route shipped two nested landmarks --
   // measured from the rendered DOM 2026-08-13, invisible to grep.
   return (
-    <SharedNotFound
+    <div className="asa-laki"><SharedNotFound
       landmark={false}
       lang={lang}
       siteName="LaplandDeals"
@@ -25,6 +25,6 @@ export default function NotFound() {
         { href: to('/activities'), label: c.activities },
         { href: to('/packages'), label: c.packages },
       ]}
-    />
+    /></div>
   );
 }

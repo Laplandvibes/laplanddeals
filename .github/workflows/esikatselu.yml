@@ -1,0 +1,87 @@
+name: Esikatselu (uusi ilme, ei julkaise tuotantoon)
+
+on:
+  push:
+    branches:
+      - 'esikatselu/**'
+  workflow_dispatch:
+
+concurrency:
+  group: esikatselu-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - run: npm ci
+      - name: Unit tests
+        run: node --test scripts/last-minute.test.mjs
+
+      - name: Install Playwright (for OG cards & verification)
+        run: npm i --no-save --no-audit --no-fund playwright-core@1.56
+
+      - name: Generate light-mode OG cards
+        run: node scripts/make-light-og.mjs
+
+      - name: Build site
+        run: npm run build
+
+      - name: LV-portit — lv-ops (vain luku)
+        id: lvops
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: Laplandvibes/lv-ops
+          ssh-key: ${{ secrets.LV_OPS_DEPLOY_KEY }}
+          path: _lv-ops
+          sparse-checkout: |
+            /*
+            !/_reissu-*/
+          sparse-checkout-cone-mode: false
+
+      - name: LV-portit — dist
+        if: ${{ steps.lvops.outcome == 'success' }}
+        env:
+          SIVUSTO_DIR: laplanddeals-new
+        run: |
+          mv _lv-ops "$RUNNER_TEMP/lv-ops"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/lv-ops/$SIVUSTO_DIR"
+          cd "$RUNNER_TEMP/lv-ops"
+          npm ci --no-audit --no-fund
+          node scripts/portti.mjs --site "$SIVUSTO_DIR" --taso dist
+
+      - name: Deploy preview to Cloudflare Pages (branch esikatselu-uusi-ilme)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=laplanddeals --branch=esikatselu-uusi-ilme
+
+      - name: Wait for preview propagation & capture screenshots + E2E
+        run: |
+          sleep 8
+          node scripts/preview-verify.mjs https://esikatselu-uusi-ilme.laplanddeals.pages.dev preview-shots
+
+      - name: Upload preview screenshots & light OG cards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deals-esikatselu-kuvat
+          path: |
+            preview-shots/
+            public/og-winter.jpg
+            public/og-summer.jpg
+            public/og-default.jpg
+            public/og/
+          retention-days: 7

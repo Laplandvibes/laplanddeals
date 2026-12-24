@@ -142,9 +142,9 @@ const fi: SectionCopy = {
     h1: 'vapaat huoneet tänä iltana.',
     sub:
       'Lasi-iglut revontulivyöhykkeellä, rinneläheiset kohteet Levillä, erämaalodget Ylläksellä, perhehotellit Rovaniemellä. Vertaile tämän illan hintoja reaaliajassa.',
-    seoTitle: 'Lapin hotellitarjoukset, lasi-iglut, rinne, mökit',
+    seoTitle: "Majoitustarjoukset Lapissa. Vapaat huoneet ja mökit",
     seoDesc:
-      'Ajantasaiset hinnat lasi-igluihin, rinneläheisiin majoituksiin, perhehotelleihin ja erämaalodgeihin Suomen Lapissa. Last-minute- ja kauden lopun mökkiöitä.',
+      "Hotellihuone tai mökki Lapista alennuksella, myös äkkilähdöllä. Majoittajat ilmoittavat vapaat huoneet ja mökit itse, ja varaat suoraan majoituspaikasta.",
     bottomTitle: 'Eikö kohdetta löytynyt?',
     bottomLead: 'Hae mitä tahansa Lapin paikkakuntaa suoraan Sembosta.',
     bottomCta: 'Selaa kaikkia Lapin hotelleja →',
@@ -155,9 +155,9 @@ const fi: SectionCopy = {
     h1: 'reaaliaikainen saatavuus.',
     sub:
       'Huskysafarit, revontulisafarit, moottorikelkkaretket, porotilavierailut, pilkkiminen. Live-saatavuus GetYourGuidessa, ei valeajastimia, ei keksittyjä prosentteja.',
-    seoTitle: 'Lapin aktiviteettitarjoukset, husky, revontulet, kelkka',
+    seoTitle: "Viime hetken retket Lapissa. Vapaat paikat alennuksella",
     seoDesc:
-      'GetYourGuiden senhetkiset hinnat huskysafareihin, revontulisafareihin, moottorikelkkaretkiin, porotiloihin ja pilkkimiseen Suomen Lapissa. Last-minute-paikkoja.',
+      "Retkien järjestäjät ilmoittavat tänne vapaat paikkansa alennuksella. Näet lähtöajan, keston ja hinnan ennen kuin varaat. Päättynyt tarjous poistuu listalta.",
     bottomTitle: 'Selaa koko Lapin valikoimaa',
     bottomLead: '900+ retkeä, päiväreissua ja monipäiväistä seikkailua GetYourGuidessa.',
     bottomCta: 'Kaikki Lapin aktiviteetit →',

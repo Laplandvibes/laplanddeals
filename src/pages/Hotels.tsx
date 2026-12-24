@@ -1,75 +1,103 @@
+import { Link } from 'react-router-dom';
 import PageSeo, { pillarBreadcrumb } from '../components/PageSeo';
-import OffersGrid from '../components/OffersGrid';
+import PageBreadcrumb from '../components/PageBreadcrumb';
+import AlasivunAlku from '../components/AlasivunAlku';
+import LastMinuteBoard from '../components/LastMinuteBoard';
 import NewsletterSection from '../components/NewsletterSection';
 import PhotoCredits from '../components/PhotoCredits';
-import { creditItems } from '../data/offerPhotos';
-import PillarHeader from '../components/PillarHeader';
-import AffiliateCTA from '../components/AffiliateCTA';
-import PartnerAd from '../components/PartnerAd';
-import TonightStrip from '../components/TonightStrip';
-import LiveCabins from '../components/LiveCabins';
-import LiveSheet from '../components/LiveSheet';
-import { getOffers } from '../data/offers';
-import { useLang, LANG_PREFIX } from '../i18n/useLang';
-import { COPY } from '../locales/copy';
+import { AppPromoHero } from '../components/AppPromo';
+import { Nuoli, OsionOtsikko, taustat } from '../components/evOsat';
+import { useDealsFilter } from '../lib/useDealsFilter';
+import { useLastMinuteData } from '../lib/useLastMinuteData';
+import { useLang, useLocalePath, LANG_PREFIX } from '../i18n/useLang';
+import { SEO_META } from '../locales/seoMeta';
+import { DEALS_UI } from '../locales/dealsUi';
+import { OFFER_PHOTOS } from '../data/offerPhotos';
 
 export default function Hotels() {
   const lang = useLang();
-  const c = COPY[lang].hotelsPage;
-  const items = getOffers({ category: 'hotels', lang });
+  const to = useLocalePath();
+  const seo = SEO_META['/hotels/'][lang];
+  const ui = DEALS_UI[lang];
   const path = lang === 'en' ? '/hotels' : `/${LANG_PREFIX[lang]}/hotels`;
+
+  const { filter, updateFilter, resetFilter } = useDealsFilter('hotels', 'room');
+  const data = useLastMinuteData('room');
+
+  const credits = [
+    { key: 'igloo-saariselka', label: OFFER_PHOTOS['igloo-saariselka'].place },
+    ...(data.isDemoMode
+      ? [
+          { key: 'levi-ski', label: OFFER_PHOTOS['levi-ski'].place },
+          { key: 'ruka-hotels', label: OFFER_PHOTOS['ruka-hotels'].place },
+          { key: 'inari-stays', label: OFFER_PHOTOS['inari-stays'].place },
+        ]
+      : []),
+  ];
 
   return (
     <>
       <PageSeo
-        title={c.seoTitle}
-        description={c.seoDesc}
+        title={seo.title}
+        description={seo.description}
         path={path}
-        jsonLd={[pillarBreadcrumb('Hotels', path)]}
+        jsonLd={[pillarBreadcrumb(seo.h1, path)]}
       />
 
-      <PillarHeader
-        eyebrow={c.eyebrow}
-        h1Italic={c.h1Italic}
-        h1={c.h1}
-        sub={c.sub}
+      <PageBreadcrumb />
+      <AlasivunAlku
+        eyebrow={ui.filter.kindRoom}
+        title={seo.h1}
+        description={seo.description}
         hero="hotels"
+      >
+        <a href="#vapaat-paikat" className="ev-nappi ev-nappi--teko no-underline">
+          {ui.filter.heroCta}
+        </a>
+        <Link to={to('/activities')} className="ev-nappi ev-nappi--toinen no-underline">
+          {ui.browse.activitiesCta} <Nuoli />
+        </Link>
+      </AlasivunAlku>
+
+      <LastMinuteBoard
+        mode="room"
+        showInlineFilter
+        offers={data.offers}
+        loading={data.loading}
+        now={data.now}
+        filter={filter}
+        places={data.places}
+        onChangeFilter={updateFilter}
+        onResetFilter={resetFilter}
+        onImageError={data.dropImage}
+        previewAllowed={data.previewAllowed}
+        isDemoMode={data.isDemoMode}
+        forceEmptyPreview={data.forceEmptyPreview}
+        onToggleEmptyPreview={data.setForceEmptyPreview}
       />
 
-      {/* "Tonight's hotel deals" (hero + nav CTA) lands here: searches pinned to tonight, then the cabin feed. */}
-      <LiveSheet intro={false}>
-        <TonightStrip kicker />
-        <LiveCabins limit={6} kicker />
-      </LiveSheet>
-
-      <section className="relative py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <OffersGrid offers={items} />
-          <PartnerAd advertiser="lodging" placement="hotels_pillar" className="mt-12 sm:mt-16" />
+      <section className="ev-osio" style={taustat('lumi', 'jaa')} aria-labelledby="hotels-guide-title">
+        <div className="ev-sisus">
+          <OsionOtsikko id="hotels-guide-title" otsikko={ui.hotelsGuide.title} johdanto={ui.hotelsGuide.lead} />
+          <ol className="ld-askeleet">
+            {ui.hotelsGuide.cards.map((card, idx) => (
+              <li key={card.title} className="ld-askel">
+                <span className="ld-askel-nro" aria-hidden="true">{idx + 1}</span>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      <section className="bg-cream-2 py-14 border-y border-line">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-3">
-            {c.bottomTitle}
-          </h2>
-          <p className="text-ink-soft mb-7 max-lg:mx-auto max-lg:w-fit max-lg:text-left">
-            {c.bottomLead}
-          </p>
-          <AffiliateCTA
-            partner="hotels"
-            sid="hotels_pillar_browse_all"
-            destination="Lapland, Finland"
-            className="inline-flex items-center gap-2 bg-vibe-pink hover:bg-vibe-pink-2 text-ivory font-bold uppercase tracking-[0.1em] text-[13px] px-7 py-4 rounded-full no-underline"
-          >
-            {c.bottomCta}
-          </AffiliateCTA>
+      <section className="ev-osio" style={taustat('jaa', 'lumi')}>
+        <div className="ev-sisus">
+          <AppPromoHero />
         </div>
       </section>
 
-      <PhotoCredits items={creditItems(items)} />
-
+      <PhotoCredits items={credits} />
       <NewsletterSection />
     </>
   );

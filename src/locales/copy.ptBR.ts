@@ -142,9 +142,9 @@ const ptBR: SectionCopy = {
     h1: 'preços reais, hoje à noite.',
     sub:
       'Iglus de vidro sob o cinturão de aurora, acomodações ao pé da pista em Levi, lodges no meio da floresta em Ylläs, hotéis para a família em Rovaniemi. Compare as tarifas desta noite em tempo real.',
-    seoTitle: 'Ofertas de hotéis na Lapônia, Iglus de vidro e cabanas',
+    seoTitle: "Ofertas de hotéis e cabanas na Lapônia. Quartos livres",
     seoDesc:
-      'Preços em tempo real para iglus de vidro, hospedagens ao pé da pista, hotéis para famílias e lodges na natureza em toda a Lapônia finlandesa.',
+      "Hotéis e donos de cabanas na Lapônia finlandesa publicam aqui as noites disponíveis com desconto. Você reserva diretamente com a hospedagem.",
     bottomTitle: 'Não encontrou seu destino?',
     bottomLead: 'Busque qualquer cidade da Lapônia direto no Trip.com.',
     bottomCta: 'Ver todos os hotéis da Lapônia →',
@@ -155,9 +155,9 @@ const ptBR: SectionCopy = {
     h1: 'disponibilidade em tempo real.',
     sub:
       'Safáris com huskies, caça à aurora, expedições de snowmobile, visitas a fazendas de renas, pesca no gelo. Disponibilidade real no GetYourGuide, sem cronômetros falsos, sem porcentagens inventadas.',
-    seoTitle: 'Ofertas de atividades na Lapônia, Husky, aurora e mais',
+    seoTitle: "Passeios de última hora na Lapônia. Vagas livres",
     seoDesc:
-      'Preços em tempo real no GetYourGuide em safáris com huskies, caça à aurora, snowmobile, fazendas de renas e pesca no gelo na Lapônia finlandesa.',
+      "Operadores da Lapônia finlandesa publicam aqui as vagas livres dos passeios com desconto. Você vê o horário de saída, a duração e o preço antes de reservar.",
     bottomTitle: 'Veja o catálogo completo da Lapônia',
     bottomLead: 'Mais de 900 passeios, bate-volta e aventuras de vários dias no GetYourGuide.',
     bottomCta: 'Todas as atividades da Lapônia →',

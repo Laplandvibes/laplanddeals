@@ -142,9 +142,9 @@ const nl: SectionCopy = {
     h1: 'live prijzen, vannacht.',
     sub:
       "Glazen iglo's in de noorderlichtgordel, hotels aan de piste in Levi, wildernislodges in Ylläs, gezinshotels in Rovaniemi. Vergelijk de actuele tarieven voor vanavond.",
-    seoTitle: "Lapland-hotelaanbiedingen: glazen iglo's, piste, wildernis",
+    seoTitle: "Hotelaanbiedingen in Lapland. Vrije kamers en huisjes",
     seoDesc:
-      "Live prijzen voor glazen iglo's, ski-in-verblijven, gezinshotels en wildernislodges in heel Fins Lapland. Last-minute en eindseizoens-hutnachten.",
+      "Hotels en verhuurders van huisjes in Fins Lapland plaatsen hier hun beschikbare nachten met korting. U boekt rechtstreeks bij de accommodatie, ook last minute.",
     bottomTitle: 'Ziet u uw bestemming niet?',
     bottomLead: 'Zoek elke plaats in Lapland direct op Trip.com.',
     bottomCta: 'Alle Lapland-hotels bekijken →',
@@ -155,9 +155,9 @@ const nl: SectionCopy = {
     h1: 'realtime beschikbaarheid.',
     sub:
       "Husky-safari's, noorderlicht-jachten, sneeuwscooter-expedities, bezoeken aan rendierboerderijen, ijsvissen. Live beschikbaarheid op GetYourGuide, geen valse timers, geen verzonnen percentages.",
-    seoTitle: 'Lapland-activiteiten: husky, noorderlicht, sneeuwscooter',
+    seoTitle: "Lastminute-excursies in Lapland. Vrije plekken",
     seoDesc:
-      "Live GetYourGuide-prijzen voor husky-safari's, noorderlicht-jachten, sneeuwscootertours, rendierboerderijen en ijsvissen in heel Fins Lapland.",
+      "Organisatoren van excursies in Fins Lapland plaatsen hier hun vrije plekken met korting. U ziet de vertrektijd, de duur en de prijs voordat u boekt.",
     bottomTitle: 'Blader door de volledige Lapland-catalogus',
     bottomLead: '900+ tours, dagtrips en meerdaagse avonturen op GetYourGuide.',
     bottomCta: 'Alle Lapland-activiteiten →',
