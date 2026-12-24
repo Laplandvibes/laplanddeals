@@ -201,7 +201,7 @@ const sv: SectionCopy = {
   packagesPage: {
     introTitle: 'Varför vi inte säljer ett färdigt paket',
     introP1: 'En paketerad Lapplandsvecka buntar ihop flyg, hotell och två aktiviteter bakom ett pris. Vi listar samma byggstenar var för sig: flyget, boendet, hunddagen, norrskenskvällen. Du bokar var och en till partnerns livepris, så att du ser vad varje del kostar.',
-    introP2: 'De flesta resor landar på fyra till sju nätter, vilket räcker till två eller tre stora aktiviteter plus den vädermarginal som norrskensjakt kräver. Bygg utifrån boendet: sängen avgör vilken flygplats som är rätt och vilka aktiviteter som ligger inom räckhåll, inte tvärtom.',
+    introP2: 'De flesta resor landar på fyra till sju nätter, vilket räcker till två eller tre stora aktiviteter plus den vädermarginal som norrskensjakt kräver. Bygg utifrån boendet: sängen avgör vilken flygplats som är rätt och vilka aktiviteter som ligger inom räckhåll, inte tvärtom. När du bokar flyg, boende och utflykter var för sig direkt hos arrangören ser du tydliga avbokningsvillkor för varje del.',
     eyebrow: 'Paket',
     h1Italic: 'Bygg din egen',
     h1: 'Lapplandsresa.',

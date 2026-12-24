@@ -39,8 +39,8 @@ export default function Flights() {
       {/* Editorial lead — the same copy block routes.json harvests as this
           route's copyKey, so reader and crawler get one text in one language. */}
       <section className="relative pt-14 sm:pt-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10">
-          <h2 className="font-heading text-3xl sm:text-4xl tracking-wide mb-4 text-center lg:text-left">{c.introTitle}</h2>
+        <div className="ev-sisus">
+          <h2 className="font-heading text-3xl sm:text-4xl tracking-wide mb-4 text-left">{c.introTitle}</h2>
           <p className="text-sm sm:text-base leading-relaxed mb-4 opacity-80">{c.introP1}</p>
           <p className="text-sm sm:text-base leading-relaxed opacity-80">{c.introP2}</p>
         </div>
@@ -52,14 +52,14 @@ export default function Flights() {
       </LiveSheet>
 
       <section className="relative py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ev-sisus">
           <OffersGrid offers={items} />
           <AffiliateDisclosure variant="block" className="mt-10 max-w-3xl" />
         </div>
       </section>
 
       <section className="bg-cream-2 py-14 border-y border-line">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-10 text-center">
+        <div className="ev-sisus text-center">
           <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-3">
             {c.bottomTitle}
           </h2>

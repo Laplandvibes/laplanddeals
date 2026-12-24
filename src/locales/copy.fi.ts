@@ -165,7 +165,7 @@ const fi: SectionCopy = {
   flightsPage: {
     introTitle: 'Mille Lapin kentälle kannattaa oikeasti lentää',
     introP1: 'Helsingistä on neljä käytännön porttia, ja oikean ratkaisee se, missä nukut, ei lipun hinta. Rovaniemi palvelee kaupunkia itseään, Ounasvaaraa ja itäistä tietä. Kittilä on lyhyt siirtymä Leville ja Ylläkselle. Ivalo kattaa Saariselän ja Inarin eli kaukaisen pohjoisen. Kuusamo on se, josta mennään Rukalle.',
-    introP2: 'Itse lento kestää noin puolitoista tuntia, joten halvempi lippu väärälle kentälle voi maksaa kaksi tuntia maantietä toisessa päässä. Hinnat haetaan kumppanilta livenä eikä tallenneta, ja reittejä lentävät Finnair ja Norwegian.',
+    introP2: 'Itse lento kestää noin puolitoista tuntia, joten halvempi lippu väärälle kentälle voi maksaa kaksi tuntia maantietä toisessa päässä. Hinnat haetaan kumppanilta livenä eikä tallenneta, ja reittejä lentävät Finnair ja Norwegian. Tarkista samalla matkatavaroiden ehdot ja jatkokuljetus kentältä kohteeseen ennen varauksen vahvistamista.',
     eyebrow: 'Lennot',
     h1Italic: 'Lennot Lappiin',
     h1: 'Trip.comin hinnat livenä.',
@@ -197,7 +197,7 @@ const fi: SectionCopy = {
   packagesPage: {
     introTitle: 'Miksi emme myy valmista pakettia',
     introP1: 'Valmis Lapin viikko niputtaa lennon, hotellin ja kaksi ohjelmaa yhden hinnan taakse. Me listaamme samat rakennuspalikat erikseen: lennon, majoituksen, huskypäivän, revontuli-illan. Varaat jokaisen kumppanin livehinnalla, joten näet, mitä kukin osa maksaa.',
-    introP2: 'Useimmat matkat ovat neljästä seitsemään yötä, mikä riittää kahteen tai kolmeen isoon ohjelmaan ja siihen säävaraan, jota revontulien jahtaaminen vaatii. Rakenna majoituksesta ulospäin: vuode ratkaisee, mikä lentokenttä on oikea ja mitkä ohjelmat ovat ulottuvilla, eikä toisin päin.',
+    introP2: 'Useimmat matkat ovat neljästä seitsemään yötä, mikä riittää kahteen tai kolmeen isoon ohjelmaan ja siihen säävaraan, jota revontulien jahtaaminen vaatii. Rakenna majoituksesta ulospäin: vuode ratkaisee, mikä lentokenttä on oikea ja mitkä ohjelmat ovat ulottuvilla, eikä toisin päin. Kun kokoat lennot, majoituksen ja retket erikseen suoraan palveluntarjoajilta, näet tarkat peruutusehdot jokaisesta osasta ja pystyt vaihtamaan retkipäivää sään mukaan ilman, että koko matkan varaus muuttuu. Jos etsit vain vapaita viime hetken huoneita tai retkipaikkoja lähipäiville, tarkista etusivun ajantasainen lista.',
     eyebrow: 'Matkapaketit',
     h1Italic: 'Rakenna oma',
     h1: 'Lapin reissusi.',

@@ -2,7 +2,9 @@
 // and verify interactive filter, Back button preservation, empty state, alignment at 1920px, and intercepted newsletter POST.
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
+import { createRequire } from 'node:module';
+const req = createRequire(import.meta.url);
+const { chromium } = req(process.env.PW_MODULE || 'playwright');
 
 const BASE = (process.argv[2] || '').replace(/\/+$/, '');
 const OUT = process.argv[3] || 'preview-shots';

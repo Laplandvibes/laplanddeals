@@ -71,7 +71,7 @@ jobs:
       - name: Wait for preview propagation & capture screenshots + E2E
         run: |
           sleep 8
-          node scripts/preview-verify.mjs https://esikatselu-uusi-ilme.laplanddeals.pages.dev preview-shots
+          PW_MODULE=/tmp/pw/node_modules/playwright node scripts/preview-verify.mjs https://esikatselu-uusi-ilme.laplanddeals.pages.dev preview-shots
 
       - name: Upload preview screenshots & light OG cards
         if: always()

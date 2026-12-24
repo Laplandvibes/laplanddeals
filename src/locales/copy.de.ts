@@ -197,7 +197,7 @@ const de: SectionCopy = {
   packagesPage: {
     introTitle: 'Warum wir kein fertiges Paket verkaufen',
     introP1: 'Eine paketierte Lapplandwoche bündelt Flug, Hotel und zwei Aktivitäten hinter einem Preis. Wir listen dieselben Bausteine einzeln: den Flug, die Unterkunft, den Huskytag, den Polarlichtabend. Sie buchen jeden zum Live-Tarif des Partners und sehen so, was jeder Teil kostet.',
-    introP2: 'Die meisten Reisen pendeln sich bei vier bis sieben Nächten ein, genug für zwei oder drei große Aktivitäten plus den Wetterpuffer, den die Polarlichtjagd braucht. Bauen Sie von der Unterkunft nach außen: Das Bett entscheidet, welcher Flughafen richtig ist und welche Aktivitäten in Reichweite liegen, nicht umgekehrt.',
+    introP2: 'Die meisten Reisen pendeln sich bei vier bis sieben Nächten ein, genug für zwei oder drei große Aktivitäten plus den Wetterpuffer, den die Polarlichtjagd braucht. Bauen Sie von der Unterkunft nach außen: Das Bett entscheidet, welcher Flughafen richtig ist und welche Aktivitäten in Reichweite liegen, nicht umgekehrt. Wenn Sie Flug, Zimmer und Ausflüge einzeln direkt beim Anbieter buchen, bleiben die Stornierungsbedingungen jedes Bausteins klar und flexibel.',
     eyebrow: 'Pakete',
     h1Italic: 'Bauen Sie Ihre eigene',
     h1: 'Lappland-Reise.',
