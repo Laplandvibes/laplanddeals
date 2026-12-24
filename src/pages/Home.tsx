@@ -374,7 +374,7 @@ export default function Home() {
         </div>
       </section>
 
-      <NewsletterSection />
+      <NewsletterSection topColor="#0B1220" />
     </>
   );
 }

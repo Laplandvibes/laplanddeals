@@ -3,7 +3,7 @@ import { useLang } from '../i18n/useLang';
 import { trackNewsletterSignup } from '../lib/analytics';
 
 /**
- * Verkoston yhteinen uutiskirjekortti (Vesa 23.12.2026: sama kaikilla sivustoilla, sääntö 118). Sivusto valitsee vain johdannon aiheen.
+ * Verkoston yhteinen uutiskirjekortti (Vesa 23.12.2026: sama kaikilla sivustoilla, sääntö 118). Sivusto valitsee vain johdannon aiheen ja yläreunan värin, joka on sama kuin yllä olevassa tummassa osiossa.
  * Otsikko, nappi, kuva, suostumus ja mitat tulevat yhteisestä osasta (lv-ops shared/uutiskirje), eikä niitä muuteta täällä.
  * Lähdetunnus `laplanddeals-section` pysyy samana, jotta tilausluvut jatkuvat. Kortti on sivun viimeinen osio. Ei lupauksia hälytyksistä.
  */
@@ -25,7 +25,8 @@ const JOHDANTO = {
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
-export default function NewsletterSection() {
+/** Yläväri on sama kuin yllä olevassa tummassa osiossa. Etusivun viimeinen osio on muita sivuja tummempi. */
+export default function NewsletterSection({ topColor = 'var(--color-deep-night)' }: { topColor?: string }) {
   const lang = useLang();
   return (
     <UutiskirjeKortti
@@ -33,6 +34,7 @@ export default function NewsletterSection() {
       source="laplanddeals-section"
       lang={lang}
       intro={JOHDANTO}
+      topColor={topColor}
       supabaseUrl={SUPABASE_URL}
       supabaseAnonKey={SUPABASE_ANON_KEY}
       onSubscribed={trackNewsletterSignup}
