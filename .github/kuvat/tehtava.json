@@ -1,0 +1,107 @@
+[
+ {
+  "nimi": "m-etusivu",
+  "osoite": "/fi/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "m-hotels",
+  "osoite": "/fi/hotels/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "m-cars",
+  "osoite": "/fi/cars/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "m-flights",
+  "osoite": "/fi/flights/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "m-activities",
+  "osoite": "/fi/activities/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "m-packages",
+  "osoite": "/fi/packages/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "m-summer",
+  "osoite": "/fi/summer/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "vainMittari": true,
+  "oma": true,
+  "saaOlla404": true
+ },
+ {
+  "nimi": "t-kortti",
+  "osoite": "/fi/",
+  "leveydet": [
+   390,
+   1280,
+   2560
+  ],
+  "css": ".lvuk"
+ },
+ {
+  "nimi": "t-yla",
+  "osoite": "/fi/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "css": "*:has(+ .lvuk)"
+ },
+ {
+  "nimi": "t-hotellit",
+  "osoite": "/fi/hotels/",
+  "leveydet": [
+   390,
+   1280
+  ],
+  "css": ".lvuk"
+ }
+]
