@@ -41,14 +41,26 @@ async function capture(name, urlPath, width, height, opts = {}) {
     await page.waitForTimeout(250);
   }
 
-  // Trigger lazy images by scrolling down and back up
+  // Trigger lazy images by scrolling down and back up, then wait for visible images to finish loading.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 700) {
+    const step = Math.max(500, Math.floor(window.innerHeight * 0.75));
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 40));
+      await new Promise((r) => setTimeout(r, 120));
     }
     window.scrollTo(0, 0);
-    await new Promise((r) => setTimeout(r, 200));
+    const visible = [...document.images].filter((i) => {
+      const r = i.getBoundingClientRect();
+      return r.width > 1 && r.height > 1;
+    });
+    await Promise.all(visible.map((img) => new Promise((resolve) => {
+      if (img.complete) return resolve();
+      const done = () => resolve();
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+      setTimeout(done, 10000);
+    })));
+    await new Promise((r) => setTimeout(r, 400));
   });
 
   const metrics = await page.evaluate(() => {
@@ -78,7 +90,9 @@ async function capture(name, urlPath, width, height, opts = {}) {
 
 // 1. Core screenshots: 390, 1280, 1920, 2560 px
 await capture('home-fi-390', '/fi/', 390, 844);
+await capture('home-fi-hero-390', '/fi/', 390, 844, { aboveFold: true });
 await capture('home-fi-1280', '/fi/', 1280, 800);
+await capture('home-fi-hero-1280', '/fi/', 1280, 800, { aboveFold: true });
 await capture('home-fi-1920', '/fi/', 1920, 1000);
 await capture('home-fi-2560', '/fi/', 2560, 1270);
 await capture('home-fi-hero-2560', '/fi/', 2560, 1270, { aboveFold: true });
