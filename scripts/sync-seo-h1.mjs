@@ -11,8 +11,8 @@ import { SEO_META } from '../src/locales/seoMeta.ts';
 import { DESTINATION_DEALS } from '../src/locales/rukaLevi.ts';
 
 const EXTRA = {
-  '/ruka': Object.fromEntries(Object.entries(DESTINATION_DEALS.ruka).map(([l, v]) => [l, { h1: v.h1, description: v.description }])),
-  '/levi': Object.fromEntries(Object.entries(DESTINATION_DEALS.levi).map(([l, v]) => [l, { h1: v.h1, description: v.description }])),
+  '/ruka/': Object.fromEntries(Object.entries(DESTINATION_DEALS.ruka).map(([l, v]) => [l, { h1: v.h1, description: v.description }])),
+  '/levi/': Object.fromEntries(Object.entries(DESTINATION_DEALS.levi).map(([l, v]) => [l, { h1: v.h1, description: v.description }])),
 };
 
 const DIST = path.resolve('dist');
