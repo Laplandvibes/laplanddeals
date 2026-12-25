@@ -969,8 +969,9 @@ const LVF_TYYLI = `
 .lvf-sini :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
 .lvf-val :is(a,button):focus-visible{outline:3px solid #DB2777;outline-offset:3px;border-radius:6px}
 .lvf-yla{padding-top:14px;padding-bottom:20px}
-.lvf:lang(ja){line-break:strict}
-@media (max-width:767.98px),(min-width:1280px){.lvf:lang(ja){word-break:auto-phrase}}
+.lvf:lang(ja){line-break:strict;word-break:auto-phrase}
+@media (min-width:768px) and (max-width:799.98px){.lvf:lang(ja){word-break:normal}}
+.lvf:lang(ko){word-break:keep-all;overflow-wrap:break-word}
 .lvf-logo{display:block;width:300px;max-width:100%;height:auto}
 .lvf-esittely{margin-top:14px!important;max-width:34ch;font-size:17px;line-height:1.45;color:#E3ECF8;text-wrap:pretty}
 .lvf .lvf-app{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:18px;padding:8px 24px;border-radius:999px;background:#DB2777;color:#fff;font-weight:700;transition:background .15s}
