@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { merkitseNosto, odotettava, seuraaOmaaVieritysta } from './nostot';
 
 // Uutiskirjeen kieliohje sivun kielestä (ei <html lang>:sta, joka on esirenderöinnissä aina 'en').
 // Kirjeitä lähtee vain suomeksi ja englanniksi, joten fi/en-sivulla ohje toistaisi itsestäänselvää
@@ -483,7 +484,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Close',
     closeLabel: 'Close',
     trust: "Only when there's something worth telling you about. Unsubscribe any time. We never share your email.",
-    errorGeneric: 'Subscription failed. Please try again.',
+    errorGeneric: 'Failed to subscribe. Please try again.',
     socialLead: 'Meanwhile, my posts from around Lapland:',
     founderAlt: 'Vesa, founder of LaplandVibes',
     consent: `Yes, send the LaplandVibes newsletter (travel tips, seasonal updates and offers) to this email address. I confirm I am 18 or over.`,
@@ -501,7 +502,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Sulje',
     closeLabel: 'Sulje',
     trust: 'Lähetämme vain silloin, kun on jotain oikeasti kerrottavaa. Tilauksen voi perua koska tahansa. Sähköpostia ei jaeta kolmansille.',
-    errorGeneric: 'Tilauksessa virhe. Yritä uudelleen.',
+    errorGeneric: 'Tilaus ei mennyt läpi. Kokeile vielä kerran.',
     socialLead: 'Sillä välin voit seurata postauksiani Lapin reissuilta:',
     founderAlt: 'Vesa, LaplandVibesin perustaja',
     consent: `LaplandVibes saa lähettää minulle uutiskirjettä (matkailuvinkkejä, sesonkitietoa ja tarjouksia) antamaani sähköpostiosoitteeseen. Olen täyttänyt 18 vuotta.`,
@@ -519,7 +520,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Schließen',
     closeLabel: 'Schließen',
     trust: 'Nur wenn etwas wirklich der Rede wert ist. Jederzeit kündbar. Wir teilen Ihre E-Mail nie.',
-    errorGeneric: 'Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.',
+    errorGeneric: 'Das Abonnement ist nicht durchgegangen. Bitte versuchen Sie es erneut.',
     socialLead: 'Bis dahin meine Posts aus Lappland:',
     founderAlt: 'Vesa, Gründer von LaplandVibes',
     consent: `Ja, LaplandVibes darf mir den Newsletter mit Reisetipps, Saisoninfos und Angeboten an diese E-Mail-Adresse senden. Ich bin mindestens 18 Jahre alt.`,
@@ -555,7 +556,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Cerrar',
     closeLabel: 'Cerrar',
     trust: 'Solo cuando hay algo que valga la pena. Cancele cuando quiera. Nunca compartimos su correo.',
-    errorGeneric: 'Suscripción fallida. Inténtelo de nuevo.',
+    errorGeneric: 'Algo salió mal. Inténtelo de nuevo.',
     socialLead: 'Mientras tanto, mis publicaciones desde Laponia:',
     founderAlt: 'Vesa, fundador de LaplandVibes',
     consent: `Acepto recibir en mi correo el boletín de LaplandVibes (consejos de viaje, información de temporada y ofertas) y confirmo que tengo al menos 18 años.`,
@@ -573,7 +574,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Fechar',
     closeLabel: 'Fechar',
     trust: 'Apenas quando vale a pena destacar. Cancele a qualquer momento. Nunca compartilhamos seu e-mail.',
-    errorGeneric: 'Falha na inscrição. Tente novamente.',
+    errorGeneric: 'Algo deu errado. Tente novamente.',
     socialLead: 'Enquanto isso, meus posts da Lapônia:',
     founderAlt: 'Vesa, fundador do LaplandVibes',
     consent: `Aceito receber a newsletter do LaplandVibes no e-mail informado, com dicas de viagem, informações de temporada e ofertas. Tenho 18 anos ou mais.`,
@@ -591,7 +592,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: '关闭',
     closeLabel: '关闭',
     trust: '只在真正值得通知时发送。随时可取消。我们绝不分享您的邮箱。',
-    errorGeneric: '订阅失败。请重试。',
+    errorGeneric: '出错了，请重试。',
     socialLead: '在此期间，看看我在拉普兰的动态：',
     founderAlt: 'LaplandVibes创始人Vesa',
     consent: `我同意 LaplandVibes 向我填写的邮箱发送订阅邮件，内容包括拉普兰旅行建议、季节资讯和优惠信息，并确认本人已年满18周岁。`,
@@ -609,7 +610,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: '닫기',
     closeLabel: '닫기',
     trust: '정말 가치 있는 소식만 보내드립니다. 언제든 해지 가능. 이메일을 공유하지 않습니다.',
-    errorGeneric: '구독 실패. 다시 시도해 주세요.',
+    errorGeneric: '구독에 실패했습니다. 다시 시도해 주세요.',
     socialLead: '그동안 라플란드 여행 게시물을 만나보세요:',
     founderAlt: 'LaplandVibes 창립자 베사',
     consent: `입력한 이메일 주소로 LaplandVibes가 보내는 여행 팁·시즌 정보·프로모션 소식 뉴스레터 수신에 동의하며, 만 18세 이상임을 확인합니다.`,
@@ -627,7 +628,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Fermer',
     closeLabel: 'Fermer',
     trust: 'Uniquement quand cela vaut le coup. Désabonnement à tout moment. Nous ne partageons jamais votre e-mail.',
-    errorGeneric: 'Inscription échouée. Veuillez réessayer.',
+    errorGeneric: "Une erreur s'est produite. Veuillez réessayer.",
     socialLead: 'En attendant, mes publications de Laponie :',
     founderAlt: 'Vesa, fondateur de LaplandVibes',
     consent: `J'accepte de recevoir la newsletter LaplandVibes (conseils voyage, infos saisonnières, offres) à cette adresse e-mail et je confirme avoir 18 ans ou plus.`,
@@ -645,7 +646,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Chiudi',
     closeLabel: 'Chiudi',
     trust: 'Solo quando c\'è qualcosa che vale davvero. Disiscrizione in qualsiasi momento. Non condividiamo mai il Suo indirizzo e-mail.',
-    errorGeneric: 'Iscrizione fallita. Riprovi.',
+    errorGeneric: 'Qualcosa è andato storto. Riprovi.',
     socialLead: 'Nel frattempo, i miei post dalla Lapponia:',
     founderAlt: 'Vesa, fondatore di LaplandVibes',
     consent: `Sì, desidero ricevere la newsletter di LaplandVibes (consigli di viaggio, novità stagionali e offerte) all'indirizzo indicato. Ho almeno 18 anni.`,
@@ -663,7 +664,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Sluiten',
     closeLabel: 'Sluiten',
     trust: 'Alleen als het echt de moeite waard is. Op elk moment opzegbaar. We delen uw e-mail nooit.',
-    errorGeneric: 'Abonneren mislukt. Probeer opnieuw.',
+    errorGeneric: 'Er is iets misgegaan. Probeert u het opnieuw.',
     socialLead: 'Ondertussen, mijn posts uit Lapland:',
     founderAlt: 'Vesa, oprichter van LaplandVibes',
     consent: `Ja, LaplandVibes mag de nieuwsbrief met reistips, seizoensinfo en aanbiedingen naar dit e-mailadres sturen. Ik ben 18 jaar of ouder.`,
@@ -681,7 +682,7 @@ const LOCALE_DICTS: Record<SupportedLang, Required<NewsletterPopupDict>> = {
     closeAria: 'Stäng',
     closeLabel: 'Stäng',
     trust: 'Bara när något är värt att berätta. Avsluta när du vill. Vi delar aldrig din e-post.',
-    errorGeneric: 'Prenumerationen misslyckades. Försök igen.',
+    errorGeneric: 'Prenumerationen gick inte igenom. Försök igen.',
     socialLead: 'Under tiden kan du följa mina inlägg från Lappland:',
     founderAlt: 'Vesa, grundare av LaplandVibes',
     consent: `Ja, jag vill ha nyhetsbrevet från LaplandVibes med restips, säsongsinfo och erbjudanden till min e-postadress. Jag är minst 18 år.`,
@@ -981,6 +982,7 @@ export default function NewsletterPopup({
 
     let fired = false;
     let pending = false;
+    let jatko = 0;
     const cookieObserver = new MutationObserver(() => {
       if (pending && !document.querySelector('[data-lv-cookie-prompt]')) trigger();
     });
@@ -989,6 +991,9 @@ export default function NewsletterPopup({
       if (fired) return;
       // A newsletter prompt must not cover an unanswered cookie choice.
       if (document.querySelector('[data-lv-cookie-prompt]')) { pending = true; return; }
+      // Sovelluskortti on juuri noussut tai suljettu: odotetaan tauko, ettei lukija saa kahta pyyntöä heti peräkkäin.
+      const odota = odotettava('kirje');
+      if (odota > 0) { window.clearTimeout(jatko); jatko = window.setTimeout(trigger, odota + 50); return; }
       fired = true;
       // Kävijä kirjoittaa tai toinen ikkuna on auki (esim. alaosan yhteydenotto): ei avata tällä sivulla lainkaan. Ennen ikkuna
       // aukesi lomakkeen päälle ja vei kirjoituskohdan (Sivustovahti 24.12.2026). Seuraavalla sivulla ikkuna voi taas aueta.
@@ -1008,20 +1013,25 @@ export default function NewsletterPopup({
       const pct = (window.scrollY / total) * 100;
       if (pct >= scrollPercent) trigger();
     };
-    if (scrollPercent > 0) {
-      window.addEventListener('scroll', onScroll, { passive: true });
-    }
+    // Vain lukijan oma vieritys lasketaan, ei linkin hyppyä sivun osioon.
+    const lopetaVieritys = scrollPercent > 0 ? seuraaOmaaVieritysta(onScroll) : undefined;
 
     return () => {
       cookieObserver.disconnect();
       if (timer) window.clearTimeout(timer);
-      if (scrollPercent > 0) window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(jatko);
+      lopetaVieritys?.();
     };
   }, [location.pathname, privacyHref, storageKey, sessionShownKey, defaultOpen, delaySeconds, scrollPercent]);
 
   // Kohdistus ikkunaan sen avautuessa ja takaisin sen sulkeutuessa. Kohde on ikkuna eikä sähköpostikenttä: kenttä avaisi puhelimen
   // näppäimistön ja kirjaisi nl_startin, vaikka lukija ei ole tehnyt mitään.
   const open = status !== 'hidden';
+  useEffect(() => {
+    if (!open) return;
+    merkitseNosto('kirje');
+    return () => merkitseNosto('kirje');
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const before = document.activeElement as HTMLElement | null;
