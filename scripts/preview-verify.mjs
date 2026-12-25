@@ -41,26 +41,27 @@ async function capture(name, urlPath, width, height, opts = {}) {
     await page.waitForTimeout(250);
   }
 
-  // Trigger lazy images by scrolling down and back up, then wait for visible images to finish loading.
+  // Force lazy images to load and decode before measuring and capturing the full page.
   await page.evaluate(async () => {
-    const step = Math.max(500, Math.floor(window.innerHeight * 0.75));
-    for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 120));
+    for (const img of document.images) {
+      if (img.loading === 'lazy') img.loading = 'eager';
     }
-    window.scrollTo(0, 0);
     const visible = [...document.images].filter((i) => {
       const r = i.getBoundingClientRect();
       return r.width > 1 && r.height > 1;
     });
-    await Promise.all(visible.map((img) => new Promise((resolve) => {
-      if (img.complete) return resolve();
-      const done = () => resolve();
-      img.addEventListener('load', done, { once: true });
-      img.addEventListener('error', done, { once: true });
-      setTimeout(done, 10000);
-    })));
-    await new Promise((r) => setTimeout(r, 400));
+    await Promise.all(visible.map(async (img) => {
+      if (!img.complete) {
+        await new Promise((resolve) => {
+          const done = () => resolve();
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+          setTimeout(done, 8000);
+        });
+      }
+      try { await img.decode(); } catch {}
+    }));
+    await new Promise((r) => setTimeout(r, 250));
   });
 
   const metrics = await page.evaluate(() => {
