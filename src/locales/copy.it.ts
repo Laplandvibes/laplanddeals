@@ -106,10 +106,10 @@ const it: SectionCopy = {
   ],
   newsletter: {
     kicker: 'La newsletter #LaplandVibes',
-    titleItalic: 'Cogli le offerte',
-    titleRest: 'prima che spariscano.',
+    titleItalic: 'Scopra',
+    titleRest: 'sui nuovi annunci.',
     lead:
-      "Prezzi last-minute della Lapponia, ribassi di fine stagione sulle baite e finestre del sole di mezzanotte che altrimenti perderebbe.",
+      "Le diciamo quando baite e camere costano meno. Scriviamo quando c’è qualcosa da raccontare.",
     benefits: [
       {
         title: 'Tariffe partner reali',
@@ -121,19 +121,19 @@ const it: SectionCopy = {
       },
       {
         title: 'Estate e sole di mezzanotte',
-        body: 'La finestra di 32 giorni dal 6 giugno, stagione diversa, offerte diverse.',
+        body: 'La finestra di 32 giorni dal 6.6, un\'altra stagione, altri annunci.',
       },
       {
         title: 'Solo quando conta',
-        body: 'Un riepilogo, non un torrente. Link di disiscrizione in ogni invio.',
+        body: 'Un riepilogo, non una valanga. Link per disiscriversi in ogni invio.',
       },
     ],
     placeholder: 'Il Suo indirizzo e-mail',
-    cta: 'Ricevi le offerte',
+    cta: 'Iscriviti alla lista',
     sending: 'Invio in corso…',
-    okTitle: 'Ci siamo quasi.',
-    okBody: 'Conferma l\'iscrizione dall\'e-mail che Le abbiamo appena inviato.',
-    fineprint: 'Solo quando c\'è davvero qualcosa che vale la pena segnalare. Disiscrizione in un clic. Non condividiamo mai il Suo indirizzo.',
+    okTitle: 'Ora confermi l’iscrizione.',
+    okBody: 'Le abbiamo inviato un’e-mail. La apra e clicchi sul link.',
+    fineprint: 'Può annullare l’iscrizione in qualsiasi momento.',
     error: 'Impossibile iscrivere ora. Riprovi tra poco.',
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const it: SectionCopy = {
     bottomCta: 'Tutte le attività in Lapponia →',
   },
   flightsPage: {
-    introTitle: 'Su quale aeroporto della Lapponia conviene davvero atterrare',
-    introP1: 'Da Helsinki ci sono quattro porte pratiche, e quella giusta la decide dove dorme, non il prezzo del biglietto. Rovaniemi serve la città stessa, l\'Ounasvaara e la strada dell\'est. Kittilä è il transfer breve per Levi e Ylläs. Ivalo copre Saariselkä e Inari, l\'estremo nord. Kuusamo è quello per Ruka.',
-    introP2: 'Il volo dura circa un\'ora e mezza, quindi un biglietto più economico sull\'aeroporto sbagliato può costarle due ore di strada dall\'altra parte. Le tariffe sono richiamate in tempo reale dal partner invece che archiviate, e le rotte sono operate da Finnair e Norwegian.',
+    introTitle: 'In quale aeroporto atterrare?',
+    introP1: 'Scelga l’aeroporto in base a dove dorme. Voli a Rovaniemi se resta in città. Kittilä è il più vicino a Levi e Ylläs, Ivalo a Saariselkä e Inari, e Kuusamo a Ruka.',
+    introP2: 'Un volo economico per l’aeroporto sbagliato può significare due ore di auto. Controlli la distanza dall’hotel prima di comprare il biglietto.',
     eyebrow: 'Voli',
     h1Italic: 'Voli per la Lapponia',
     h1: 'tariffe Trip.com in tempo reale.',
     sub:
-      "Helsinki verso ogni porta della Lapponia, già compilati e con date. Clicchi per le tariffe reali di Finnair e Norwegian.",
+      "Scelga un aeroporto per vedere i voli da Helsinki e i prezzi su Trip.com.",
     seoTitle: 'Voli per la Lapponia, Offerte Trip.com da Helsinki',
     seoDesc:
       'Tariffe voli Trip.com in tempo reale: Helsinki per Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) e Kemi. Voli diretti Finnair e Norwegian.',
     bottomTitle: 'Parte da fuori della Finlandia?',
-    bottomLead: 'Cerchi qualsiasi origine verso qualsiasi aeroporto della Lapponia su Trip.com.',
+    bottomLead: 'Cerchi un volo dalla Sua città su Trip.com.',
     bottomCta: 'Apri la ricerca voli Trip.com →',
   },
   carsPage: {
-    introTitle: 'Che cosa deve avere davvero un\'auto a noleggio in Lapponia',
-    introP1: 'Due cose decidono se un\'auto regge quassù, e nessuna è il marchio sul cofano: gomme e altezza da terra. Le auto invernali dagli aeroporti della Lapponia arrivano attrezzate per le condizioni, chiodate dove l\'operatore lo indica, quindi la scelta che conta è la taglia. Una piccola basta sulle strade principali fra i paesi; un 4x4 si ripaga sulle secondarie non spalate e sugli accessi alle baite.',
-    introP2: 'Il ritiro è a Rovaniemi, Kittilä, Ivalo e Kuusamo, il che copre tutte le porte della pagina voli, e il noleggio di sola andata funziona fra la maggior parte degli aeroporti finlandesi se vuole arrivare e ripartire da città diverse. I prezzi arrivano in tempo reale dal partner: vede la tariffa di oggi, non una vecchia schermata.',
+    introTitle: 'Di quale auto ha bisogno?',
+    introP1: 'Per le strade principali basta un’auto piccola. La trazione integrale aiuta su una strada per le baite non sgomberata dalla neve. In inverno l’auto deve avere gli pneumatici invernali. Lo controlli nella prenotazione.',
+    introP2: 'Può ritirare l’auto a Rovaniemi, Kittilä, Ivalo o Kuusamo. Spesso si può riconsegnare in un altro aeroporto, ma si paga a parte.',
     eyebrow: 'Autonoleggio',
     h1Italic: 'Auto pronte per l\'inverno',
     h1: 'tariffe partner in tempo reale.',
     sub:
-      "Gomme chiodate, 4x4, chilometraggio libero per inseguire l'aurora. Ritiro in ogni aeroporto della Lapponia, confronti su DiscoverCars.",
+      "Scelga un aeroporto e confronti le auto su DiscoverCars.",
     seoTitle: 'Offerte autonoleggio Lapponia, Gomme chiodate, 4x4',
     seoDesc:
       "Confronti l'autonoleggio negli aeroporti di Rovaniemi, Kittilä, Ivalo e Kuusamo (Ruka) su DiscoverCars e veda i prezzi per le Sue date.",
-    bottomTitle: 'Ritiro a Helsinki o riconsegna in altra città?',
-    bottomLead: 'Su DiscoverCars sceglie Lei l\'aeroporto di ritiro, anche Helsinki, e nella ricerca può indicare un altro luogo di riconsegna. Un noleggio di sola andata può comportare un supplemento: lo verifichi nell\'offerta prima di prenotare.',
+    bottomTitle: 'Vuole riconsegnare l’auto altrove?',
+    bottomLead: 'Scelga un altro luogo di riconsegna nella ricerca. Può esserci un costo, quindi guardi il prezzo prima di prenotare.',
     bottomCta: 'Apri DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Perché non vendiamo un pacchetto chiuso',
-    introP1: 'Una settimana in Lapponia venduta come pacchetto mette volo, hotel e due attività dietro un unico prezzo. Noi elenchiamo gli stessi mattoni separatamente: il volo, il soggiorno, la giornata con gli husky, la serata aurora. Lei prenota ciascuno alla tariffa in tempo reale del partner, e così vede quanto costa ogni parte.',
-    introP2: 'La maggior parte dei viaggi si assesta fra quattro e sette notti, abbastanza per due o tre attività grandi più il margine meteo che la caccia all\'aurora richiede. Costruisca partendo dall\'alloggio: è il letto a decidere quale aeroporto ha senso e quali attività sono a portata, non il contrario.',
+    introTitle: 'Componga il viaggio da sé',
+    introP1: 'Non vendiamo pacchetti pronti. Volo, alloggio ed escursioni si prenotano separatamente. Così vede quanto costa ogni cosa.',
+    introP2: 'Da quattro a sette notti è una buona durata. C’è tempo per due o tre escursioni e restano molte sere per l’aurora boreale. Prenoti prima l’alloggio e poi il volo.',
     eyebrow: 'Pacchetti',
     h1Italic: 'Componga il Suo',
     h1: 'viaggio in Lapponia.',
     sub:
-      "Non vendiamo pacchetti chiusi. Selezioniamo i moduli, voli, alloggio, giornata husky, tour aurora, e Lei li prenota separatamente alle tariffe partner in tempo reale. Nessuna provvigione di intermediario.",
+      "Scelga alloggio, volo ed escursioni. Ogni cosa si prenota direttamente con il partner.",
     seoTitle: 'Offerte pacchetti Lapponia, Settimana aurora, weekend',
     seoDesc:
       'Ispirazioni di itinerario di più giorni in Lapponia: settimana aurora a Saariselkä, vacanza in famiglia a Rovaniemi, weekend. Ogni elemento si prenota a parte.',
-    curatedTitle: 'Ispirazioni di itinerario selezionate',
-    pairTitle: 'Da abbinare al Suo alloggio',
-    pairLead: 'I moduli che la maggior parte dei viaggiatori aggiunge a un soggiorno di 4-7 notti in Lapponia.',
+    curatedTitle: 'Idee per il viaggio',
+    pairTitle: 'Altro per il viaggio',
+    pairLead: 'Molti prenotano queste cose per un viaggio di 4–7 notti.',
   },
   summerPage: {
-    introTitle: 'Le ragioni per andarci d\'estate',
-    introP1: 'Per 32 giorni, dal 6 giugno al 7 luglio, il sole non tramonta nell\'estremo nord, e questo cambia che cosa sia una giornata, non solo il suo aspetto. Può partire per un\'escursione alle nove di sera e rientrare con la luce. A maggio la domanda crolla, quando finisce la stagione dell\'aurora e gli impianti si fermano: le stesse baite sul lago piene a febbraio hanno settimane libere.',
-    introP2: 'Fine agosto è l\'altra finestra: il trekking dà il meglio, le zanzare se ne sono andate e il ruska colora i fjäll prima della prima neve. Porti una mascherina per dormire e consideri la luce il motivo per venire, non un ostacolo da aggirare.',
+    introTitle: 'Perché venire in estate?',
+    introP1: 'Al Circolo Polare Artico il sole non tramonta dal 6 giugno al 7 luglio. Può uscire a passeggiare alle nove di sera e tornare con la luce. Ci sono più baite libere che in inverno.',
+    introP2: 'A fine agosto ci sono poche zanzare, e a inizio settembre arrivano i colori dell’autunno. A giugno e luglio porti una mascherina per dormire.',
     eyebrow: 'Sole di mezzanotte · 6 giugno – 7 luglio',
     h1Italic: "L'estate in Lapponia",
-    h1: "è l'offerta nascosta.",
+    h1: "significa il sole di mezzanotte.",
     sub:
-      "32 giorni in cui il sole non tramonta. Baite sul lago a una frazione delle tariffe di dicembre. Trekking al culmine a fine agosto, aria pulita, niente zanzare, ruska dorato.",
-    seoTitle: 'Offerte estate Lapponia, Sole di mezzanotte e trekking',
+      "Il sole non tramonta. Puoi fare escursioni, nuotare e pagaiare.",
+    seoTitle: 'Estate in Lapponia: alloggi sotto il sole di mezzanotte e trekking',
     seoDesc:
-      '32 giorni di sole di mezzanotte in Lapponia finlandese (6 giugno – 7 luglio). Baite, trekking nel parco Pallas-Yllästunturi e alloggi estivi sul lago.',
-    offersTitle: 'Offerte estate, tariffe partner in tempo reale',
-    offersFallback: "Stiamo selezionando le offerte estive, torni a trovarci.",
-    reasonsTitle: 'Tre motivi per cui l\'estate costa meno',
+      'Al circolo polare artico il sole non tramonta per 32 giorni (6.6–7.7). Escursioni al sole di mezzanotte, trekking nel Pallas-Yllästunturi e case in riva al lago.',
+    offersTitle: 'Alloggi ed escursioni per l’estate',
+    offersFallback: "Non ci sono ancora annunci estivi.",
+    reasonsTitle: 'Tre motivi per venire in estate',
     reasons: [
       {
-        title: 'La domanda cala a maggio',
-        body: "Finisce la stagione dell'aurora, chiudono gli impianti sciistici. Baite piene a febbraio si liberano per intere settimane.",
+        title: 'Ci sono baite libere',
+        body: "Le stazioni sciistiche sono chiuse, quindi i visitatori sono meno.",
       },
       {
-        title: 'Tutta la Lapponia è Sua',
-        body: 'Le stesse colline, gli stessi laghi, la stessa natura selvaggia.',
+        title: 'C’è spazio sui sentieri',
+        body: 'Può camminare sugli stessi fjäll dove in inverno si scia.',
       },
       {
-        title: 'Luce infinita',
-        body: 'Può fare trekking a mezzanotte, nuotare alle 2 del mattino. Ogni giornata si allunga.',
+        title: 'C’è luce anche di notte',
+        body: 'Può camminare a mezzanotte e nuotare di notte.',
       },
     ],
     cta: 'Cerca una settimana estiva →',
@@ -276,7 +276,7 @@ const it: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Quale auto per il Suo viaggio in Lapponia?",
-      "lead": "Scelga l'aeroporto e la classe adatta al Suo viaggio. Il pulsante apre il confronto prezzi di DiscoverCars per quell'aeroporto: inserisca lì le date e vedrà quali auto sono disponibili e quanto costano.",
+      "lead": "Scelga l’aeroporto e la grandezza dell’auto. Vede le auto libere e i prezzi su DiscoverCars.",
       "priceAt": "Prezzo su DiscoverCars",
       "orSimilar": "o simile",
       "classNames": [
@@ -326,8 +326,8 @@ const it: SectionCopy = {
     "sheet": {
       "kicker": "Voli · Hotel · Baite · Auto",
       "h2": "La Lapponia oggi",
-      "lead": "Tutto per il viaggio in Lapponia in una sola pagina: i voli più economici da Helsinki, un letto per stanotte, baite in tutta la Lapponia e l’auto a noleggio in aeroporto. Ogni riga apre esattamente quell’offerta.",
-      "note": "I prezzi sono letti dai feed e dalle pagine dei partner e cambiano senza preavviso; la pagina del partner ha l’ultima parola. Foto: Lomarengas. Tariffe e loghi delle compagnie: Travelpayouts."
+      "lead": "In questa pagina vedi voli, camere, case e auto. Ogni riga porta direttamente all'annuncio.",
+      "note": "I prezzi possono cambiare. Paga il prezzo che vede sul sito del partner. Le foto sono di Lomarengas e i prezzi dei voli di Travelpayouts."
     },
     "list": {
       "sortBy": "Ordina",
@@ -346,11 +346,11 @@ const it: SectionCopy = {
     },
     "chart": {
       "h2": "Quando i voli per la Lapponia costano meno?",
-      "lead": "La tariffa più bassa da Helsinki per ogni giorno di partenza dei prossimi tre mesi. Letto il {d}; le tariffe cambiano di ora in ora.",
+      "lead": "Vede il volo più economico da Helsinki per ogni giorno, per tre mesi. Prezzi letti il {d}.",
       "cheapest": "Giorno più economico {d}: {p}",
       "priciest": "Giorno più caro {d}: {p}",
-      "empty": "Nessuna tariffa in cache per questo aeroporto, per ora.",
-      "note": "Un giorno senza barra significa solo che non è stata trovata una tariffa, non che sia esaurito.",
+      "empty": "Per questo aeroporto non ci sono ancora prezzi.",
+      "note": "Se in un giorno manca la barra, non abbiamo trovato un prezzo. Sul volo possono comunque esserci posti.",
       "airport": "Aeroporto",
       "single": "{m}: solo un giorno di partenza ha una tariffa in cache ({d}: {p})."
     }

@@ -30,8 +30,8 @@ export interface LastMinuteToursCopy {
 
 export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
   fi: {
-    title: 'Viime tingan retkipaikat',
-    lead: 'Retkien järjestäjät ilmoittavat tänne vapautuneet paikkansa itse. Tarjous poistuu listalta, kun sen voimassaolo päättyy.',
+    title: 'Viime hetken retket',
+    lead: 'Retkien järjestäjät lisäävät tänne vapaat paikkansa. Vanhat ilmoitukset poistuvat itsestään.',
     note: 'Ajat ovat Suomen aikaa.',
     departs: 'Lähtö',
     duration: 'Kesto',
@@ -46,8 +46,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n} %',
   },
   en: {
-    title: 'Last-minute tour spots',
-    lead: 'Tour operators list their freed-up spots here themselves. An offer leaves the list when it expires.',
+    title: 'Last-minute tours',
+    lead: 'Tour operators add their free places here. Old listings are removed automatically.',
     note: 'Times are Finnish time.',
     departs: 'Departs',
     duration: 'Duration',
@@ -62,8 +62,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n}%',
   },
   de: {
-    title: 'Last-Minute-Plätze für Touren',
-    lead: 'Veranstalter stellen ihre frei gewordenen Plätze hier selbst ein. Ein Angebot verschwindet aus der Liste, sobald es abläuft.',
+    title: 'Last-Minute-Touren',
+    lead: 'Die Veranstalter tragen hier ihre freien Plätze ein. Alte Anzeigen verschwinden automatisch.',
     note: 'Alle Zeiten in finnischer Zeit.',
     departs: 'Start',
     duration: 'Dauer',
@@ -78,8 +78,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n} %',
   },
   sv: {
-    title: 'Sista minuten-platser på turer',
-    lead: 'Arrangörerna lägger själva ut sina lediga platser här. Ett erbjudande försvinner från listan när det går ut.',
+    title: 'Turer i sista minuten',
+    lead: 'Arrangörerna lägger till sina lediga platser här. Gamla annonser försvinner automatiskt.',
     note: 'Tiderna anges i finsk tid.',
     departs: 'Avgång',
     duration: 'Längd',
@@ -94,8 +94,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n} %',
   },
   fr: {
-    title: 'Places d’excursion de dernière minute',
-    lead: 'Les organisateurs publient eux-mêmes ici leurs places libérées. Une offre quitte la liste dès qu’elle expire.',
+    title: 'Excursions de dernière minute',
+    lead: 'Les organisateurs ajoutent ici leurs places disponibles. Les anciennes annonces disparaissent automatiquement.',
     note: 'Les horaires sont à l’heure finlandaise.',
     departs: 'Départ',
     duration: 'Durée',
@@ -110,8 +110,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n} %',
   },
   it: {
-    title: 'Posti last minute per le escursioni',
-    lead: 'Gli organizzatori pubblicano qui direttamente i posti che si sono liberati. Un’offerta esce dalla lista quando scade.',
+    title: 'Escursioni last minute',
+    lead: 'Gli organizzatori aggiungono qui i loro posti liberi. I vecchi annunci scompaiono automaticamente.',
     note: 'Gli orari sono in ora finlandese.',
     departs: 'Partenza',
     duration: 'Durata',
@@ -126,8 +126,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n}%',
   },
   es: {
-    title: 'Lugares de último minuto en excursiones',
-    lead: 'Los organizadores publican aquí directamente los lugares que se les liberan. Cada oferta sale de la lista cuando vence.',
+    title: 'Excursiones de última hora',
+    lead: 'Los organizadores añaden aquí sus plazas libres. Los anuncios antiguos desaparecen automáticamente.',
     note: 'Los horarios están en hora de Finlandia.',
     departs: 'Salida',
     duration: 'Duración',
@@ -142,8 +142,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n} %',
   },
   nl: {
-    title: 'Lastminuteplekken bij excursies',
-    lead: 'Organisatoren plaatsen hun vrijgekomen plekken hier zelf. Een aanbieding verdwijnt van de lijst zodra die verloopt.',
+    title: 'Lastminute-excursies',
+    lead: 'De organisatoren zetten hier hun vrije plaatsen neer. Oude advertenties verdwijnen automatisch.',
     note: 'Alle tijden zijn in Finse tijd.',
     departs: 'Vertrek',
     duration: 'Duur',
@@ -158,8 +158,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n}%',
   },
   'pt-BR': {
-    title: 'Vagas de última hora em passeios',
-    lead: 'Os organizadores publicam aqui, eles mesmos, as vagas que se liberaram. Cada oferta sai da lista quando expira.',
+    title: 'Passeios de última hora',
+    lead: 'Os organizadores adicionam aqui as vagas disponíveis. Anúncios antigos somem automaticamente.',
     note: 'Horários no fuso da Finlândia.',
     departs: 'Saída',
     duration: 'Duração',
@@ -174,8 +174,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '−{n}%',
   },
   ja: {
-    title: 'ツアーの直前空き枠',
-    lead: 'ツアー主催者が、空きの出た枠を自らここに掲載しています。掲載期限を過ぎると一覧から消えます。',
+    title: '直前のツアー',
+    lead: 'ツアー会社が空き枠をここに追加します。古い掲載情報は自動的に消えます。',
     note: '時刻はフィンランド時間です。',
     departs: '出発',
     duration: '所要時間',
@@ -190,8 +190,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '{n}%オフ',
   },
   'zh-CN': {
-    title: '行程临时空位',
-    lead: '活动组织方会亲自在这里发布临时空出的名额。优惠到期后会自动从列表中消失。',
+    title: '近期行程',
+    lead: '旅行社在这里发布空余名额。旧信息会自动消失。',
     note: '时间均为芬兰时间。',
     departs: '出发',
     duration: '时长',
@@ -206,8 +206,8 @@ export const LASTMINUTE_TOURS: Record<Lang, LastMinuteToursCopy> = {
     off: '省{n}%',
   },
   ko: {
-    title: '라스트미닛 투어 잔여석',
-    lead: '투어 운영사가 비게 된 자리를 이곳에 직접 올립니다. 기한이 지난 특가는 목록에서 사라집니다.',
+    title: '직전 투어',
+    lead: '투어 업체가 빈자리를 여기에 올립니다. 오래된 등록 정보는 자동으로 사라집니다.',
     note: '시간은 핀란드 현지 시간입니다.',
     departs: '출발',
     duration: '소요 시간',

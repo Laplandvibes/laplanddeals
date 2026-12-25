@@ -106,10 +106,10 @@ const es: SectionCopy = {
   ],
   newsletter: {
     kicker: 'El boletín de #LaplandVibes',
-    titleItalic: 'Atrape las ofertas',
-    titleRest: 'antes de que desaparezcan.',
+    titleItalic: 'Entérese',
+    titleRest: 'de nuevos anuncios.',
     lead:
-      'Precios de última hora de Laponia, descensos de fin de temporada en cabañas y ventanas de sol de medianoche que de otro modo se perdería.',
+      'Le contamos cuándo son más baratas las cabañas y las habitaciones. Escribimos cuando hay novedades.',
     benefits: [
       {
         title: 'Precios reales de los socios',
@@ -121,19 +121,19 @@ const es: SectionCopy = {
       },
       {
         title: 'Verano y sol de medianoche',
-        body: 'La ventana de 32 días desde el 6 de junio, otra estación, otras ofertas.',
+        body: 'La ventana de 32 días desde el 6.6, otra estación, otros anuncios.',
       },
       {
         title: 'Solo cuando importa',
-        body: 'Un resumen, no un torrente. Enlace de baja en cada envío.',
+        body: 'Un resumen, no un aluvión. Enlace para darse de baja en cada envío.',
       },
     ],
     placeholder: 'Su dirección de correo',
-    cta: 'Recibir las ofertas',
+    cta: 'Unirse a la lista',
     sending: 'Enviando…',
-    okTitle: 'Ya casi.',
-    okBody: 'Confirme su suscripción desde el correo que acabamos de enviarle.',
-    fineprint: 'Solo cuando hay algo que merece la pena. Baja en un clic. Nunca compartimos su dirección.',
+    okTitle: 'Ahora confirme la suscripción.',
+    okBody: 'Le hemos enviado un correo. Ábralo y haga clic en el enlace.',
+    fineprint: 'Puede darse de baja en cualquier momento.',
     error: 'No se ha podido suscribir ahora mismo. Inténtelo de nuevo en un momento.',
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const es: SectionCopy = {
     bottomCta: 'Todas las actividades de Laponia →',
   },
   flightsPage: {
-    introTitle: 'A qué aeropuerto de Laponia conviene volar realmente',
-    introP1: 'Desde Helsinki hay cuatro puertas prácticas, y la correcta la decide dónde duerme, no el precio del billete. Rovaniemi sirve a la propia ciudad, a Ounasvaara y a la carretera del este. Kittilä es el traslado corto a Levi y Ylläs. Ivalo cubre Saariselkä e Inari, el extremo norte. Kuusamo es el de Ruka.',
-    introP2: 'El vuelo en sí dura alrededor de hora y media, así que un billete más barato al aeropuerto equivocado puede costarle dos horas de carretera al otro lado. Las tarifas se consultan en directo al socio en lugar de almacenarse, y las rutas las operan Finnair y Norwegian.',
+    introTitle: '¿A qué aeropuerto volar?',
+    introP1: 'Elija el aeropuerto según dónde duerma. Vuele a Rovaniemi si se queda en la ciudad. Kittilä es el más cercano a Levi e Ylläs, Ivalo a Saariselkä e Inari, y Kuusamo a Ruka.',
+    introP2: 'Un vuelo barato al aeropuerto equivocado puede suponer dos horas en coche. Compruebe la distancia al hotel antes de comprar el billete.',
     eyebrow: 'Vuelos',
     h1Italic: 'Vuelos a Laponia',
     h1: 'tarifas reales de Trip.com.',
     sub:
-      'De Helsinki a cada puerta de entrada a Laponia, con datos prellenados. Pulse para ver tarifas reales de Finnair y Norwegian.',
+      'Elija un aeropuerto y verá los vuelos desde Helsinki y los precios en Trip.com.',
     seoTitle: 'Vuelos a Laponia, Ofertas de Trip.com desde Helsinki',
     seoDesc:
       'Precios reales de vuelos en Trip.com: Helsinki a Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) y Kemi. Tarifas directas de Finnair y Norwegian.',
     bottomTitle: '¿Viaja desde fuera de Finlandia?',
-    bottomLead: 'Busque cualquier origen a cualquier aeropuerto de Laponia en Trip.com.',
+    bottomLead: 'Busque un vuelo desde su ciudad en Trip.com.',
     bottomCta: 'Abrir la búsqueda de vuelos en Trip.com →',
   },
   carsPage: {
-    introTitle: 'Qué necesita de verdad un coche de alquiler en Laponia',
-    introP1: 'Dos cosas deciden si un coche sirve aquí arriba, y ninguna es el logotipo del capó: los neumáticos y la altura libre al suelo. Los coches de invierno de los aeropuertos de Laponia vienen preparados para las condiciones, con clavos donde el proveedor lo indica, así que la elección relevante es el tamaño. Un coche pequeño basta en las carreteras principales entre pueblos; un 4x4 justifica su precio en las secundarias sin quitanieves y en los accesos a las cabañas.',
-    introP2: 'La recogida es en Rovaniemi, Kittilä, Ivalo y Kuusamo, lo que cubre todas las puertas de la página de vuelos, y el alquiler de sólo ida funciona entre la mayoría de aeropuertos finlandeses si quiere entrar y salir por ciudades distintas. Los precios llegan en directo del socio: ve la tarifa de hoy, no una captura antigua.',
+    introTitle: '¿Qué coche necesita?',
+    introP1: 'Un coche pequeño basta para las carreteras principales. La tracción a las cuatro ruedas ayuda en caminos de cabañas sin despejar. En invierno el coche debe llevar neumáticos de invierno. Compruébelo en la reserva.',
+    introP2: 'Puede recoger el coche en Rovaniemi, Kittilä, Ivalo o Kuusamo. A menudo se puede devolver en otro aeropuerto, pero se paga aparte.',
     eyebrow: 'Alquiler de coches',
     h1Italic: 'Coches listos para el invierno',
     h1: 'precios reales del socio.',
     sub:
-      'Neumáticos con clavos, 4x4, autonomía libre para perseguir auroras. Recogida en todos los aeropuertos de Laponia, compare en DiscoverCars.',
+      'Elija un aeropuerto y compare coches en DiscoverCars.',
     seoTitle: 'Alquiler de coches en Laponia, Neumáticos con clavos, 4x4',
     seoDesc:
       'Compare el alquiler de coches en los aeropuertos de Rovaniemi, Kittilä, Ivalo y Kuusamo (Ruka) en DiscoverCars y vea los precios para sus fechas.',
-    bottomTitle: '¿Recogida en Helsinki o devolución en otro lugar?',
-    bottomLead: 'En DiscoverCars usted elige el aeropuerto de recogida, también Helsinki, y en la búsqueda puede indicar otro lugar de devolución. Un alquiler de solo ida puede tener un cargo por devolución. Compruébelo en la oferta antes de reservar.',
+    bottomTitle: '¿Quiere devolver el coche en otro lugar?',
+    bottomLead: 'Elija otro lugar de devolución en la búsqueda. Puede haber un cargo, así que mire el precio antes de reservar.',
     bottomCta: 'Abrir DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Por qué no vendemos un paquete cerrado',
-    introP1: 'Un paquete de una semana en Laponia agrupa un vuelo, un hotel y dos actividades detrás de un solo precio. Nosotros listamos las mismas piezas por separado: el vuelo, el alojamiento, el día de huskies, la noche de auroras. Usted reserva cada una a la tarifa en vivo del socio, y así ve lo que cuesta cada parte.',
-    introP2: 'La mayoría de los viajes se asientan entre cuatro y siete noches, suficiente para dos o tres actividades grandes más el margen meteorológico que exige la caza de auroras. Construya desde el alojamiento hacia fuera: la cama decide qué aeropuerto encaja y qué actividades quedan a mano, no al revés.',
+    introTitle: 'Prepare el viaje a su manera',
+    introP1: 'No vendemos paquetes cerrados. El vuelo, el alojamiento y las excursiones se reservan por separado. Así ve cuánto cuesta cada cosa.',
+    introP2: 'De cuatro a siete noches es una buena duración. Da tiempo a dos o tres excursiones y quedan varias noches para las auroras boreales. Reserve primero el alojamiento y después el vuelo.',
     eyebrow: 'Paquetes',
     h1Italic: 'Construya su propio',
     h1: 'viaje a Laponia.',
     sub:
-      'No vendemos paquetes cerrados. Curamos los bloques, vuelos, alojamientos, días de husky, cacerías de auroras, y usted reserva cada uno a la tarifa real del socio. Sin comisión de intermediario.',
+      'Elija alojamiento, vuelo y excursiones. Cada cosa se reserva directamente con el socio.',
     seoTitle: 'Paquetes en Laponia, Semana de auroras y escapadas',
     seoDesc:
       'Ideas de viaje de varios días a Laponia: semana de auroras en Saariselkä, escapadas familiares en Rovaniemi y de fin de semana. Cada parte por separado.',
-    curatedTitle: 'Ideas de viaje seleccionadas',
-    pairTitle: 'Combine esto con su estancia',
-    pairLead: 'Los bloques que la mayoría de los viajeros añaden a un viaje de 4-7 noches por Laponia.',
+    curatedTitle: 'Ideas para el viaje',
+    pairTitle: 'Más para su viaje',
+    pairLead: 'Mucha gente reserva esto para un viaje de 4–7 noches.',
   },
   summerPage: {
-    introTitle: 'Por qué merece la pena ir en verano',
-    introP1: 'Durante 32 días, del 6 de junio al 7 de julio, el sol no se pone en el extremo norte, y eso cambia lo que es un día, no sólo su aspecto. Puede empezar una caminata a las nueve de la noche y volver con luz. La demanda se desploma en mayo, cuando acaba la temporada de auroras y paran los remontes: las mismas cabañas junto al lago que estaban llenas en febrero tienen semanas libres.',
-    introP2: 'Finales de agosto es la otra ventana: el senderismo está en su mejor momento, los mosquitos se han ido y el ruska tiñe los fjälls antes de la primera nieve. Lleve un antifaz y tome la luz como el motivo para venir, no como algo que hay que sortear.',
+    introTitle: '¿Por qué venir en verano?',
+    introP1: 'En el círculo polar el sol no se pone del 6 de junio al 7 de julio. Puede salir a pasear a las nueve de la noche y volver con luz de día. Hay más cabañas libres que en invierno.',
+    introP2: 'A finales de agosto hay pocos mosquitos, y a principios de septiembre llegan los colores de otoño. Lleve un antifaz para dormir en junio y julio.',
     eyebrow: 'Sol de medianoche · 6 jun – 7 jul',
     h1Italic: 'El verano en Laponia',
-    h1: 'es la oferta secreta.',
+    h1: 'significa el sol de medianoche.',
     sub:
-      '32 días sin que el sol se ponga. Cabañas junto al lago a una fracción de las tarifas de diciembre. El senderismo alcanza su mejor momento a finales de agosto, aire limpio, sin mosquitos, oro de ruska.',
-    seoTitle: 'Ofertas de verano en Laponia, Sol de medianoche',
+      'El sol no se pone. Puedes hacer senderismo, nadar y remar.',
+    seoTitle: 'Verano en Laponia: alojamiento bajo el sol de medianoche y senderismo',
     seoDesc:
-      '32 días sin que el sol se ponga en la Laponia finlandesa (6 jun – 7 jul). Cabañas con sol de medianoche, senderismo en Pallas-Yllästunturi y estancias al lago.',
-    offersTitle: 'Ofertas de verano, precios reales del socio',
-    offersFallback: 'Las ofertas de verano están en preparación, vuelva pronto.',
-    reasonsTitle: 'Tres razones por las que el verano es más barato',
+      'En el círculo polar ártico el sol no se pone durante 32 días (6.6–7.7). Excursiones al sol de medianoche, rutas por Pallas-Yllästunturi y cabañas junto a lagos.',
+    offersTitle: 'Alojamiento y excursiones para el verano',
+    offersFallback: 'Todavía no hay anuncios de verano.',
+    reasonsTitle: 'Tres razones para venir en verano',
     reasons: [
       {
-        title: 'La demanda baja en mayo',
-        body: 'La temporada de auroras termina, las estaciones de esquí cierran. Las cabañas que en febrero estaban llenas tienen semanas libres.',
+        title: 'Hay cabañas libres',
+        body: 'Las estaciones de esquí están cerradas, así que hay menos visitantes.',
       },
       {
-        title: 'Laponia está abierta de par en par',
-        body: 'Los mismos montes, los mismos lagos, la misma naturaleza.',
+        title: 'Hay sitio en los senderos',
+        body: 'Puede caminar por los mismos fjälls donde se esquía en invierno.',
       },
       {
-        title: 'La luz del día no acaba',
-        body: 'Camina a medianoche. Nada a las 2 de la madrugada. Tiene más día por día.',
+        title: 'También hay luz de noche',
+        body: 'Puede caminar a medianoche y nadar de noche.',
       },
     ],
     cta: 'Encontrar una semana de verano →',
@@ -276,7 +276,7 @@ const es: SectionCopy = {
     },
     "cars": {
       "titleGuide": "¿Qué coche le conviene para su viaje a Laponia?",
-      "lead": "Elija su aeropuerto y la clase que mejor se adapte a su viaje. El botón abre el comparador de DiscoverCars para ese aeropuerto: introduzca allí sus fechas y verá qué coches quedan disponibles y cuánto cuestan.",
+      "lead": "Elija un aeropuerto y el tamaño del coche. Ve los coches libres y los precios en DiscoverCars.",
       "priceAt": "Precio en DiscoverCars",
       "orSimilar": "o similar",
       "classNames": [
@@ -326,8 +326,8 @@ const es: SectionCopy = {
     "sheet": {
       "kicker": "Vuelos · Hoteles · Cabañas · Coches",
       "h2": "Laponia hoy",
-      "lead": "Todo para su viaje a Laponia en una sola página: los vuelos más baratos desde Helsinki, una cama para esta noche, cabañas en toda Laponia y coche de alquiler en el aeropuerto. Cada fila abre exactamente esa oferta.",
-      "note": "Los precios se leen de los feeds y páginas de los socios y cambian sin aviso; la página del socio tiene la última palabra. Fotos: Lomarengas. Tarifas y marcas de aerolíneas: Travelpayouts."
+      "lead": "En esta página ves vuelos, habitaciones, cabañas y coches. Cada fila te lleva directamente al anuncio.",
+      "note": "Los precios pueden cambiar. Paga el precio que ve en la web del socio. Las fotos son de Lomarengas y los precios de los vuelos, de Travelpayouts."
     },
     "list": {
       "sortBy": "Ordenar",
@@ -346,11 +346,11 @@ const es: SectionCopy = {
     },
     "chart": {
       "h2": "¿Cuándo son más baratos los vuelos a Laponia?",
-      "lead": "La tarifa más baja desde Helsinki para cada día de salida de los próximos tres meses. Leído {d}; las tarifas cambian cada hora.",
+      "lead": "Ve el vuelo más barato desde Helsinki para cada día durante tres meses. Precios leídos el {d}.",
       "cheapest": "Día más barato {d}: {p}",
       "priciest": "Día más caro {d}: {p}",
-      "empty": "Aún no hay tarifas en caché para este aeropuerto.",
-      "note": "Un día sin barra solo significa que no se encontró tarifa, no que esté agotado.",
+      "empty": "Todavía no hay precios para este aeropuerto.",
+      "note": "Si a un día le falta la barra, no encontramos precio. Aun así puede haber plazas en el vuelo.",
       "airport": "Aeropuerto",
       "single": "{m}: solo un día de salida tiene tarifa en caché ({d}: {p})."
     }

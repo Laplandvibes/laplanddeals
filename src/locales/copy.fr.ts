@@ -106,10 +106,10 @@ const fr: SectionCopy = {
   ],
   newsletter: {
     kicker: 'La newsletter #LaplandVibes',
-    titleItalic: 'Attrapez les offres',
-    titleRest: "avant qu'elles ne disparaissent.",
+    titleItalic: 'Soyez au courant',
+    titleRest: "des nouvelles annonces.",
     lead:
-      "Tarifs de dernière minute en Laponie, baisses de fin de saison sur les chalets et fenêtres de soleil de minuit que vous risqueriez de manquer.",
+      "Nous vous disons quand les chalets et les chambres sont moins chers. Nous écrivons quand il y a du nouveau.",
     benefits: [
       {
         title: 'Vrais tarifs partenaires',
@@ -121,19 +121,19 @@ const fr: SectionCopy = {
       },
       {
         title: 'Été et soleil de minuit',
-        body: 'La fenêtre de 32 jours à partir du 6 juin, autre saison, autres offres.',
+        body: 'La fenêtre de 32 jours à partir du 6.6, une autre saison, d\'autres annonces.',
       },
       {
         title: 'Uniquement quand ça compte',
-        body: 'Une synthèse, pas un déluge. Lien de désabonnement dans chaque envoi.',
+        body: 'Un récapitulatif, pas un déluge. Lien de désinscription dans chaque envoi.',
       },
     ],
     placeholder: 'Votre adresse e-mail',
-    cta: 'Recevoir les offres',
+    cta: 'Rejoindre la liste',
     sending: 'Envoi…',
-    okTitle: 'Presque fini.',
-    okBody: 'Confirmez votre inscription depuis l\'e-mail que nous venons de vous envoyer.',
-    fineprint: 'Uniquement lorsqu\'il y a vraiment quelque chose à signaler. Désabonnement en un clic. Nous ne partageons jamais votre adresse.',
+    okTitle: 'Confirmez maintenant votre inscription.',
+    okBody: 'Nous vous avons envoyé un e-mail. Ouvrez-le et cliquez sur le lien.',
+    fineprint: 'Vous pouvez vous désabonner à tout moment.',
     error: "Impossible de s'inscrire pour le moment. Veuillez réessayer dans un instant.",
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const fr: SectionCopy = {
     bottomCta: 'Toutes les activités de Laponie →',
   },
   flightsPage: {
-    introTitle: 'Vers quel aéroport de Laponie voler réellement',
-    introP1: 'Depuis Helsinki, il y a quatre portes pratiques, et la bonne se décide par l\'endroit où vous dormez, pas par le prix du billet. Rovaniemi dessert la ville elle-même, l\'Ounasvaara et la route de l\'est. Kittilä est le transfert court vers Levi et Ylläs. Ivalo couvre Saariselkä et Inari, le grand nord. Kuusamo est celui de Ruka.',
-    introP2: 'Le vol lui-même dure environ une heure et demie : un billet moins cher vers le mauvais aéroport peut donc vous coûter deux heures de route à l\'arrivée. Les tarifs sont récupérés en direct chez le partenaire plutôt que stockés, et les lignes sont opérées par Finnair et Norwegian.',
+    introTitle: 'Vers quel aéroport voler ?',
+    introP1: 'Choisissez l’aéroport selon l’endroit où vous dormez. Volez vers Rovaniemi si vous restez en ville. Kittilä est le plus proche de Levi et d’Ylläs, Ivalo de Saariselkä et d’Inari, et Kuusamo de Ruka.',
+    introP2: 'Un vol pas cher vers le mauvais aéroport peut signifier deux heures de route. Vérifiez la distance jusqu’à votre hôtel avant d’acheter le billet.',
     eyebrow: 'Vols',
     h1Italic: 'Vols pour la Laponie',
     h1: 'tarifs Trip.com en direct.',
     sub:
-      "Helsinki vers toutes les portes d'entrée de Laponie, pré-remplis et datés. Cliquez pour accéder aux vrais tarifs Finnair et Norwegian.",
+      "Choisissez un aéroport pour voir les vols depuis Helsinki et les prix sur Trip.com.",
     seoTitle: 'Vols pour la Laponie, Offres Trip.com depuis Helsinki',
     seoDesc:
       "Tarifs vols Trip.com en direct : Helsinki vers Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) et Kemi. Vols directs Finnair et Norwegian, pré-remplis.",
     bottomTitle: 'Vous voyagez depuis hors de Finlande ?',
-    bottomLead: "Recherchez n'importe quel point de départ vers un aéroport de Laponie sur Trip.com.",
+    bottomLead: "Cherchez un vol depuis votre ville sur Trip.com.",
     bottomCta: 'Ouvrir la recherche de vols Trip.com →',
   },
   carsPage: {
-    introTitle: 'Ce qu\'une voiture de location doit vraiment avoir en Laponie',
-    introP1: 'Deux choses décident si une voiture tient ici, et aucune n\'est le logo sur le capot : les pneus et la garde au sol. Les véhicules d\'hiver loués dans les aéroports de Laponie sont équipés pour les conditions, cloutés là où le loueur le précise ; le vrai choix porte donc sur la taille. Une petite voiture suffit sur les axes entre les villes ; un 4x4 justifie son prix sur les routes secondaires non déneigées et les accès aux chalets.',
-    introP2: 'La prise en charge se fait à Rovaniemi, Kittilä, Ivalo et Kuusamo, ce qui couvre toutes les portes de la page vols, et la location en aller simple fonctionne entre la plupart des aéroports finlandais si vous voulez arriver et repartir de villes différentes. Les prix viennent en direct du partenaire : vous voyez le tarif du jour, pas une vieille capture.',
+    introTitle: 'De quelle voiture avez-vous besoin ?',
+    introP1: 'Une petite voiture suffit pour les routes principales. Quatre roues motrices aident si vous prenez un chemin de chalet non déneigé. En hiver, la voiture doit avoir des pneus hiver. Vérifiez-le dans la réservation.',
+    introP2: 'Vous pouvez prendre la voiture à Rovaniemi, Kittilä, Ivalo ou Kuusamo. Vous pouvez souvent la rendre dans un autre aéroport, mais c’est payant.',
     eyebrow: 'Location de voitures',
     h1Italic: 'Voitures prêtes pour l\'hiver',
     h1: 'tarifs partenaires en direct.',
     sub:
-      "Pneus cloutés, 4x4, kilométrage libre pour chasser les aurores. Prise en charge dans tous les aéroports de Laponie, comparez sur DiscoverCars.",
+      "Choisissez un aéroport et comparez les voitures sur DiscoverCars.",
     seoTitle: 'Location voiture Laponie, Pneus cloutés, 4x4, aéroport',
     seoDesc:
       'Comparez la location de voitures aux aéroports de Rovaniemi, Kittilä, Ivalo et Kuusamo (Ruka) sur DiscoverCars et voyez les prix pour vos dates.',
-    bottomTitle: 'Prise en charge à Helsinki ou retour en aller simple ?',
-    bottomLead: 'Sur DiscoverCars, vous choisissez vous-même l\'aéroport de prise en charge, Helsinki compris, et vous pouvez indiquer un autre lieu de restitution dans la recherche. Une location en aller simple peut entraîner des frais d\'abandon : vérifiez-les dans l\'offre avant de réserver.',
+    bottomTitle: 'Voulez-vous rendre la voiture ailleurs ?',
+    bottomLead: 'Choisissez un autre lieu de retour dans la recherche. Il peut y avoir des frais, regardez donc le prix avant de réserver.',
     bottomCta: 'Ouvrir DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Pourquoi nous ne vendons pas de forfait tout compris',
-    introP1: 'Une semaine en Laponie vendue en forfait regroupe un vol, un hôtel et deux activités derrière un seul prix. Nous listons les mêmes briques séparément : le vol, l\'hébergement, la journée en traîneau, la soirée aurores. Vous réservez chacune au tarif en direct du partenaire, et vous voyez ainsi ce que coûte chaque élément.',
-    introP2: 'La plupart des séjours se stabilisent entre quatre et sept nuits, assez pour deux ou trois grosses activités plus la marge météo qu\'exige la chasse aux aurores. Construisez à partir de l\'hébergement : c\'est le lit qui décide de l\'aéroport pertinent et des activités à portée, pas l\'inverse.',
+    introTitle: 'Composez vous-même votre voyage',
+    introP1: 'Nous ne vendons pas de forfaits tout faits. Vous réservez le vol, l’hébergement et les excursions séparément. Vous voyez ainsi ce que coûte chaque élément.',
+    introP2: 'Quatre à sept nuits, c’est une bonne durée. Vous avez le temps de faire deux ou trois excursions et plusieurs soirées pour les aurores boréales. Réservez d’abord l’hébergement, puis le vol.',
     eyebrow: 'Forfaits',
     h1Italic: 'Composez votre',
     h1: 'voyage en Laponie.',
     sub:
-      "Nous ne vendons pas de forfaits fermés. Nous sélectionnons les briques, vols, hébergement, journée husky, sortie aurore, que vous réservez séparément aux tarifs partenaires du jour. Pas de marge d'intermédiaire.",
+      "Choisissez l’hébergement, le vol et les excursions. Vous réservez chaque élément directement auprès du partenaire.",
     seoTitle: 'Offres forfaits Laponie, Aurores, famille, week-end',
     seoDesc:
       "Inspirations d'itinéraires de plusieurs jours en Laponie : semaine aurores à Saariselkä, vacances en famille à Rovaniemi, escapades de week-end.",
-    curatedTitle: 'Inspirations d\'itinéraires sélectionnées',
-    pairTitle: 'À combiner avec votre hébergement',
-    pairLead: 'Les modules que la plupart des voyageurs ajoutent à un séjour de 4 à 7 nuits en Laponie.',
+    curatedTitle: 'Idées de voyage',
+    pairTitle: 'À ajouter à votre voyage',
+    pairLead: 'Beaucoup de gens réservent ceci pour un voyage de 4–7 nuits.',
   },
   summerPage: {
-    introTitle: 'Pourquoi venir en été',
-    introP1: 'Pendant 32 jours, du 6 juin au 7 juillet, le soleil ne se couche pas dans l\'extrême nord, et cela change ce qu\'est une journée, pas seulement à quoi elle ressemble. Vous pouvez partir en randonnée à neuf heures du soir et rentrer en plein jour. La demande s\'effondre en mai, quand la saison des aurores se termine et que les remontées s\'arrêtent : les mêmes chalets au bord du lac, pleins en février, ont des semaines libres.',
-    introP2: 'Fin août est l\'autre fenêtre : la randonnée est au mieux, les moustiques sont partis, et la ruska colore les fjälls avant la première neige. Emportez un masque de nuit et considérez la lumière comme la raison de venir, pas comme un obstacle à contourner.',
+    introTitle: 'Pourquoi venir en été ?',
+    introP1: 'Au cercle polaire, le soleil ne se couche pas du 6 juin au 7 juillet. Vous pouvez partir vous promener à neuf heures du soir et rentrer en plein jour. Il y a plus de chalets libres qu’en hiver.',
+    introP2: 'Fin août, il y a peu de moustiques, et début septembre viennent les couleurs d’automne. Prenez un masque de sommeil en juin et en juillet.',
     eyebrow: 'Soleil de minuit · 6 juin – 7 juillet',
     h1Italic: "L'été en Laponie",
-    h1: "c'est l'offre cachée.",
+    h1: "signifie le soleil de minuit.",
     sub:
-      "32 jours sans coucher de soleil. Chalets au bord du lac à une fraction des tarifs de décembre. La randonnée à son apogée fin août, air pur, pas de moustiques, ruska doré.",
-    seoTitle: 'Offres été Laponie, Soleil de minuit & randonnée',
+      "Le soleil ne se couche pas. Vous pouvez randonner, nager et pagayer.",
+    seoTitle: 'Été en Laponie : hébergements sous le soleil de minuit et randonnée',
     seoDesc:
-      '32 jours de soleil de minuit en Laponie finlandaise (6 juin – 7 juillet). Chalets, randonnée dans le parc Pallas-Yllästunturi et séjours au bord du lac.',
-    offersTitle: 'Offres été, tarifs partenaires en direct',
-    offersFallback: 'Les offres estivales sont en cours de sélection, revenez bientôt.',
-    reasonsTitle: 'Trois raisons pour lesquelles l\'été coûte moins cher',
+      'Au cercle polaire, le soleil ne se couche pas pendant 32 jours (6.6–7.7). Sorties soleil de minuit, randonnées dans le Pallas-Yllästunturi et chalets au bord d\'un lac.',
+    offersTitle: 'Hébergements et excursions pour l’été',
+    offersFallback: 'Il n\'y a pas encore d\'annonces d\'été.',
+    reasonsTitle: 'Trois raisons de venir en été',
     reasons: [
       {
-        title: 'La demande chute en mai',
-        body: "Fin de la saison des aurores, fermeture des stations de ski. Des chalets pleins en février se libèrent à la semaine.",
+        title: 'Des chalets sont libres',
+        body: "Les stations de ski sont fermées, il y a donc moins de visiteurs.",
       },
       {
-        title: 'Toute la Laponie est à vous',
-        body: 'Mêmes collines, mêmes lacs, mêmes étendues sauvages.',
+        title: 'De la place sur les sentiers',
+        body: 'Vous pouvez randonner sur les mêmes fjelds où l’on skie en hiver.',
       },
       {
-        title: 'Lumière sans fin',
-        body: 'Vous pouvez randonner à minuit, nager à 2 h du matin. Chaque journée s\'étire.',
+        title: 'Il fait clair même la nuit',
+        body: 'Vous pouvez randonner à minuit et vous baigner la nuit.',
       },
     ],
     cta: 'Trouver une semaine d\'été →',
@@ -276,7 +276,7 @@ const fr: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Quelle voiture pour votre voyage en Laponie ?",
-      "lead": "Choisissez votre aéroport et la catégorie adaptée à votre voyage. Le bouton ouvre le comparateur DiscoverCars de cet aéroport : saisissez-y vos dates pour voir les voitures disponibles et leur prix.",
+      "lead": "Choisissez un aéroport et une taille de voiture. Vous voyez les voitures libres et les prix sur DiscoverCars.",
       "priceAt": "Prix sur DiscoverCars",
       "orSimilar": "ou similaire",
       "classNames": [
@@ -326,8 +326,8 @@ const fr: SectionCopy = {
     "sheet": {
       "kicker": "Vols · Hôtels · Chalets · Voitures",
       "h2": "La Laponie aujourd’hui",
-      "lead": "Tout votre voyage en Laponie sur une seule page : les vols les moins chers au départ d’Helsinki, un lit pour ce soir, des chalets dans toute la Laponie et une voiture à l’aéroport. Chaque ligne ouvre exactement cette offre.",
-      "note": "Les prix sont lus dans les flux et pages des partenaires et changent sans préavis ; la page du partenaire a le dernier mot. Photos : Lomarengas. Tarifs et logos des compagnies : Travelpayouts."
+      "lead": "Sur cette page, vous voyez des vols, des chambres, des chalets et des voitures. Chaque ligne mène directement à l'annonce.",
+      "note": "Les prix peuvent changer. Vous payez le prix affiché sur le site du partenaire. Les photos viennent de Lomarengas et les prix des vols de Travelpayouts."
     },
     "list": {
       "sortBy": "Trier",
@@ -346,11 +346,11 @@ const fr: SectionCopy = {
     },
     "chart": {
       "h2": "Quand les vols vers la Laponie sont-ils les moins chers ?",
-      "lead": "Le tarif le plus bas au départ d’Helsinki pour chaque jour de départ des trois prochains mois. Lu le {d} ; les tarifs changent d’heure en heure.",
+      "lead": "Vous voyez le vol le moins cher au départ d’Helsinki pour chaque jour sur trois mois. Prix lus le {d}.",
       "cheapest": "Jour le moins cher {d} : {p}",
       "priciest": "Jour le plus cher {d} : {p}",
-      "empty": "Pas encore de tarifs en cache pour cet aéroport.",
-      "note": "Un jour sans barre signifie seulement qu’aucun tarif n’a été trouvé ; ce n’est pas un jour complet.",
+      "empty": "Il n’y a pas encore de prix pour cet aéroport.",
+      "note": "S’il manque une barre pour un jour, nous n’avons pas trouvé de prix. Il peut quand même rester des places sur le vol.",
       "airport": "Aéroport",
       "single": "{m} : un seul jour de départ a un tarif en cache ({d} : {p})."
     }

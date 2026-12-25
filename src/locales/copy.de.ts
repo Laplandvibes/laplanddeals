@@ -106,10 +106,10 @@ const de: SectionCopy = {
   ],
   newsletter: {
     kicker: 'Der #LaplandVibes-Newsletter',
-    titleItalic: 'Sichern Sie sich die Angebote,',
-    titleRest: 'bevor sie weg sind.',
+    titleItalic: 'Erfahren Sie',
+    titleRest: 'über neue Anzeigen.',
     lead:
-      'Last-Minute-Preise für Lappland, Saisonende-Rabatte auf Hütten und Mitternachtssonne-Fenster, die Sie sonst verpassen würden.',
+      'Wir sagen Ihnen, wann Hütten und Zimmer günstiger sind. Wir schreiben, wenn es etwas zu berichten gibt.',
     benefits: [
       {
         title: 'Echte Partnerpreise',
@@ -121,19 +121,19 @@ const de: SectionCopy = {
       },
       {
         title: 'Sommer & Mitternachtssonne',
-        body: 'Das 32-Tage-Fenster ab 6. Juni, andere Saison, andere Angebote.',
+        body: 'Das 32-Tage-Fenster ab 6.6., andere Jahreszeit, andere Anzeigen.',
       },
       {
         title: 'Knappe Zusammenfassung',
-        body: 'Eine Zusammenfassung, keine Flut. Abmeldung in jeder E-Mail.',
+        body: 'Eine Zusammenfassung statt einer Flut. Abmeldelink in jeder Sendung.',
       },
     ],
     placeholder: 'Ihre E-Mail-Adresse',
-    cta: 'Angebote abonnieren',
+    cta: 'Auf die Liste setzen',
     sending: 'Wird gesendet…',
-    okTitle: 'Fast geschafft.',
-    okBody: 'Bestätigen Sie Ihr Abo über die E-Mail, die wir Ihnen gerade geschickt haben.',
-    fineprint: 'Wir senden nur, wenn es neue Angebote gibt. Abmeldung mit einem Klick. Wir geben Ihre Adresse nicht weiter.',
+    okTitle: 'Bitte bestätigen Sie noch Ihr Abo.',
+    okBody: 'Wir haben Ihnen eine E-Mail geschickt. Öffnen Sie sie und klicken Sie auf den Link.',
+    fineprint: 'Sie können das Abo jederzeit beenden.',
     error: 'Anmeldung gerade nicht möglich. Bitte versuchen Sie es in einem Moment erneut.',
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const de: SectionCopy = {
     bottomCta: 'Alle Lappland-Aktivitäten →',
   },
   flightsPage: {
-    introTitle: 'Welchen Flughafen in Lappland Sie wirklich ansteuern sollten',
-    introP1: 'Von Helsinki aus gibt es vier praktische Tore, und das richtige entscheidet sich daran, wo Sie schlafen, nicht am Ticketpreis. Rovaniemi bedient die Stadt selbst, den Ounasvaara und die Ostroute. Kittilä ist der kurze Transfer nach Levi und Ylläs. Ivalo deckt Saariselkä und Inari ab, den hohen Norden. Kuusamo ist der Flughafen für Ruka.',
-    introP2: 'Der Flug selbst dauert etwa anderthalb Stunden, ein günstigeres Ticket zum falschen Flughafen kann Sie am anderen Ende also zwei Stunden Landstraße kosten. Die Preise werden live beim Partner abgerufen statt gespeichert, geflogen werden die Strecken von Finnair und Norwegian.',
+    introTitle: 'Zu welchem Flughafen fliegen Sie?',
+    introP1: 'Wählen Sie den Flughafen danach, wo Sie übernachten. Fliegen Sie nach Rovaniemi, wenn Sie in der Stadt bleiben. Kittilä liegt am nächsten an Levi und Ylläs, Ivalo an Saariselkä und Inari und Kuusamo an Ruka.',
+    introP2: 'Ein billiger Flug zum falschen Flughafen kann zwei Stunden Autofahrt bedeuten. Prüfen Sie die Entfernung zum Hotel, bevor Sie das Ticket kaufen.',
     eyebrow: 'Flüge',
     h1Italic: 'Flüge nach Lappland',
     h1: 'Live-Preise von Trip.com.',
     sub:
-      'Helsinki zu jedem Flughafen in Lappland, vorausgefüllt und datiert. Klicken Sie sich zu den echten Finnair- und Norwegian-Tarifen.',
+      'Wählen Sie einen Flughafen, dann sehen Sie Flüge ab Helsinki und die Preise auf Trip.com.',
     seoTitle: 'Flüge nach Lappland, Live-Angebote von Trip.com ab Helsinki',
     seoDesc:
       'Live-Flugpreise von Trip.com: Helsinki nach Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) und Kemi.',
     bottomTitle: 'Sie reisen von außerhalb Finnlands an?',
-    bottomLead: 'Suchen Sie jeden Abflug zu jedem Lappland-Flughafen auf Trip.com.',
+    bottomLead: 'Suchen Sie auf Trip.com einen Flug ab Ihrer eigenen Stadt.',
     bottomCta: 'Trip.com Flugsuche öffnen →',
   },
   carsPage: {
-    introTitle: 'Was ein Mietwagen in Lappland wirklich haben muss',
-    introP1: 'Zwei Dinge entscheiden, ob ein Auto hier oben taugt, und keines davon ist das Emblem auf der Haube: Reifen und Bodenfreiheit. Winterfahrzeuge von den lappländischen Flughäfen sind für die Bedingungen ausgerüstet, mit Spikes dort, wo der Anbieter es angibt, die eigentliche Wahl ist also die Größe. Ein Kleinwagen genügt auf den Hauptstraßen zwischen den Orten; ein Allradler verdient seinen Preis auf ungeräumten Nebenstraßen und Hüttenzufahrten.',
-    introP2: 'Abholung ist in Rovaniemi, Kittilä, Ivalo und Kuusamo, womit alle Flughäfen der Flugseite abgedeckt sind, und Einwegmieten laufen zwischen den meisten finnischen Flughäfen, wenn Sie an verschiedenen Orten ein- und ausfliegen wollen. Die Preise kommen live vom Partner, Sie sehen also den heutigen Tarif und keinen alten Screenshot.',
+    introTitle: 'Was für ein Auto brauchen Sie?',
+    introP1: 'Für Hauptstraßen reicht ein kleines Auto. Allradantrieb hilft, wenn Sie auf einem ungeräumten Weg zur Hütte fahren. Im Winter muss das Auto Winterreifen haben. Prüfen Sie das in der Buchung.',
+    introP2: 'Sie können das Auto in Rovaniemi, Kittilä, Ivalo oder Kuusamo abholen. Oft können Sie es an einem anderen Flughafen zurückgeben, das kostet aber extra.',
     eyebrow: 'Mietwagen',
     h1Italic: 'Winterfeste Mietwagen',
     h1: 'Live-Partnerpreise.',
     sub:
-      'Spikereifen, 4WD, ausreichende Reichweite für die Polarlichtjagd. Abholung an jedem Lappland-Flughafen, vergleichen Sie bei DiscoverCars.',
+      'Wählen Sie einen Flughafen und vergleichen Sie Autos auf DiscoverCars.',
     seoTitle: 'Lappland-Mietwagen: Spikereifen, 4WD, Flughafenabholung',
     seoDesc:
       'Mietwagen an den Flughäfen Rovaniemi, Kittilä, Ivalo und Kuusamo (Ruka) bei DiscoverCars vergleichen, mit den Preisen für Ihre Reisedaten.',
-    bottomTitle: 'Abholung in Helsinki oder Einwegmiete?',
-    bottomLead: 'Bei DiscoverCars wählen Sie den Abholflughafen selbst, auch Helsinki, und können in der Suche einen anderen Rückgabeort angeben. Für eine Einwegmiete kann eine Rückführungsgebühr anfallen. Prüfen Sie sie im Angebot, bevor Sie buchen.',
+    bottomTitle: 'Möchten Sie das Auto woanders zurückgeben?',
+    bottomLead: 'Wählen Sie in der Suche einen anderen Rückgabeort. Dafür kann eine Gebühr anfallen, sehen Sie sich also vor der Buchung den Preis an.',
     bottomCta: 'DiscoverCars öffnen →',
   },
   packagesPage: {
-    introTitle: 'Warum wir kein fertiges Paket verkaufen',
-    introP1: 'Eine paketierte Lapplandwoche bündelt Flug, Hotel und zwei Aktivitäten hinter einem Preis. Wir listen dieselben Bausteine einzeln: den Flug, die Unterkunft, den Huskytag, den Polarlichtabend. Sie buchen jeden zum Live-Tarif des Partners und sehen so, was jeder Teil kostet.',
-    introP2: 'Die meisten Reisen pendeln sich bei vier bis sieben Nächten ein, genug für zwei oder drei große Aktivitäten plus den Wetterpuffer, den die Polarlichtjagd braucht. Bauen Sie von der Unterkunft nach außen: Das Bett entscheidet, welcher Flughafen richtig ist und welche Aktivitäten in Reichweite liegen, nicht umgekehrt. Wenn Sie Flug, Zimmer und Ausflüge einzeln direkt beim Anbieter buchen, bleiben die Stornierungsbedingungen jedes Bausteins klar und flexibel.',
+    introTitle: 'Stellen Sie Ihre Reise selbst zusammen',
+    introP1: 'Wir verkaufen keine fertigen Pakete. Flug, Unterkunft und Touren buchen Sie einzeln. So sehen Sie, was jedes davon kostet.',
+    introP2: 'Vier bis sieben Nächte sind eine gute Länge. Sie schaffen zwei oder drei Touren und haben mehrere Abende für Polarlichter. Buchen Sie zuerst die Unterkunft und danach den Flug.',
     eyebrow: 'Pakete',
     h1Italic: 'Bauen Sie Ihre eigene',
     h1: 'Lappland-Reise.',
     sub:
-      'Wir verkaufen keine versiegelten Pakete. Wir kuratieren die Bausteine, Flüge, Unterkünfte, Husky-Tage, Polarlichtjagd, und Sie buchen jeden zum Live-Tarif des Partners. Keine Vermittlungsgebühr.',
+      'Wählen Sie Unterkunft, Flug und Touren. Sie buchen alles direkt beim Partner.',
     seoTitle: 'Lappland-Reisebausteine: Polarlicht, Familie, Wochenende',
     seoDesc:
       'Mehrtägige Lappland-Reiseideen: Polarlicht-Woche in Saariselkä, Familienauszeit in Rovaniemi, Wochenendtrips. Jeder Baustein zum Live-Tarif des Partners.',
-    curatedTitle: 'Kuratierte Reiseideen',
-    pairTitle: 'Mit Ihrer Unterkunft kombinieren',
-    pairLead: 'Die Bausteine, aus denen die meisten Reisenden eine Lappland-Reise von vier bis sieben Nächten bauen.',
+    curatedTitle: 'Ideen für Ihre Reise',
+    pairTitle: 'Mehr für Ihre Reise',
+    pairLead: 'Das buchen viele für eine Reise von 4–7 Nächten.',
   },
   summerPage: {
-    introTitle: 'Was für eine Reise im Sommer spricht',
-    introP1: '32 Tage lang, vom 6. Juni bis zum 7. Juli, geht die Sonne am Polarkreis nicht unter, weiter nördlich noch länger, und das verändert, was ein Tag ist, nicht nur wie er aussieht. Sie können um neun Uhr abends zu einer Wanderung aufbrechen und bei Tageslicht zurückkommen. Im Mai bricht die Nachfrage ein, wenn die Polarlichtsaison endet und die Lifte stehen, und dieselben Seehütten, die im Februar ausgebucht waren, haben leere Wochen.',
-    introP2: 'Ende August ist das zweite Fenster: Das Wandern ist am besten, die Mücken sind weg, und die Ruska färbt die Fjells vor dem ersten Schnee. Nehmen Sie eine Schlafmaske mit und behandeln Sie das Licht als Grund zu kommen, nicht als etwas, das man umgehen muss.',
+    introTitle: 'Warum im Sommer kommen?',
+    introP1: 'Am Polarkreis geht die Sonne vom 6. Juni bis 7. Juli nicht unter. Sie können um neun Uhr abends spazieren gehen und im Hellen zurückkommen. Es sind mehr Hütten frei als im Winter.',
+    introP2: 'Ende August gibt es wenige Mücken, und Anfang September ist Herbstfärbung. Nehmen Sie im Juni und Juli eine Schlafmaske mit.',
     eyebrow: 'Mitternachtssonne · 6. Juni – 7. Juli',
     h1Italic: 'Der Sommer in Lappland',
-    h1: 'ist das Geheimangebot.',
+    h1: 'bedeutet Mitternachtssonne.',
     sub:
-      '32 Tage geht die Sonne nicht unter. Seehütten zum Bruchteil der Dezemberpreise. Wandern am besten Ende August, klare Luft, keine Mücken, Ruska-Gold.',
-    seoTitle: 'Lappland-Sommerangebote: Mitternachtssonne & Wandern',
+      'Die Sonne geht nicht unter. Sie können wandern, baden und paddeln.',
+    seoTitle: 'Lappland im Sommer: Unterkünfte zur Mitternachtssonne und Wandern',
     seoDesc:
-      '32 Tage geht die Sonne nicht unter in Finnisch-Lappland (6.6.–7.7.). Hütten unter Mitternachtssonne, Wandern im Pallas-Yllästunturi, Sommer am See.',
-    offersTitle: 'Sommerangebote, Live-Partnerpreise',
-    offersFallback: 'Sommerangebote werden kuratiert, schauen Sie bald wieder vorbei.',
-    reasonsTitle: 'Drei Gründe, warum der Sommer günstiger ist',
+      'Am Polarkreis geht die Sonne 32 Tage lang nicht unter (6.6.–7.7.). Touren zur Mitternachtssonne, Wanderungen im Pallas-Yllästunturi und Seehütten.',
+    offersTitle: 'Unterkünfte und Touren für den Sommer',
+    offersFallback: 'Es gibt noch keine Sommeranzeigen.',
+    reasonsTitle: 'Drei Gründe, im Sommer zu kommen',
     reasons: [
       {
-        title: 'Die Nachfrage fällt im Mai',
-        body: 'Die Polarlicht-Saison endet, Skigebiete schließen. Hütten, die im Februar voll waren, haben leere Wochen.',
+        title: 'Hütten sind frei',
+        body: 'Die Skigebiete sind geschlossen, deshalb kommen weniger Urlauber.',
       },
       {
-        title: 'Lappland steht Ihnen offen',
-        body: 'Dieselben Fjells, dieselben Seen, dieselbe Wildnis.',
+        title: 'Platz auf den Wegen',
+        body: 'Sie können auf denselben Fjälls wandern, auf denen im Winter Ski gefahren wird.',
       },
       {
-        title: 'Endloses Tageslicht',
-        body: 'Sie wandern um Mitternacht. Sie schwimmen um 2 Uhr morgens. Mehr Tag pro Reisetag.',
+        title: 'Auch nachts ist es hell',
+        body: 'Sie können um Mitternacht wandern und nachts schwimmen.',
       },
     ],
     cta: 'Sommerwoche finden →',
@@ -276,7 +276,7 @@ const de: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Welches Auto passt zu Ihrer Lapplandreise?",
-      "lead": "Wählen Sie Ihren Flughafen und die Klasse, die zu Ihrer Reise passt. Ein Klick öffnet den Preisvergleich von DiscoverCars für diesen Flughafen. Dort geben Sie Ihre Reisedaten ein und sehen, welche Autos frei sind und was sie kosten.",
+      "lead": "Wählen Sie Flughafen und Autogröße. Freie Autos und Preise sehen Sie bei DiscoverCars.",
       "priceAt": "Preis bei DiscoverCars",
       "orSimilar": "oder ähnlich",
       "classNames": [
@@ -326,8 +326,8 @@ const de: SectionCopy = {
     "sheet": {
       "kicker": "Flüge · Hotels · Hütten · Mietwagen",
       "h2": "Lappland heute",
-      "lead": "Alles für die Lappland-Reise auf einer Seite: die günstigsten Flüge ab Helsinki, ein Bett für heute Nacht, Hütten in ganz Lappland und ein Mietwagen am Flughafen. Jede Zeile öffnet genau dieses Angebot.",
-      "note": "Preise werden aus Partner-Feeds und -Seiten gelesen und ändern sich ohne Ankündigung; die Partnerseite hat das letzte Wort. Fotos: Lomarengas. Flugpreise und Airline-Marken: Travelpayouts."
+      "lead": "Auf dieser Seite sehen Sie Flüge, Zimmer, Hütten und Autos. Jede Zeile führt Sie direkt zur Anzeige.",
+      "note": "Preise können sich ändern. Sie zahlen den Preis, den Sie auf der Seite des Partners sehen. Die Fotos sind von Lomarengas und die Flugpreise von Travelpayouts."
     },
     "list": {
       "sortBy": "Sortieren",
@@ -346,11 +346,11 @@ const de: SectionCopy = {
     },
     "chart": {
       "h2": "Wann sind Flüge nach Lappland am günstigsten?",
-      "lead": "Der günstigste Preis ab Helsinki für jeden Abflugtag der nächsten drei Monate. Gelesen {d}; Preise ändern sich stündlich.",
+      "lead": "Sie sehen den günstigsten Flug ab Helsinki für jeden Tag über drei Monate. Die Preise wurden am {d} gelesen.",
       "cheapest": "Günstigster Tag {d}: {p}",
       "priciest": "Teuerster Tag {d}: {p}",
-      "empty": "Für diesen Flughafen liegen noch keine Preise im Cache.",
-      "note": "Ein Tag ohne Balken heißt nur, dass kein Preis gefunden wurde, nicht dass er ausgebucht ist.",
+      "empty": "Für diesen Flughafen gibt es noch keine Preise.",
+      "note": "Fehlt an einem Tag der Balken, haben wir keinen Preis gefunden. Auf dem Flug kann es trotzdem Plätze geben.",
       "airport": "Flughafen",
       "single": "{m}: Nur ein Abflugtag hat einen Preis im Cache ({d}: {p})."
     }

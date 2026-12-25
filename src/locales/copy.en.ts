@@ -92,24 +92,24 @@ const en: SectionCopy = {
   },
   trust: [
     {
-      title: 'Honest curation',
-      body: 'Live partner prices. Never invented percentages or fake countdowns.',
+      title: 'No made-up discounts',
+      body: 'You see the price on the partner\'s own site.',
     },
     {
-      title: 'Reviewed by locals',
-      body: 'Curated by people who travel and write from Finnish Lapland.',
+      title: 'Made in Finland',
+      body: 'We write the texts in Finland. The sources are shown.',
     },
     {
       title: 'Part of #LaplandVibes',
-      body: '27+ sister sites. One ecosystem, one source of truth.',
+      body: 'More than 25 sites about Lapland.',
     },
   ],
   newsletter: {
     kicker: 'The #LaplandVibes newsletter',
-    titleItalic: 'Catch the deals',
-    titleRest: 'before they go.',
+    titleItalic: 'Hear about',
+    titleRest: 'new listings.',
     lead:
-      "Last-minute Lapland prices, end-of-season cabin drops and midnight-sun windows you'd otherwise miss.",
+      "We tell you when cabins and rooms are cheaper. We write when there is news.",
     benefits: [
       {
         title: 'Real partner prices',
@@ -121,19 +121,19 @@ const en: SectionCopy = {
       },
       {
         title: 'Summer & midnight sun',
-        body: 'The 32-day window from June 6, different season, different deals.',
+        body: 'The 32-day window from June 6, different season, different listings.',
       },
       {
         title: 'Only when it matters',
-        body: 'A roundup when there are real deals, not a torrent. Unsubscribe link on every send.',
+        body: 'A roundup when there are new listings, not a torrent. Unsubscribe link on every send.',
       },
     ],
     placeholder: 'Your email address',
-    cta: 'Get the deals',
+    cta: 'Join the list',
     sending: 'Sending…',
-    okTitle: 'Almost there.',
-    okBody: 'Confirm your subscription from the email we just sent you.',
-    fineprint: 'Only when there is something worth flagging. Unsubscribe in one click. We never share your address.',
+    okTitle: 'Now confirm your subscription.',
+    okBody: 'We sent you an email. Open it and click the link.',
+    fineprint: 'You can unsubscribe at any time.',
     error: 'Could not subscribe right now. Please try again in a moment.',
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const en: SectionCopy = {
     bottomCta: 'All Lapland activities →',
   },
   flightsPage: {
-    introTitle: 'Which Lapland airport you should actually fly into',
-    introP1: 'There are four practical gateways from Helsinki, and the right one is decided by where you sleep, not by the fare. Rovaniemi serves the city itself, Ounasvaara and the eastern road. Kittilä is the short transfer for Levi and Ylläs. Ivalo covers Saariselkä and Inari, the far north. Kuusamo is the one for Ruka.',
-    introP2: 'The flight itself is about an hour and a half, so a cheaper fare into the wrong airport can cost you two hours of road at the other end. Fares here are pulled live from the partner rather than stored, and the routes are flown by Finnair and Norwegian.',
+    introTitle: 'Which airport should you fly to?',
+    introP1: 'Choose the airport by where you stay. Fly to Rovaniemi if you stay in the city. Kittilä is closest to Levi and Ylläs, Ivalo to Saariselkä and Inari, and Kuusamo to Ruka.',
+    introP2: 'A cheap flight to the wrong airport can mean a two-hour drive. Check the distance to your hotel before you buy a ticket.',
     eyebrow: 'Flights',
     h1Italic: 'Flights to Lapland',
     h1: 'live Trip.com fares.',
     sub:
-      'Helsinki to every Lapland gateway, pre-filled and dated. Click through to real Finnair and Norwegian rates.',
+      'Choose an airport to see flights from Helsinki and prices on Trip.com.',
     seoTitle: 'Flights to Lapland, Live Trip.com Deals on Helsinki Routes',
     seoDesc:
       'Live Trip.com flight prices: Helsinki to Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) and Kemi. Direct Finnair and Norwegian fares, pre-filled, ready to book.',
     bottomTitle: 'Travelling from outside Finland?',
-    bottomLead: 'Search any origin to any Lapland airport on Trip.com.',
+    bottomLead: 'Search for a flight from your own city on Trip.com.',
     bottomCta: 'Open Trip.com flight search →',
   },
   carsPage: {
-    introTitle: 'What a Lapland rental actually needs to have',
-    introP1: 'Two things decide whether a car works up here, and neither is the badge on the bonnet: tyres and ground clearance. Winter rentals from the Lapland airports come fitted for the conditions, studded where the operator specifies it, so the meaningful choice is size. A small car is fine on the main roads between towns; a 4WD earns its price on unploughed side roads and cabin driveways.',
-    introP2: 'Pickup is at Rovaniemi, Kittilä, Ivalo and Kuusamo, which covers every gateway on the flights page, and one-way rentals run between most Finnish airports if you want to fly in and out of different towns. Prices come live from the partner, so what you see is today\'s rate rather than an old screenshot.',
+    introTitle: 'What kind of car do you need?',
+    introP1: 'A small car is enough for main roads. Four-wheel drive helps on unploughed cabin roads. In winter the car must have winter tyres. Check this in your booking.',
+    introP2: 'You can pick up the car in Rovaniemi, Kittilä, Ivalo or Kuusamo. You can often return it to another airport for an extra fee.',
     eyebrow: 'Car hire',
     h1Italic: 'Winter-ready cars',
     h1: 'live partner prices.',
     sub:
-      'Studded tyres, 4WD, free aurora-chasing range. Pickup at every Lapland airport, compare on DiscoverCars.',
+      'Choose an airport and compare cars on DiscoverCars.',
     seoTitle: 'Lapland Car Hire Deals, Studded Tyres, 4WD, Airport Pickup',
     seoDesc:
       'Compare car hire at Rovaniemi, Kittilä, Ivalo and Kuusamo (Ruka) airports on DiscoverCars and see the prices for your dates.',
-    bottomTitle: 'Helsinki pickup or one-way drop-off?',
-    bottomLead: 'On DiscoverCars you choose the pick-up airport yourself, Helsinki included, and can set a different return place in the search. A one-way hire can carry a drop-off fee, so check it in the offer before you book.',
+    bottomTitle: 'Do you want to return the car elsewhere?',
+    bottomLead: 'Choose another return place in the search. There may be a fee, so check the price before you book.',
     bottomCta: 'Open DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Why we do not sell a sealed package',
-    introP1: 'A packaged Lapland week bundles a flight, a hotel and two activities behind one price. We list the same building blocks separately: the flight, the stay, the husky day, the aurora evening. You book each at the partner\'s live rate, so you see what each part costs.',
-    introP2: 'Most trips settle at four to seven nights, which is long enough for two or three big activities plus the weather flexibility that aurora hunting needs. Build from the stay outwards: the bed decides which airport is right and which activities are within reach, not the other way round.',
+    introTitle: 'Build your own trip',
+    introP1: 'We do not sell ready-made packages. You book the flight, the room and the tours separately. This way you see what each one costs.',
+    introP2: 'Four to seven nights is a good length. You have time for two or three tours and several evenings for the northern lights. Book your room first and then the flight.',
     eyebrow: 'Packages',
     h1Italic: 'Build your own',
     h1: 'Lapland trip.',
     sub:
-      "We don't sell sealed packages. We curate the building blocks, flights, stays, husky days, aurora hunts, and you book each at the partner's live rate. No middleman fee.",
+      "Choose a room, a flight and tours. You book each one directly with our partner.",
     seoTitle: 'Lapland Package Deals, Aurora Week, Family Breaks, Weekends',
     seoDesc:
       'Multi-day Lapland trip ideas: aurora week in Saariselkä, family breaks in Rovaniemi, weekend escapes. Each booked separately at live partner rates.',
-    curatedTitle: 'Curated trip ideas',
-    pairTitle: 'Pair these with your stay',
-    pairLead: 'The blocks most travellers stack into a 4–7 night Lapland trip.',
+    curatedTitle: 'Trip ideas',
+    pairTitle: 'Add to your trip',
+    pairLead: 'Many people book these for a trip of 4–7 nights.',
   },
   summerPage: {
-    introTitle: 'The case for going in summer',
-    introP1: 'For 32 days, from 6 June to 7 July, the sun does not set in the far north, and that changes what a day is rather than just how it looks. You can start a hike at nine in the evening and finish in daylight. Demand collapses in May when aurora season ends and the lifts stop, so the same lakeside cabins that were solid in February have empty weeks.',
-    introP2: 'Late August is the other window: the hiking is at its best, the mosquitoes have gone, and ruska turns the fells before the first snow. Bring a sleep mask, and treat the light as the reason to come rather than something to work around.',
+    introTitle: 'Why come in summer?',
+    introP1: 'On the Arctic Circle the sun does not set from 6 June to 7 July. You can go for a walk at nine in the evening and return in daylight. More cabins are free than in winter.',
+    introP2: 'At the end of August there are few mosquitoes, and early September has autumn colours. Bring a sleep mask in June and July.',
     eyebrow: 'Midnight sun · June 6 – July 7',
     h1Italic: 'Summer in Lapland',
-    h1: 'is the secret deal.',
+    h1: 'means midnight sun.',
     sub:
-      '32 days the sun never sets. Lakeside cabins at a fraction of December rates. Hiking peaks in late August, clean air, no mosquitoes, ruska gold.',
-    seoTitle: 'Lapland Summer Deals, Midnight Sun Stays & Hiking',
+      'The sun does not set. You can hike, swim and paddle.',
+    seoTitle: 'Lapland Summer: Midnight Sun Stays and Hiking',
     seoDesc:
-      '32 days the sun never sets in Finnish Lapland (Jun 6 – Jul 7). Lakeside cabins at a fraction of winter rates and hiking in Pallas-Yllästunturi.',
-    offersTitle: 'Summer offers, live partner prices',
-    offersFallback: 'Summer offers being curated, check back soon.',
-    reasonsTitle: 'Three reasons summer is cheaper',
+      '32 days the sun never sets on the Arctic Circle (Jun 6 – Jul 7). Midnight sun trips, hiking in Pallas-Yllästunturi and lakeside cabins.',
+    offersTitle: 'Places to stay and tours for summer',
+    offersFallback: 'There are no summer listings yet.',
+    reasonsTitle: 'Three reasons to come in summer',
     reasons: [
       {
-        title: 'Demand drops in May',
-        body: 'Aurora season ends, ski resorts close. Cabins that booked solid in February have empty weeks.',
+        title: 'Cabins are free',
+        body: 'The ski resorts are closed, so there are fewer visitors.',
       },
       {
-        title: 'Lapland is wide open',
-        body: 'Same fells, same lakes, same wilderness.',
+        title: 'Room on the trails',
+        body: 'You can hike on the same fells where people ski in winter.',
       },
       {
-        title: 'Daylight is endless',
-        body: 'You hike at midnight. You swim at 2 AM. You get a longer trip per day.',
+        title: 'It is light at night too',
+        body: 'You can hike at midnight and swim at night.',
       },
     ],
     cta: 'Find a summer week →',
@@ -258,11 +258,11 @@ const en: SectionCopy = {
     "cabins": {
       "eyebrow": "Lomarengas · updated daily",
       "title": "Cabins in Lapland and Ruka",
-      "lead": "Cabins in Levi, Ylläs, Saariselkä and elsewhere in Lapland, plus Ruka. Open a cabin to see its free dates and the price for your dates on Lomarengas.",
+      "lead": "Cabins in Levi, Ylläs, Saariselkä, Ruka and other parts of Lapland. Open a cabin to see free dates and the price.",
       "weekFrom": "week from",
       "guests": "guests",
       "lastMinute": "Last-minute cabins in Lapland",
-      "lastMinuteLead": "Lomarengas discounts arrivals that are only days away. This link opens that filter for Lapland.",
+      "lastMinuteLead": "Lomarengas sells free cabins for the coming days at a lower price. Here you see the ones in Lapland.",
       "view": "View cabin",
       "updated": "Feed updated {date}",
       "perWeek": "/week",
@@ -276,7 +276,7 @@ const en: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Which car suits your Lapland trip?",
-      "lead": "Pick your airport and the class that fits your trip. The button opens the DiscoverCars price comparison for that airport: enter your dates there to see which cars are available and what they cost.",
+      "lead": "Choose an airport and a car size. You see free cars and prices on DiscoverCars.",
       "priceAt": "Price on DiscoverCars",
       "orSimilar": "or similar",
       "classNames": [
@@ -326,8 +326,8 @@ const en: SectionCopy = {
     "sheet": {
       "kicker": "Flights · Hotels · Cabins · Car hire",
       "h2": "Lapland today",
-      "lead": "Everything for a Lapland trip on one page: the cheapest flights from Helsinki, a bed for tonight, cabins across Lapland and car hire at the airport. Each row opens that exact offer.",
-      "note": "Prices are read from partner feeds and pages and change without notice; the partner’s page has the final word. Photos: Lomarengas. Fares and carrier marks: Travelpayouts."
+      "lead": "On this page you see flights, rooms, cabins and cars. Each row takes you straight to the listing.",
+      "note": "Prices can change. You pay the price shown on the partner's site. Photos are from Lomarengas and fares from Travelpayouts."
     },
     "list": {
       "sortBy": "Sort",
@@ -346,11 +346,11 @@ const en: SectionCopy = {
     },
     "chart": {
       "h2": "When are flights to Lapland cheapest?",
-      "lead": "The cheapest fare from Helsinki for each departure day over the next three months. Read {d}; fares change by the hour.",
+      "lead": "See the cheapest flight from Helsinki for each day over three months. Prices were read {d}.",
       "cheapest": "Cheapest day {d}: {p}",
       "priciest": "Priciest day {d}: {p}",
-      "empty": "No cached fares for this airport yet.",
-      "note": "No bar on a day means no fare was found for it, not that the flights are sold out.",
+      "empty": "There are no prices for this airport yet.",
+      "note": "If a day has no bar, we did not find a price. There may still be seats.",
       "airport": "Airport",
       "single": "{m}: only one departure day with a cached fare ({d}: {p})."
     }

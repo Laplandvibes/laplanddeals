@@ -110,10 +110,10 @@ const sv: SectionCopy = {
   ],
   newsletter: {
     kicker: 'Nyhetsbrevet #LaplandVibes',
-    titleItalic: 'Fånga erbjudandena',
-    titleRest: 'innan de är borta.',
+    titleItalic: 'Få veta mer',
+    titleRest: 'om nya annonser.',
     lead:
-      'Sista minuten-priser i Lappland, stugor som släpps i slutet av säsongen och midnattssolsfönster du annars skulle missa.',
+      'Vi berättar när stugor och rum är billigare. Vi skriver när det finns något att berätta.',
     benefits: [
       {
         title: 'Partnerns riktiga priser',
@@ -125,19 +125,19 @@ const sv: SectionCopy = {
       },
       {
         title: 'Sommar & midnattssol',
-        body: 'Det 32 dagar långa fönstret från 6 juni, annan säsong, andra erbjudanden.',
+        body: '32-dagarsfönster från 6.6, olika säsong, olika annonser.',
       },
       {
         title: 'Bara när det är viktigt',
-        body: 'En sammanfattning när det finns riktiga erbjudanden, inte en störtflod. Avprenumerationslänk i varje utskick.',
+        body: 'En sammanfattning, ingen flod. Avregistreringslänk i varje utskick.',
       },
     ],
     placeholder: 'Din e-postadress',
-    cta: 'Få erbjudandena',
+    cta: 'Gå med i listan',
     sending: 'Skickar…',
-    okTitle: 'Nästan klart.',
-    okBody: 'Bekräfta din prenumeration i mejlet vi just skickade.',
-    fineprint: 'Bara när det finns något värt att flagga för. Avprenumerera med ett klick. Vi delar aldrig din adress.',
+    okTitle: 'Bekräfta prenumerationen nu.',
+    okBody: 'Vi har skickat ett mejl till dig. Öppna det och klicka på länken.',
+    fineprint: 'Du kan avsluta prenumerationen när som helst.',
     error: 'Kunde inte prenumerera just nu. Försök igen om en stund.',
   },
   hotelsPage: {
@@ -167,80 +167,80 @@ const sv: SectionCopy = {
     bottomCta: 'Alla aktiviteter i Lappland →',
   },
   flightsPage: {
-    introTitle: 'Vilken flygplats i Lappland du faktiskt bör flyga till',
-    introP1: 'Det finns fyra praktiska portar från Helsingfors, och den rätta avgörs av var du sover, inte av biljettpriset. Rovaniemi betjänar staden själv, Ounasvaara och den östliga vägen. Kittilä är den korta transfern till Levi och Ylläs. Ivalo täcker Saariselkä och Enare, längst i norr. Kuusamo är den för Ruka.',
-    introP2: 'Själva flygningen tar runt en och en halv timme, så ett billigare pris till fel flygplats kan kosta dig två timmar landsväg i andra änden. Priserna hämtas live från partnern i stället för att lagras, och rutterna flygs av Finnair och Norwegian.',
+    introTitle: 'Vilken flygplats ska du flyga till?',
+    introP1: 'Välj flygplats efter var du ska bo. Flyg till Rovaniemi om du stannar i staden. Kittilä ligger närmast Levi och Ylläs, Ivalo närmast Saariselkä och Enare och Kuusamo närmast Ruka.',
+    introP2: 'Ett billigt flyg till fel flygplats kan betyda två timmar i bil. Kontrollera avståndet till hotellet innan du köper biljetten.',
     eyebrow: 'Flyg',
     h1Italic: 'Flyg till Lappland',
     h1: 'Trip.com-priser i realtid.',
     sub:
-      'Helsingfors till varje port till Lappland, förifyllt och daterat. Klicka vidare till Finnairs och Norwegians riktiga priser.',
+      'Välj flygplats, så ser du flyg från Helsingfors och priser på Trip.com.',
     seoTitle: 'Flyg till Lappland: Trip.com-priser i realtid',
     seoDesc:
       'Trip.com-flygpriser i realtid: Helsingfors till Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) och Kemi. Direktflyg med Finnair och Norwegian, förifyllda.',
     bottomTitle: 'Reser du från utanför Finland?',
-    bottomLead: 'Sök vilken avreseort som helst till valfri flygplats i Lappland på Trip.com.',
+    bottomLead: 'Sök flyg från din egen stad på Trip.com.',
     bottomCta: 'Öppna Trip.com flygsök →',
   },
   carsPage: {
-    introTitle: 'Vad en hyrbil i Lappland faktiskt måste ha',
-    introP1: 'Två saker avgör om en bil fungerar här uppe, och ingen av dem är märket på huven: däcken och markfrigången. Vinterbilar från flygplatserna i Lappland är utrustade för förhållandena, dubbade där uthyraren anger det, så det meningsfulla valet är storleken. En liten bil räcker på huvudvägarna mellan orterna; en fyrhjulsdriven tjänar in sitt pris på oplogade sidovägar och stuginfarter.',
-    introP2: 'Upphämtning sker i Rovaniemi, Kittilä, Ivalo och Kuusamo, vilket täcker alla portar på flygsidan, och enkelresa mellan de flesta finska flygplatser går att ordna om du vill flyga in och ut från olika orter. Priserna hämtas live från partnern, så det du ser är dagens pris och inte en gammal skärmbild.',
+    introTitle: 'Vilken bil behöver du?',
+    introP1: 'En liten bil räcker på huvudvägarna. Fyrhjulsdrift hjälper om du kör på en oplogad stugväg. På vintern måste bilen ha vinterdäck. Kontrollera det i bokningen.',
+    introP2: 'Du kan hämta bilen i Rovaniemi, Kittilä, Ivalo eller Kuusamo. Ofta kan du lämna den på en annan flygplats, men det kostar extra.',
     eyebrow: 'Biluthyrning',
     h1Italic: 'Vintersäkra bilar',
     h1: 'partnerns priser i realtid.',
     sub:
-      'Dubbdäck, fyrhjulsdrift, räckvidd nog för norrskensjakt. Upphämtning på varje flygplats i Lappland, jämför hos DiscoverCars.',
+      'Välj flygplats och jämför bilar på DiscoverCars.',
     seoTitle: 'Biluthyrning i Lappland: dubbdäck, fyrhjulsdrift, flygplats',
     seoDesc:
       'Jämför biluthyrning på flygplatserna i Rovaniemi, Kittilä, Ivalo och Kuusamo (Ruka) hos DiscoverCars och se priserna för dina datum.',
-    bottomTitle: 'Upphämtning i Helsingfors eller enkelresa?',
-    bottomLead: 'Hos DiscoverCars väljer du själv upphämtningsflygplats, även Helsingfors, och i sökningen kan du ange en annan återlämningsplats. En enkelresa kan kosta en avgift för återlämning, så kontrollera den i erbjudandet innan du bokar.',
+    bottomTitle: 'Vill du lämna bilen någon annanstans?',
+    bottomLead: 'Välj en annan återlämningsplats i sökningen. Det kan tillkomma en avgift, så se priset innan du bokar.',
     bottomCta: 'Öppna DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Varför vi inte säljer ett färdigt paket',
-    introP1: 'En paketerad Lapplandsvecka buntar ihop flyg, hotell och två aktiviteter bakom ett pris. Vi listar samma byggstenar var för sig: flyget, boendet, hunddagen, norrskenskvällen. Du bokar var och en till partnerns livepris, så att du ser vad varje del kostar.',
-    introP2: 'De flesta resor landar på fyra till sju nätter, vilket räcker till två eller tre stora aktiviteter plus den vädermarginal som norrskensjakt kräver. Bygg utifrån boendet: sängen avgör vilken flygplats som är rätt och vilka aktiviteter som ligger inom räckhåll, inte tvärtom. När du bokar flyg, boende och utflykter var för sig direkt hos arrangören ser du tydliga avbokningsvillkor för varje del.',
+    introTitle: 'Sätt ihop resan själv',
+    introP1: 'Vi säljer inga färdiga paket. Du bokar flyg, boende och turer var för sig. Då ser du vad varje del kostar.',
+    introP2: 'Fyra till sju nätter är en bra längd. Du hinner med två eller tre turer och har många kvällar för norrskenet. Boka boendet först och flyget efter det.',
     eyebrow: 'Paket',
     h1Italic: 'Bygg din egen',
     h1: 'Lapplandsresa.',
     sub:
-      'Vi säljer inga färdiga paket. Vi väljer ut byggstenarna, flyg, boende, huskydagar, norrskensturer, och du bokar varje del till partnerns pris i realtid. Ingen mellanhandsavgift.',
+      'Välj boende, flyg och turer. Du bokar varje del direkt hos partnern.',
     seoTitle: 'Paketerbjudanden i Lappland: norrsken, familj, weekend',
     seoDesc:
       'Idéer för flerdagarsresor i Lappland: norrskensvecka i Saariselkä, familjeresor i Rovaniemi, weekendresor.',
-    curatedTitle: 'Utvalda reseidéer',
-    pairTitle: 'Kombinera dessa med ditt boende',
-    pairLead: 'Byggstenarna som de flesta resenärer staplar till en 4–7 nätters Lapplandsresa.',
+    curatedTitle: 'Idéer för resan',
+    pairTitle: 'Mer till resan',
+    pairLead: 'Det här bokar många till en resa på 4–7 nätter.',
   },
   summerPage: {
-    introTitle: 'Argumenten för att åka på sommaren',
-    introP1: 'Under 32 dagar, från 6 juni till 7 juli, går solen inte ner i nordligaste Lappland, och det förändrar vad en dag är och inte bara hur den ser ut. Du kan starta en vandring klockan nio på kvällen och komma tillbaka i dagsljus. Efterfrågan faller i maj när norrskenssäsongen tar slut och liftarna stannar, så samma sjönära stugor som var fullbokade i februari har tomma veckor.',
-    introP2: 'Slutet av augusti är det andra fönstret: vandringen är som bäst, myggen är borta, och ruskan färgar fjällen före första snön. Ta med en sovmask och se ljuset som skälet att åka, inte som ett problem att hantera.',
+    introTitle: 'Varför komma på sommaren?',
+    introP1: 'Vid polcirkeln går solen inte ner från 6 juni till 7 juli. Du kan ta en promenad klockan nio på kvällen och komma tillbaka i dagsljus. Fler stugor är lediga än på vintern.',
+    introP2: 'I slutet av augusti är myggen få, och i början av september kommer höstfärgerna. Ta med en sovmask i juni och juli.',
     eyebrow: 'Midnattssol · 6 juni – 7 juli',
     h1Italic: 'Sommaren i Lappland',
-    h1: 'är det dolda fyndet.',
+    h1: 'betyder midnattssol.',
     sub:
-      'I 32 dygn går solen aldrig ner. Stugor vid sjön för en bråkdel av decemberpriserna. Vandringen kulminerar i slutet av augusti, ren luft, inga myggor, guldgul ruska.',
-    seoTitle: 'Sommarerbjudanden i Lappland: midnattssol och vandring',
+      'Solen går inte ner. Du kan vandra, bada och paddla.',
+    seoTitle: 'Lapplands sommar: boende under midnattssolen och vandring',
     seoDesc:
-      'I 32 dygn går solen aldrig ner i finska Lappland (6 juni – 7 juli). Stugor vid sjön för en bråkdel av vinterpriserna och vandring i Pallas-Yllästunturi.',
-    offersTitle: 'Sommarerbjudanden, partnerns priser i realtid',
-    offersFallback: 'Sommarerbjudanden håller på att väljas ut, kom tillbaka snart.',
-    reasonsTitle: 'Tre skäl till att sommaren är billigare',
+      'Vid polcirkeln går solen inte ner under 32 dygn (6.6–7.7). Midnattsolresor, vandringar i Pallas-Yllästunturi och sjönära stugor.',
+    offersTitle: 'Boende och turer för sommaren',
+    offersFallback: 'Det finns inga sommarannonser ännu.',
+    reasonsTitle: 'Tre skäl att komma på sommaren',
     reasons: [
       {
-        title: 'Efterfrågan sjunker i maj',
-        body: 'Norrskenssäsongen tar slut, skidorterna stänger. Stugor som var fullbokade i februari har tomma veckor.',
+        title: 'Det finns lediga stugor',
+        body: 'Skidanläggningarna är stängda, så turisterna är färre.',
       },
       {
-        title: 'Lappland står vidöppet',
-        body: 'Samma fjäll, samma sjöar, samma vildmark.',
+        title: 'Gott om plats på lederna',
+        body: 'Du kan vandra på samma fjäll där man åker skidor på vintern.',
       },
       {
-        title: 'Dagsljuset är oändligt',
-        body: 'Du vandrar vid midnatt. Du badar klockan 2 på natten. Du får en längre dag att resa på.',
+        title: 'Ljust även på natten',
+        body: 'Du kan vandra vid midnatt och bada på natten.',
       },
     ],
     cta: 'Hitta en sommarvecka →',
@@ -280,7 +280,7 @@ const sv: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Vilken bil passar din Lapplandsresa?",
-      "lead": "Välj flygplats och den bilklass som passar din resa. Knappen öppnar DiscoverCars prisjämförelse för flygplatsen. Fyll i dina datum där, så ser du vilka bilar som är lediga och vad de kostar.",
+      "lead": "Välj flygplats och bilstorlek. Du ser lediga bilar och priser på DiscoverCars.",
       "priceAt": "Pris hos DiscoverCars",
       "orSimilar": "eller liknande",
       "classNames": [
@@ -330,8 +330,8 @@ const sv: SectionCopy = {
     "sheet": {
       "kicker": "Flyg · Hotell · Stugor · Hyrbilar",
       "h2": "Lappland i dag",
-      "lead": "Allt för resan till Lappland på en sida: de billigaste flygen från Helsingfors, en säng för i natt, stugor i hela Lappland och hyrbil på flygplatsen. Varje rad öppnar just det erbjudandet.",
-      "note": "Priserna läses från partnernas flöden och sidor och ändras utan förvarning; partnerns sida har sista ordet. Bilder: Lomarengas. Flygpriser och flygbolagens märken: Travelpayouts."
+      "lead": "På den här sidan ser du flyg, rum, stugor och bilar. Varje rad leder direkt till annonsen.",
+      "note": "Priserna kan ändras. Du betalar det pris som du ser på partnerns sida. Bilderna kommer från Lomarengas och flygpriserna från Travelpayouts."
     },
     "list": {
       "sortBy": "Sortera",
@@ -350,11 +350,11 @@ const sv: SectionCopy = {
     },
     "chart": {
       "h2": "När är flygen till Lappland billigast?",
-      "lead": "Det lägsta priset från Helsingfors för varje avresedag de kommande tre månaderna. Läst {d}; priserna ändras varje timme.",
+      "lead": "Se det billigaste flyget från Helsingfors för varje dag under tre månader. Priserna lästes {d}.",
       "cheapest": "Billigaste dagen {d}: {p}",
       "priciest": "Dyraste dagen {d}: {p}",
-      "empty": "Inga cachade priser för den här flygplatsen ännu.",
-      "note": "En dag utan stapel betyder bara att inget pris hittades, inte att den är slutsåld.",
+      "empty": "Det finns inga priser för den här flygplatsen ännu.",
+      "note": "Om en dag saknar stapel hittade vi inget pris. Det kan ändå finnas platser på flyget.",
       "airport": "Flygplats",
       "single": "{m}: bara en avresedag har ett pris i cachen ({d}: {p})."
     }

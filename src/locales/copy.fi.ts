@@ -92,24 +92,24 @@ const fi: SectionCopy = {
   },
   trust: [
     {
-      title: 'Rehellinen kuratointi',
-      body: 'Linkki vie suoraan kumppanille. Ei keksittyjä prosentteja eikä valeajastimia.',
+      title: 'Ei keksittyjä alennuksia',
+      body: 'Näet hinnan kumppanin omalla sivulla.',
     },
     {
-      title: 'Suomessa kirjoitettu',
-      body: 'Sisältö kirjoitetaan ja kuratoidaan Suomesta. Lähteet näkyvillä.',
+      title: 'Tehty Suomessa',
+      body: 'Kirjoitamme tekstit Suomessa. Lähteet ovat näkyvillä.',
     },
     {
       title: 'Osa #LaplandVibes-verkostoa',
-      body: '27+ sisarsivustoa. Yksi ekosysteemi, yksi luotettava lähde.',
+      body: 'Yli 25 sivustoa Lapista.',
     },
   ],
   newsletter: {
     kicker: '#LaplandVibes-uutiskirje',
-    titleItalic: 'Nappaa tarjoukset',
-    titleRest: 'ennen kuin ne katoavat.',
+    titleItalic: 'Saat tiedon',
+    titleRest: 'uusista ilmoituksista.',
     lead:
-      'Last-minute-hintoja Lappiin, kauden lopun mökkihintojen pudotuksia ja yöttömän yön ikkunoita, jotka muuten menisivät ohi.',
+      'Kerromme, milloin mökit ja huoneet ovat halvempia. Lähetämme kirjeen, kun on kerrottavaa.',
     benefits: [
       {
         title: 'Aidot kumppanihinnat',
@@ -121,7 +121,7 @@ const fi: SectionCopy = {
       },
       {
         title: 'Kesä & yötön yö',
-        body: '32 vuorokauden ikkuna 6.6. alkaen, eri kausi, eri tarjoukset.',
+        body: '32 vuorokauden ikkuna 6.6. alkaen, eri kausi, eri ilmoitukset.',
       },
       {
         title: 'Vain kun on asiaa',
@@ -131,9 +131,9 @@ const fi: SectionCopy = {
     placeholder: 'Sähköpostiosoitteesi',
     cta: 'Liity listalle',
     sending: 'Lähetetään…',
-    okTitle: 'Melkein valmista.',
-    okBody: 'Käy vahvistamassa tilaus sähköpostiisi tulleesta viestistä.',
-    fineprint: 'Lähetämme vain silloin kun on jotain oikeasti kerrottavaa. Peruutus yhdellä klikkauksella. Emme jaa osoitettasi.',
+    okTitle: 'Vahvista vielä tilaus.',
+    okBody: 'Lähetimme sinulle viestin. Avaa se ja paina linkkiä.',
+    fineprint: 'Voit perua tilauksen milloin vain.',
     error: 'Tilaaminen ei onnistunut juuri nyt. Yritä hetken päästä uudelleen.',
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const fi: SectionCopy = {
     bottomCta: 'Kaikki Lapin aktiviteetit →',
   },
   flightsPage: {
-    introTitle: 'Mille Lapin kentälle kannattaa oikeasti lentää',
-    introP1: 'Helsingistä on neljä käytännön porttia, ja oikean ratkaisee se, missä nukut, ei lipun hinta. Rovaniemi palvelee kaupunkia itseään, Ounasvaaraa ja itäistä tietä. Kittilä on lyhyt siirtymä Leville ja Ylläkselle. Ivalo kattaa Saariselän ja Inarin eli kaukaisen pohjoisen. Kuusamo on se, josta mennään Rukalle.',
-    introP2: 'Itse lento kestää noin puolitoista tuntia, joten halvempi lippu väärälle kentälle voi maksaa kaksi tuntia maantietä toisessa päässä. Hinnat haetaan kumppanilta livenä eikä tallenneta, ja reittejä lentävät Finnair ja Norwegian. Tarkista samalla matkatavaroiden ehdot ja jatkokuljetus kentältä kohteeseen ennen varauksen vahvistamista.',
+    introTitle: 'Mille lentoasemalle lennät?',
+    introP1: 'Valitse lentoasema sen mukaan, missä yövyt. Rovaniemelle lennät, jos jäät kaupunkiin. Kittilä on lähin Leville ja Ylläkselle, Ivalo Saariselälle ja Inariin ja Kuusamo Rukalle.',
+    introP2: 'Halpa lento väärälle kentälle voi tarkoittaa kahden tunnin ajomatkaa. Tarkista matka hotellille ennen kuin ostat lipun.',
     eyebrow: 'Lennot',
     h1Italic: 'Lennot Lappiin',
     h1: 'Trip.comin hinnat livenä.',
     sub:
-      'Helsinki jokaiselle Lapin lentokentälle, valmiiksi täytetty ja päivätty. Klikkaa avataksesi Finnairin ja Norwegianin todelliset hinnat.',
+      'Valitse lentoasema, niin näet lennot Helsingistä ja hinnat Trip.comissa.',
     seoTitle: 'Lennot Lappiin, Trip.comin live-tarjoukset Helsingistä',
     seoDesc:
       'Trip.comin hinnat suoraan: Helsinki–Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) ja Kemi. Suorat Finnair- ja Norwegian-lennot valmiiksi täytettyinä.',
     bottomTitle: 'Matkustatko Suomen ulkopuolelta?',
-    bottomLead: 'Hae mitä tahansa lähtöä mille tahansa Lapin lentokentälle Trip.comissa.',
+    bottomLead: 'Hae lento omasta kaupungistasi Trip.comissa.',
     bottomCta: 'Avaa Trip.comin lentohaku →',
   },
   carsPage: {
-    introTitle: 'Mitä lappilaisessa vuokra-autossa pitää oikeasti olla',
-    introP1: 'Kaksi asiaa ratkaisee, toimiiko auto täällä, eikä kumpikaan ole merkki konepellillä: renkaat ja maavara. Lapin lentoasemilta vuokrattavat talviautot on varustettu olosuhteiden mukaan, nastoitettu siellä, missä vuokraamo niin ilmoittaa, joten ratkaiseva valinta on koko. Pieni auto riittää kaupunkien välisillä pääteillä; nelivetoisen hinta maksaa itsensä takaisin auraamattomilla sivuteillä ja mökkiteillä.',
-    introP2: 'Nouto on Rovaniemellä, Kittilässä, Ivalossa ja Kuusamossa, mikä kattaa kaikki lentosivun portit, ja yhdensuuntainen vuokraus onnistuu useimpien Suomen lentoasemien välillä, jos haluat lentää sisään ja ulos eri kaupungeista. Hinnat tulevat kumppanilta livenä, joten näet tämän päivän hinnan etkä vanhaa kuvakaappausta.',
+    introTitle: 'Millaisen auton tarvitset?',
+    introP1: 'Pieni auto riittää pääteille. Neliveto auttaa, jos ajat auraamattomalle mökkitielle. Talvella autossa on oltava talvirenkaat. Tarkista ne varauksesta.',
+    introP2: 'Auton voit noutaa Rovaniemeltä, Kittilästä, Ivalosta tai Kuusamosta. Usein sen voi palauttaa toiselle lentoasemalle, mutta siitä maksetaan erikseen.',
     eyebrow: 'Autovuokraus',
     h1Italic: 'Vuokra-autot',
     h1: 'Lapin lentoasemilta.',
     sub:
-      'Talvirenkaat, 4WD, riittävä matka revontulijahtiin. Nouto jokaiselta Lapin lentokentältä, vertaile DiscoverCarsissa.',
+      'Valitse lentoasema ja vertaa autoja DiscoverCarsissa.',
     seoTitle: 'Lapin autovuokraus: nastarenkaat, neliveto, kenttänouto',
     seoDesc:
       'Vertaile autovuokrausta Rovaniemen, Kittilän, Ivalon ja Kuusamon (Ruka) lentoasemilla DiscoverCarsissa ja katso hinnat matkasi päiville.',
-    bottomTitle: 'Helsingin nouto vai yksisuuntainen palautus?',
-    bottomLead: 'DiscoverCarsissa valitset noutokentän itse, myös Helsinki-Vantaan, ja haussa voit valita palautuksen toiseen paikkaan. Yksisuuntaisesta vuokrauksesta voi tulla palautusmaksu, joten tarkista se tarjouksesta ennen kuin varaat.',
+    bottomTitle: 'Haluatko palauttaa auton muualle?',
+    bottomLead: 'Valitse haussa toinen palautuspaikka. Siitä voi tulla palautusmaksu, joten katso hinta ennen varausta.',
     bottomCta: 'Avaa DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Miksi emme myy valmista pakettia',
-    introP1: 'Valmis Lapin viikko niputtaa lennon, hotellin ja kaksi ohjelmaa yhden hinnan taakse. Me listaamme samat rakennuspalikat erikseen: lennon, majoituksen, huskypäivän, revontuli-illan. Varaat jokaisen kumppanin livehinnalla, joten näet, mitä kukin osa maksaa.',
-    introP2: 'Useimmat matkat ovat neljästä seitsemään yötä, mikä riittää kahteen tai kolmeen isoon ohjelmaan ja siihen säävaraan, jota revontulien jahtaaminen vaatii. Rakenna majoituksesta ulospäin: vuode ratkaisee, mikä lentokenttä on oikea ja mitkä ohjelmat ovat ulottuvilla, eikä toisin päin. Kun kokoat lennot, majoituksen ja retket erikseen suoraan palveluntarjoajilta, näet tarkat peruutusehdot jokaisesta osasta ja pystyt vaihtamaan retkipäivää sään mukaan ilman, että koko matkan varaus muuttuu. Varaa siksi majoitus ensin ja lisää ohjelmat vasta, kun päivät ovat selvillä: näin vältät päällekkäiset lähdöt ja voit valita retken rauhassa sään mukaan. Jos etsit vain vapaita viime hetken huoneita tai retkipaikkoja lähipäiville, tarkista etusivun ajantasainen lista.',
+    introTitle: 'Kokoa matka itse',
+    introP1: 'Emme myy valmiita paketteja. Varaat lennon, majoituksen ja retket erikseen. Näin näet, mitä jokainen maksaa.',
+    introP2: 'Neljästä seitsemään yötä on hyvä pituus. Ehdit kahdelle tai kolmelle retkelle, ja revontulille jää monta iltaa. Varaa majoitus ensin ja lento sen mukaan.',
     eyebrow: 'Matkapaketit',
     h1Italic: 'Rakenna oma',
     h1: 'Lapin reissusi.',
     sub:
-      'Emme myy suljettuja paketteja. Kuratoimme palaset (lennot, majoitukset, huskypäivät, revontulisafarit), ja sinä varaat jokaisen kumppanin live-hinnalla. Ei välityspalkkiota.',
+      'Valitse majoitus, lento ja retket. Varaat jokaisen suoraan kumppanilta.',
     seoTitle: 'Lapin matkapaketit, revontuliviikko, perheloma, viikonloppu',
     seoDesc:
       'Monipäiväisiä Lapin matkaideoita: revontuliviikko Saariselällä, perheloma Rovaniemellä, viikonloppukarkureissut. Jokainen varataan erikseen kumppanin hinnalla.',
-    curatedTitle: 'Kuratoidut matkaideat',
-    pairTitle: 'Yhdistä nämä majoitukseesi',
-    pairLead: 'Palaset, jotka useimmat matkailijat kasaavat 4–7 yön Lapin matkaan.',
+    curatedTitle: 'Ideoita matkaan',
+    pairTitle: 'Lisää matkaan',
+    pairLead: 'Näitä moni varaa 4–7 yön matkalle.',
   },
   summerPage: {
-    introTitle: 'Miksi kesällä kannattaa tulla',
-    introP1: '32 päivän ajan, 6. kesäkuuta ja 7. heinäkuuta välillä, aurinko ei laske pohjoisimmassa Lapissa, ja se muuttaa sen, mitä päivä on, eikä vain sitä, miltä se näyttää. Voit lähteä vaellukselle yhdeksältä illalla ja palata päivänvalossa. Kysyntä romahtaa toukokuussa, kun revontulikausi loppuu ja hissit pysähtyvät, joten samoilla järvenrantamökeillä, jotka olivat täynnä helmikuussa, on tyhjiä viikkoja.',
-    introP2: 'Elokuun loppu on toinen ikkuna: vaeltaminen on parhaimmillaan, hyttyset ovat menneet, ja ruska värittää tunturit ennen ensilunta. Ota unimaski mukaan ja pidä valoa syynä tulla, älä asiana, jota pitää kiertää.',
+    introTitle: 'Miksi tulla kesällä?',
+    introP1: 'Napapiirillä aurinko ei laske 6.6.–7.7. Voit lähteä kävelylle yhdeksältä illalla ja palata valoisassa. Mökkejä on enemmän vapaana kuin talvella.',
+    introP2: 'Elokuun lopussa hyttysiä on vähän, ja syyskuun alussa on ruska. Ota unimaski kesä- ja heinäkuussa.',
     eyebrow: 'Yötön yö · 6.6.–7.7.',
     h1Italic: 'Lapin kesä on',
-    h1: 'salainen tarjous.',
+    h1: 'yötön yö.',
     sub:
-      'Aurinko ei laske 32 vuorokauteen. Järvenrantamökit murto-osalla joulukuun hinnoista. Vaeltaminen parhaimmillaan elokuun lopussa, puhdas ilma, ei hyttysiä, ruskan kulta.',
-    seoTitle: 'Lapin kesätarjoukset, yöttömän yön majoitukset & vaellus',
+      'Aurinko ei laske. Voit vaeltaa, uida ja meloa.',
+    seoTitle: 'Lapin kesä: yöttömän yön majoitukset ja vaellus',
     seoDesc:
-      'Aurinko ei laske Suomen Lapissa 32 vuorokauteen (6.6.–7.7.). Yöttömän yön mökkialennukset, Pallas-Yllästunturin vaellukset, järvenrantakesä edullisesti.',
-    offersTitle: 'Kesätarjoukset, kumppanin senhetkiset hinnat',
-    offersFallback: 'Kesätarjoukset kuratoinnissa, palaa pian.',
-    reasonsTitle: 'Kolme syytä, miksi kesä on halvempi',
+      'Napapiirillä aurinko ei laske 32 vuorokauteen (6.6.–7.7.). Yöttömän yön retket, Pallas-Yllästunturin vaellukset ja järvenrantamökit.',
+    offersTitle: 'Majoitusta ja retkiä kesäksi',
+    offersFallback: 'Kesän ilmoituksia ei ole vielä.',
+    reasonsTitle: 'Kolme syytä tulla kesällä',
     reasons: [
       {
-        title: 'Kysyntä putoaa toukokuussa',
-        body: 'Revontulikausi päättyy, hiihtokeskukset sulkeutuvat. Helmikuussa loppuun varatut mökit ovat tyhjillään.',
+        title: 'Mökkejä on vapaana',
+        body: 'Hiihtokeskukset ovat kiinni, joten matkailijoita on vähemmän.',
       },
       {
-        title: 'Lappi on auki sinulle',
-        body: 'Samat tunturit, samat järvet, sama erämaa.',
+        title: 'Poluilla on tilaa',
+        body: 'Voit vaeltaa samoissa tuntureissa, joissa talvella hiihdetään.',
       },
       {
-        title: 'Valoisaa ympäri vuorokauden',
-        body: 'Vaellat keskiyöllä. Uit kahdelta yöllä. Ehdit päivässä pidemmälle.',
+        title: 'Yölläkin on valoisaa',
+        body: 'Voit vaeltaa keskiyöllä ja uida yöllä.',
       },
     ],
     cta: 'Etsi kesäviikko →',
@@ -258,11 +258,11 @@ const fi: SectionCopy = {
     "cabins": {
       "eyebrow": "Lomarengas · päivittyy joka päivä",
       "title": "Mökit Lapissa ja Rukalla",
-      "lead": "Mökkejä Levillä, Ylläksellä, Saariselällä ja muualla Lapissa sekä Rukalla. Avaa mökki, niin näet vapaat päivät ja valitsemiesi päivien hinnan Lomarenkaalla.",
+      "lead": "Mökkejä Levillä, Ylläksellä, Saariselällä, Rukalla ja muualla Lapissa. Avaa mökki, niin näet vapaat päivät ja hinnan.",
       "weekFrom": "viikko alk.",
       "guests": "hlö",
       "lastMinute": "Äkkilähdöt Lapin mökkeihin",
-      "lastMinuteLead": "Lomarengas myy lähipäivien vapaat viikot alennettuun hintaan. Tämä linkki avaa sen suodattimen Lapin mökeille.",
+      "lastMinuteLead": "Lomarengas myy lähipäivien vapaita mökkejä halvemmalla. Tästä näet Lapin mökit.",
       "view": "Katso mökki",
       "updated": "Syöte päivitetty {date}",
       "perWeek": "/viikko",
@@ -276,7 +276,7 @@ const fi: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Millainen auto sopii Lapin-matkallesi?",
-      "lead": "Valitse lentoasema ja matkaasi sopiva autoluokka. Painike avaa kentän hintavertailun DiscoverCarsissa: syötä siellä matkasi päivät, niin näet vapaat autot ja niiden hinnat.",
+      "lead": "Valitse lentoasema ja auton koko. Näet vapaat autot ja hinnat DiscoverCarsissa.",
       "priceAt": "Hinta DiscoverCarsissa",
       "orSimilar": "tai vastaava",
       "classNames": [
@@ -326,8 +326,8 @@ const fi: SectionCopy = {
     "sheet": {
       "kicker": "Lennot · hotellit · mökit · autot",
       "h2": "Tänään Lapissa",
-      "lead": "Kaikki Lapin matkaan samalla sivulla: halvimmat lennot Helsingistä, yöpaikka tälle yölle, mökit eri puolilla Lappia ja vuokra-auto kentältä. Jokainen rivi avaa juuri sen tarjouksen.",
-      "note": "Hinnat luetaan kumppanien syötteistä ja sivuilta, ja ne muuttuvat ilman varoitusta; kumppanin sivu sanoo viimeisen sanan. Kuvat: Lomarengas. Lentohinnat ja yhtiöiden merkit: Travelpayouts."
+      "lead": "Tältä sivulta näet lennot, huoneet, mökit ja autot. Rivistä pääset suoraan ilmoitukseen.",
+      "note": "Hinnat voivat muuttua. Maksat sen hinnan, jonka näet kumppanin sivulla. Kuvat ovat Lomarenkaan ja lentohinnat Travelpayoutsin."
     },
     "list": {
       "sortBy": "Järjestä",
@@ -346,11 +346,11 @@ const fi: SectionCopy = {
     },
     "chart": {
       "h2": "Milloin lennot Lappiin ovat halvimmillaan?",
-      "lead": "Halvin lento Helsingistä jokaiselle lähtöpäivälle kolmen kuukauden ajalta. Luettu {d}; hinnat muuttuvat tunneittain.",
+      "lead": "Näet halvimman lennon Helsingistä jokaiselle päivälle kolmen kuukauden ajalta. Hinnat luettiin {d}.",
       "cheapest": "Halvin päivä {d}: {p}",
       "priciest": "Kallein päivä {d}: {p}",
-      "empty": "Tälle kentälle ei ole vielä välimuistissa hintoja.",
-      "note": "Päivä ilman palkkia tarkoittaa vain, ettei sille löytynyt hintaa, ei loppuunmyytyä päivää.",
+      "empty": "Tälle lentoasemalle ei ole vielä hintoja.",
+      "note": "Jos päivältä puuttuu palkki, emme löytäneet hintaa. Lennolla voi silti olla paikkoja.",
       "airport": "Lentokenttä",
       "single": "{m}: välimuistissa on hinta vain yhdelle lähtöpäivälle ({d}: {p})."
     }

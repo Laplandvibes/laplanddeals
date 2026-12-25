@@ -106,10 +106,10 @@ const nl: SectionCopy = {
   ],
   newsletter: {
     kicker: 'De #LaplandVibes-nieuwsbrief',
-    titleItalic: 'Pak de aanbiedingen',
-    titleRest: 'voordat ze weg zijn.',
+    titleItalic: 'Hoor meer',
+    titleRest: 'over nieuwe advertenties.',
     lead:
-      "Last-minute Lapland-prijzen, eindseizoenskortingen op hutten en middernachtzon-periodes die u anders zou missen.",
+      "We laten weten wanneer huisjes en kamers goedkoper zijn. We schrijven als er iets te melden is.",
     benefits: [
       {
         title: 'Echte partnerprijzen',
@@ -121,19 +121,19 @@ const nl: SectionCopy = {
       },
       {
         title: 'Zomer en middernachtzon',
-        body: 'Het venster van 32 dagen vanaf 6 juni, ander seizoen, andere aanbiedingen.',
+        body: 'Het venster van 32 dagen vanaf 6.6, een ander seizoen, andere advertenties.',
       },
       {
         title: 'Alleen als het ertoe doet',
-        body: 'Een overzicht wanneer er echte deals zijn, geen stortvloed. Uitschrijflink in elke mail.',
+        body: 'Een overzicht, geen vloedgolf. Uitschrijflink in elke e-mail.',
       },
     ],
     placeholder: 'Uw e-mailadres',
-    cta: 'Ontvang de aanbiedingen',
+    cta: 'Meld je aan voor de lijst',
     sending: 'Versturen…',
-    okTitle: 'Bijna klaar.',
-    okBody: 'Bevestig uw aanmelding via de e-mail die we net hebben gestuurd.',
-    fineprint: 'Alleen wanneer er echt iets te melden is. Met één klik uit te schrijven. Wij delen uw adres nooit.',
+    okTitle: 'Bevestig nu nog uw aanmelding.',
+    okBody: 'We hebben u een e-mail gestuurd. Open die en klik op de link.',
+    fineprint: 'U kunt zich op elk moment afmelden.',
     error: 'Inschrijven lukt nu niet. Probeer het zo opnieuw.',
   },
   hotelsPage: {
@@ -163,80 +163,80 @@ const nl: SectionCopy = {
     bottomCta: 'Alle Lapland-activiteiten →',
   },
   flightsPage: {
-    introTitle: 'Naar welke Laplandse luchthaven u werkelijk moet vliegen',
-    introP1: 'Vanuit Helsinki zijn er vier praktische poorten, en de juiste wordt bepaald door waar u slaapt, niet door de ticketprijs. Rovaniemi bedient de stad zelf, de Ounasvaara en de oostelijke route. Kittilä is de korte transfer naar Levi en Ylläs. Ivalo dekt Saariselkä en Inari, het verre noorden. Kuusamo is die voor Ruka.',
-    introP2: 'De vlucht zelf duurt ongeveer anderhalf uur, dus een goedkoper ticket naar de verkeerde luchthaven kan u aan de andere kant twee uur rijden kosten. De prijzen worden live bij de partner opgehaald in plaats van opgeslagen, en de routes worden gevlogen door Finnair en Norwegian.',
+    introTitle: 'Naar welke luchthaven vliegt u?',
+    introP1: 'Kies de luchthaven op basis van waar u overnacht. Vlieg naar Rovaniemi als u in de stad blijft. Kittilä ligt het dichtst bij Levi en Ylläs, Ivalo bij Saariselkä en Inari en Kuusamo bij Ruka.',
+    introP2: 'Een goedkope vlucht naar de verkeerde luchthaven kan twee uur rijden betekenen. Controleer de afstand tot uw hotel voordat u een ticket koopt.',
     eyebrow: 'Vluchten',
     h1Italic: 'Vluchten naar Lapland',
     h1: 'live Trip.com-tarieven.',
     sub:
-      "Helsinki naar elke Lapland-luchthaven, vooraf ingevuld inclusief datums. Klik door naar echte Finnair- en Norwegian-tarieven.",
+      "Kies een luchthaven om vluchten vanaf Helsinki en prijzen op Trip.com te zien.",
     seoTitle: 'Vluchten naar Lapland, Trip.com-deals vanuit Helsinki',
     seoDesc:
       'Live Trip.com-vluchtprijzen: Helsinki naar Rovaniemi, Kittilä, Ivalo, Kuusamo (Ruka) en Kemi.',
     bottomTitle: 'Reist u van buiten Finland?',
-    bottomLead: 'Zoek vanaf elk vertrekpunt naar elke Lapland-luchthaven op Trip.com.',
+    bottomLead: 'Zoek op Trip.com een vlucht vanaf uw eigen stad.',
     bottomCta: 'Open de vluchtzoeker van Trip.com →',
   },
   carsPage: {
-    introTitle: 'Wat een huurauto in Lapland echt moet hebben',
-    introP1: 'Twee dingen bepalen of een auto hier bruikbaar is, en geen van beide is het merk op de motorkap: banden en bodemvrijheid. Winterauto\'s van de Laplandse luchthavens zijn uitgerust voor de omstandigheden, met spijkers waar de verhuurder dat aangeeft, dus de zinvolle keuze is de maat. Een kleine auto volstaat op de hoofdwegen tussen de plaatsen; een vierwielaandrijver verdient zijn prijs op ongeruimde zijwegen en hutopritten.',
-    introP2: 'Ophalen kan in Rovaniemi, Kittilä, Ivalo en Kuusamo, waarmee alle luchthavens van de vluchtenpagina gedekt zijn, en huur voor een enkele reis is mogelijk tussen de meeste Finse luchthavens als u via verschillende luchthavens wilt aankomen en vertrekken. De prijzen komen live van de partner, u ziet dus het tarief van vandaag en geen oude schermafbeelding.',
+    introTitle: 'Wat voor auto hebt u nodig?',
+    introP1: 'Voor de hoofdwegen is een kleine auto genoeg. Vierwielaandrijving helpt op een weg naar een huisje die niet is geruimd. In de winter moet de auto winterbanden hebben. Controleer dat in uw boeking.',
+    introP2: 'U kunt de auto ophalen in Rovaniemi, Kittilä, Ivalo of Kuusamo. Vaak kunt u hem op een andere luchthaven inleveren, maar dat kost extra.',
     eyebrow: 'Autoverhuur',
     h1Italic: "Winterklare auto's",
     h1: 'live partnerprijzen.',
     sub:
-      "Spijkerbanden, 4x4, vrije actieradius voor noorderlichtjachten. Ophalen op elke Lapland-luchthaven, vergelijk op DiscoverCars.",
+      "Kies een luchthaven en vergelijk auto’s op DiscoverCars.",
     seoTitle: 'Lapland-autoverhuur: spijkerbanden, 4x4, luchthaven',
     seoDesc:
       "Vergelijk autohuur op de luchthavens van Rovaniemi, Kittilä, Ivalo en Kuusamo (Ruka) bij DiscoverCars en zie de prijzen voor uw reisdata.",
-    bottomTitle: 'Ophalen in Helsinki of elders inleveren?',
-    bottomLead: 'Bij DiscoverCars kiest u zelf de ophaalluchthaven, ook Helsinki, en in de zoekopdracht kunt u een andere inleverplaats opgeven. Voor huur voor een enkele reis kunnen inleverkosten gelden. Controleer die in de aanbieding voordat u boekt.',
+    bottomTitle: 'Wilt u de auto ergens anders inleveren?',
+    bottomLead: 'Kies in de zoekopdracht een andere inleverplek. Daar kan een toeslag voor gelden, dus bekijk de prijs voordat u boekt.',
     bottomCta: 'Open DiscoverCars →',
   },
   packagesPage: {
-    introTitle: 'Waarom wij geen kant-en-klaar pakket verkopen',
-    introP1: 'Een verpakte Laplandweek bundelt een vlucht, een hotel en twee activiteiten achter één prijs. Wij zetten dezelfde bouwstenen los neer: de vlucht, het verblijf, de huskydag, de noorderlichtavond. U boekt elk tegen het livetarief van de partner, zodat u ziet wat elk onderdeel kost.',
-    introP2: 'De meeste reizen komen uit op vier tot zeven nachten, genoeg voor twee of drie grote activiteiten plus de weersmarge die noorderlichtjacht vraagt. Bouw vanaf het verblijf naar buiten: het bed bepaalt welke luchthaven klopt en welke activiteiten binnen bereik liggen, niet andersom.',
+    introTitle: 'Stel uw reis zelf samen',
+    introP1: 'We verkopen geen kant-en-klare pakketten. U boekt de vlucht, de accommodatie en de excursies apart. Zo ziet u wat elk onderdeel kost.',
+    introP2: 'Vier tot zeven nachten is een goede duur. U hebt tijd voor twee of drie excursies en meerdere avonden voor het noorderlicht. Boek eerst de accommodatie en daarna de vlucht.',
     eyebrow: 'Pakketten',
     h1Italic: 'Stel uw eigen',
     h1: 'Lapland-reis samen.',
     sub:
-      "We verkopen geen vaste pakketten. We selecteren de bouwstenen (vluchten, verblijf, huskydag, noorderlichttocht) en u boekt elk apart tegen het live partnertarief. Geen tussenmarge.",
+      "Kies accommodatie, vlucht en excursies. U boekt elk onderdeel rechtstreeks bij de partner.",
     seoTitle: 'Lapland-pakketten: noorderlichtweek, gezinsuitjes, weekenden',
     seoDesc:
       'Meerdaagse Lapland-reisideeën: noorderlicht-week in Saariselkä, gezinsuitje in Rovaniemi, weekenduitjes. Elk onderdeel apart geboekt tegen het live tarief.',
-    curatedTitle: 'Geselecteerde reisideeën',
-    pairTitle: 'Te combineren met uw verblijf',
-    pairLead: 'De modules die de meeste reizigers toevoegen aan een Lapland-reis van 4-7 nachten.',
+    curatedTitle: 'Ideeën voor uw reis',
+    pairTitle: 'Meer voor uw reis',
+    pairLead: 'Dit boeken veel mensen voor een reis van 4–7 nachten.',
   },
   summerPage: {
-    introTitle: 'Waarom u in de zomer zou gaan',
-    introP1: '32 dagen lang, van 6 juni tot 7 juli, gaat de zon in het uiterste noorden niet onder, en dat verandert wat een dag is, niet alleen hoe die eruitziet. U kunt om negen uur \'s avonds aan een wandeling beginnen en bij daglicht terugkomen. In mei stort de vraag in wanneer het noorderlichtseizoen eindigt en de liften stilvallen, en dezelfde hutten aan het meer die in februari vol zaten hebben lege weken.',
-    introP2: 'Eind augustus is het tweede venster: het wandelen is op zijn best, de muggen zijn weg, en de ruska kleurt de fjälls (heuvels) voor de eerste sneeuw. Neem een slaapmasker mee en zie het licht als de reden om te komen, niet als iets waar u omheen moet plannen.',
+    introTitle: 'Waarom in de zomer komen?',
+    introP1: 'Op de poolcirkel gaat de zon van 6 juni tot en met 7 juli niet onder. U kunt om negen uur ’s avonds gaan wandelen en in het licht terugkomen. Er zijn meer huisjes vrij dan in de winter.',
+    introP2: 'Eind augustus zijn er weinig muggen, en begin september komen de herfstkleuren. Neem in juni en juli een slaapmasker mee.',
     eyebrow: 'Middernachtzon · 6 juni – 7 juli',
     h1Italic: 'De zomer in Lapland',
-    h1: 'is de verborgen aanbieding.',
+    h1: 'betekent middernachtzon.',
     sub:
-      "32 dagen zonder zonsondergang. Hutten aan het meer voor een fractie van de decembertarieven. Wandelen is eind augustus op zijn mooist, schone lucht, geen muggen, gouden ruska.",
-    seoTitle: 'Lapland-zomeraanbiedingen: middernachtzon en wandelen',
+      "De zon gaat niet onder. Je kunt wandelen, zwemmen en kanoën.",
+    seoTitle: 'Zomer in Lapland: overnachten onder de middernachtzon en wandelen',
     seoDesc:
-      '32 dagen middernachtzon in Fins Lapland (6 juni – 7 juli). Hutaanbiedingen onder de middernachtzon, wandelen in Pallas-Yllästunturi en zomerverblijven.',
-    offersTitle: 'Zomeraanbiedingen, live partnerprijzen',
-    offersFallback: "We selecteren de zomeraanbiedingen, kom binnenkort terug.",
-    reasonsTitle: 'Drie redenen waarom de zomer minder kost',
+      'Op de poolcirkel gaat de zon 32 dagen niet onder (6.6–7.7). Middernachtzonreizen, wandelingen in Pallas-Yllästunturi en huisjes aan het meer.',
+    offersTitle: 'Accommodaties en excursies voor de zomer',
+    offersFallback: "Er zijn nog geen zomeradvertenties.",
+    reasonsTitle: 'Drie redenen om in de zomer te komen',
     reasons: [
       {
-        title: 'De vraag valt in mei terug',
-        body: "Het noorderlicht-seizoen eindigt, skiresorts sluiten. Hutten die in februari vol zaten, komen weekenlang vrij.",
+        title: 'Er zijn huisjes vrij',
+        body: "De skigebieden zijn gesloten, dus er zijn minder toeristen.",
       },
       {
-        title: 'Heel Lapland is van u',
-        body: 'Dezelfde fjälls, meren en wildernis.',
+        title: 'Ruimte op de paden',
+        body: 'U kunt wandelen op dezelfde fjelden waar in de winter wordt geskied.',
       },
       {
-        title: 'Eindeloos daglicht',
-        body: 'U kunt om middernacht wandelen en om 2 uur \'s nachts zwemmen. Zo haalt u meer uit elke dag.',
+        title: 'Ook ’s nachts is het licht',
+        body: 'U kunt om middernacht wandelen en ’s nachts zwemmen.',
       },
     ],
     cta: 'Zoek een zomerweek →',
@@ -276,7 +276,7 @@ const nl: SectionCopy = {
     },
     "cars": {
       "titleGuide": "Welke auto past bij uw Laplandreis?",
-      "lead": "Kies uw luchthaven en de klasse die bij uw reis past. De knop opent de prijsvergelijking van DiscoverCars voor die luchthaven. Vul daar uw reisdata in, dan ziet u welke auto's beschikbaar zijn en wat ze kosten.",
+      "lead": "Kies een luchthaven en een autoformaat. U ziet de vrije auto’s en prijzen op DiscoverCars.",
       "priceAt": "Prijs bij DiscoverCars",
       "orSimilar": "of vergelijkbaar",
       "classNames": [
@@ -326,8 +326,8 @@ const nl: SectionCopy = {
     "sheet": {
       "kicker": "Vluchten · Hotels · Hutten · Huurauto’s",
       "h2": "Lapland vandaag",
-      "lead": "Alles voor uw reis naar Lapland op één pagina: de goedkoopste vluchten vanaf Helsinki, een bed voor vannacht, hutten in heel Lapland en een huurauto op de luchthaven. Elke rij opent precies dat aanbod.",
-      "note": "Prijzen worden gelezen uit feeds en pagina’s van partners en veranderen zonder bericht; de partnerpagina heeft het laatste woord. Foto’s: Lomarengas. Tarieven en luchtvaartlogo’s: Travelpayouts."
+      "lead": "Op deze pagina zie je vluchten, kamers, huisjes en auto's. Elke rij brengt je direct naar de advertentie.",
+      "note": "Prijzen kunnen veranderen. U betaalt de prijs die u op de site van de partner ziet. De foto’s zijn van Lomarengas en de vluchtprijzen van Travelpayouts."
     },
     "list": {
       "sortBy": "Sorteren",
@@ -346,11 +346,11 @@ const nl: SectionCopy = {
     },
     "chart": {
       "h2": "Wanneer zijn vluchten naar Lapland het goedkoopst?",
-      "lead": "Het laagste tarief vanaf Helsinki voor elke vertrekdag in de komende drie maanden. Gelezen op {d}; tarieven veranderen per uur.",
+      "lead": "U ziet de goedkoopste vlucht vanaf Helsinki voor elke dag, drie maanden lang. Prijzen gelezen op {d}.",
       "cheapest": "Goedkoopste dag {d}: {p}",
       "priciest": "Duurste dag {d}: {p}",
-      "empty": "Nog geen tarieven in de cache voor deze luchthaven.",
-      "note": "Een dag zonder balk betekent alleen dat er geen tarief is gevonden, niet dat hij is uitverkocht.",
+      "empty": "Voor deze luchthaven zijn er nog geen prijzen.",
+      "note": "Als er bij een dag geen balk staat, hebben we geen prijs gevonden. Er kunnen toch nog plaatsen zijn.",
       "airport": "Luchthaven",
       "single": "{m}: slechts één vertrekdag heeft een tarief in de cache ({d}: {p})."
     }
