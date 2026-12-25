@@ -142,9 +142,9 @@ const fr: SectionCopy = {
     h1: 'tarifs en direct, ce soir.',
     sub:
       "Igloos de verre sous la ceinture aurorale, hôtels au pied des pistes à Levi, lodges en pleine nature à Ylläs, hôtels familiaux à Rovaniemi. Comparez les tarifs de ce soir en temps réel.",
-    seoTitle: "Hôtels et chalets en Laponie en promo. Nuits disponibles",
+    seoTitle: "Chambres et chalets disponibles en Laponie, last minute",
     seoDesc:
-      "Hôtels et propriétaires de chalets en Laponie finlandaise publient ici leurs nuits disponibles à prix réduit. Vous réservez directement auprès de l’hébergement.",
+      "Hôtels et propriétaires de chalets en Laponie finlandaise publient ici leurs nuits libres après une annulation. Vous réservez directement auprès d’eux.",
     bottomTitle: 'Vous ne voyez pas votre destination ?',
     bottomLead: 'Recherchez n\'importe quelle ville de Laponie directement sur Trip.com.',
     bottomCta: 'Voir tous les hôtels de Laponie →',
@@ -157,7 +157,7 @@ const fr: SectionCopy = {
       "Safaris en traîneau de huskies, chasses aux aurores, expéditions en motoneige, visites de fermes de rennes, pêche sur glace. Disponibilité en direct sur GetYourGuide, sans faux compte à rebours ni pourcentage inventé.",
     seoTitle: "Excursions de dernière minute en Laponie. Places libres",
     seoDesc:
-      "Les organisateurs de Laponie finlandaise publient ici leurs places libres à prix réduit. Horaire de départ, durée et prix sont affichés avant la réservation.",
+      "Places libres pour des excursions en Laponie finlandaise. Horaire, durée et prix sont affichés avant la réservation, selon le calendrier de l’organisateur.",
     bottomTitle: 'Parcourir le catalogue complet de la Laponie',
     bottomLead: '900+ excursions, sorties à la journée et aventures de plusieurs jours sur GetYourGuide.',
     bottomCta: 'Toutes les activités de Laponie →',

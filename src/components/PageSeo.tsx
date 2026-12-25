@@ -1,4 +1,5 @@
 // 2026-05-21: locale-aware — hreflang × 11 + og:locale + JSON-LD inLanguage.
+import { useEffect } from 'react';
 import { useLang, LANG_PREFIX, stripLocale, type Lang } from '../i18n/useLang';
 
 interface PageSeoProps {
@@ -81,6 +82,19 @@ export default function PageSeo({ title, description, path, noindex, jsonLd }: P
   const url = `${ORIGIN}${localised(cleanPath, lang)}`.replace(/\/?$/, '/');
   const fullTitle = cleanPath === '/' ? title : `${title}`;
   const bcp47 = BCP47[lang];
+  const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+  // Robots-tagi pidetään yhtenä: esirenderöijä kirjoittaa sen staattiseen HTML:ään, ja tämä päivitys
+  // muuttaa samaa tagia myös silloin, kun tila muuttuu datan latauduttua (esim. /hotels/ tyhjänä).
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    let el = document.head.querySelector('meta[name="robots"]');
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute('name', 'robots');
+      document.head.appendChild(el);
+    }
+    el.setAttribute('content', robots);
+  }, [robots]);
 
   // Sivun oma BreadcrumbList pudotetaan: esirenderöijä kirjoittaa jokaiselle sivulle murupolun sivun kielellä
   // ja oikeilla osoitteilla, kun taas sivujen omat oliot sanoivat "Home" ja kauttaviivattoman osoitteen
@@ -104,7 +118,6 @@ export default function PageSeo({ title, description, path, noindex, jsonLd }: P
         <link key={l} rel="alternate" hrefLang={l} href={`${ORIGIN}${localised(cleanPath, l)}`.replace(/\/?$/, '/')} />
       ))}
       <link rel="alternate" hrefLang="x-default" href={enUrl} />
-      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />

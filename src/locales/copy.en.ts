@@ -144,7 +144,7 @@ const en: SectionCopy = {
       "Glass igloos under the aurora belt, slope-side properties on Levi, wilderness lodges in Ylläs, family hotels in Rovaniemi. Compare tonight's live rates.",
     seoTitle: "Last Minute Rooms and Cabins in Lapland",
     seoDesc:
-      "Hotels and cabin owners in Finnish Lapland list their unsold nights here at a reduced price. You book directly with the place where you stay.",
+      "Hotels and cabin owners in Finnish Lapland post their free nights here when a booking is cancelled or a night stays empty. You book directly with them.",
     bottomTitle: "Don't see your destination?",
     bottomLead: 'Search Lapland towns directly on Sembo or Trip.com.',
     bottomCta: 'Browse all Lapland hotels →',
@@ -155,9 +155,9 @@ const en: SectionCopy = {
     h1: 'real-time availability.',
     sub:
       'Husky safaris, aurora hunts, snowmobile expeditions, reindeer-farm visits, ice fishing. Live availability on GetYourGuide, no fake timers, no invented percentages.',
-    seoTitle: "Last Minute Lapland Tours at Reduced Prices",
+    seoTitle: "Last Minute Lapland Tours With Places Left",
     seoDesc:
-      "Tour operators in Finnish Lapland list their unsold places here at a reduced price. You see the departure time, duration and price before you book.",
+      "Open places on tours in Finnish Lapland. You see the departure time, duration and price before you book. Departures come from the operators' calendars.",
     bottomTitle: 'Browse the full Lapland catalogue',
     bottomLead: '900+ tours, day trips and multi-day adventures on GetYourGuide.',
     bottomCta: 'All Lapland activities →',

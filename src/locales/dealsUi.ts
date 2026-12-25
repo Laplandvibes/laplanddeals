@@ -57,6 +57,8 @@ export interface DealsUiCopy {
   how: {
     title: string;
     lead: string;
+    /** Vain kun listalla on oikeasti alennettu paikka. */
+    discountNote: string;
     steps: { title: string; body: string }[];
   };
   browse: {
@@ -100,7 +102,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   fi: {
     navMenu: 'Valikko',
     navClose: 'Sulje valikko',
-    skipToList: 'Siirry tarjouslistaan',
+    skipToList: 'Siirry vapaiden paikkojen listaan',
     filter: {
       dayLabel: 'Päivä',
       placeLabel: 'Paikka',
@@ -119,25 +121,25 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: 'Vapaat paikat juuri nyt',
-      lead: 'Lapin hotellit, mökinomistajat ja retkien järjestäjät ilmoittavat tänne vapaat paikkansa alennuksella. Päättynyt tarjous katoaa listalta heti.',
+      lead: 'Lapin hotellit, mökinomistajat ja retkien järjestäjät ilmoittavat tänne vapaat paikkansa.',
       hotelsTitle: 'Vapaat huoneet ja mökit juuri nyt',
       hotelsLead: 'Majoittajat ilmoittavat vapaat yönsä itse. Varaat suoraan majoituspaikasta ilman välikäsiä.',
       activitiesTitle: 'Vapaat retkipaikat juuri nyt',
-      activitiesLead: 'Retkien järjestäjät ilmoittavat vapaat paikkansa alennuksella. Näet lähtöajan, keston ja hinnan ennen kuin varaat.',
-      countLabel: (n) => (n === 1 ? '1 tarjous näkyvissä' : `${n} tarjousta näkyvissä`),
+      activitiesLead: 'Retkien järjestäjät ilmoittavat vapaat paikkansa. Näet lähtöajan, keston ja hinnan ennen kuin varaat.',
+      countLabel: (n) => (n === 1 ? '1 paikka näkyvissä' : `${n} paikkaa näkyvissä`),
       roomTag: 'Huone',
       tourTag: 'Retki',
       whenRow: 'Milloin',
       seatsRow: 'Paikat',
       durationRow: 'Kesto',
       noSeatsText: 'Tarkistetaan varauksessa',
-      note: 'Ajat ovat Suomen aikaa. Huone varataan suoraan majoituspaikasta ja retki varausikkunassa. Normaalihinta on yrittäjän oma hinta.',
+      note: 'Ajat ovat Suomen aikaa. Huone varataan suoraan majoituspaikasta ja retki varausikkunassa. Hinta on yrittäjän oma hinta.',
       showAll: (n) => `Näytä kaikki (${n})`,
     },
     empty: {
       title: 'Nyt ei ole vapaita paikkoja',
-      lead: 'Lapin hotellit, mökinomistajat ja retkien järjestäjät lisäävät tänne vapautuneita huoneita ja retkipaikkoja heti, kun peruutuksia tai vapaita vuoroja tulee. Lennot eivät kuulu tarjouksiin.',
-      filteredTitle: 'Valituilla rajauksilla ei ole nyt vapaita paikkoja',
+      lead: 'Lapin hotellit, mökinomistajat ja retkien järjestäjät lisäävät tänne vapautuneita huoneita ja retkipaikkoja heti, kun peruutuksia tai vapaita vuoroja tulee. Lennot eivät kuulu listalle.',
+      filteredTitle: 'Valituilla rajauksilla ei löydy vapaita paikkoja',
       filteredLead: 'Kokeile laajempaa päivä- tai paikkavalintaa, tai katso kaikki tällä hetkellä vapaana olevat paikat.',
       filteredCta: 'Näytä kaikki vapaat paikat',
       appTitle: 'Haluatko ilmoituksen, kun paikkoja vapautuu?',
@@ -153,44 +155,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Näin viime hetken paikat toimivat',
-      lead: 'Yrittäjä ilmoittaa alennetun paikan itse. Retkien vapaat lähdöt luetaan järjestäjien varauskalentereista.',
+      lead: 'Yrittäjä ilmoittaa vapaan paikan itse. Retkien vapaat lähdöt luetaan järjestäjien varauskalentereista.',
+      discountNote: 'Kun paikka on alennettu, yliviivattu hinta on yrittäjän oma normaalihinta.',
       steps: [
         {
-          title: 'Yrittäjä ilmoittaa alennetun paikan',
-          body: 'Kun hotellihuone vapautuu peruutuksen takia tai retkelle jää muutama tyhjä paikka, yrittäjä julkaisee sen tänne omalla alennetulla hinnallaan.',
+          title: 'Yrittäjä ilmoittaa vapaan paikan',
+          body: 'Kun hotellihuone vapautuu peruutuksen takia tai retkelle jää muutama tyhjä paikka, yrittäjä julkaisee sen tänne.',
         },
         {
-          title: 'Normaalihinta näkyy aina vieressä',
-          body: 'Yliviivattu hinta on aina yrittäjän oma normaalihinta. Jäljellä oleva paikkamäärä näytetään vain, kun luku tulee suoraan varauskalenterista, ja päättynyt tarjous poistuu itsestään.',
+          title: 'Hinta ja paikkamäärä näkyvät selvästi',
+          body: 'Jäljellä oleva paikkamäärä näytetään vain, kun luku tulee suoraan varauskalenterista. Kun paikka täyttyy tai lähtöaika koittaa, se poistuu listalta itsestään.',
         },
         {
           title: 'Näet ennen varausta, kuka myy',
-          body: 'Alennetun huoneen varaat majoituspaikasta ja alennetun retken varausikkunassa. Normaalihintaisen lähdön varaat GetYourGuidessa. Lennot eivät kuulu tarjouksiin.',
+          body: 'Huoneen varaat majoituspaikasta ja retken varausikkunassa tai GetYourGuidessa. Lennot eivät kuulu listalle.',
         },
       ],
     },
     browse: {
       title: 'Katso huoneet tai retket erikseen',
       lead: 'Voit avata pelkät majoitukset tai pelkät retkipaikat omilta sivuiltaan.',
-      hotelsTitle: 'Huoneet ja mökit alennuksella',
+      hotelsTitle: 'Vapaat huoneet ja mökit',
       hotelsBody: 'Hotellit ja mökinomistajat ilmoittavat vapaat yöt suoraan tänne. Varaat huoneen tai mökin suoraan majoituspaikasta.',
-      hotelsCta: 'Katso majoitustarjoukset',
-      activitiesTitle: 'Vapaat retkipaikat alennuksella',
+      hotelsCta: 'Katso vapaat huoneet ja mökit',
+      activitiesTitle: 'Vapaat retkipaikat',
       activitiesBody: 'Huskysafarit, kelkkaretket, poroajelut ja revontuliretket, joissa on vapaita paikkoja. Lähtöaika, kesto ja hinta näkyvät ennen varausta.',
-      activitiesCta: 'Katso retkitarjoukset',
+      activitiesCta: 'Katso vapaat retkipaikat',
       otherTitle: 'Muut sivut sivustolla',
     },
     hotelsGuide: {
       title: 'Mitä kannattaa tietää Lapin viime hetken majoituksista',
-      lead: 'Suora majoitustarjous eroaa varaussivustojen hintavertailuista. Tässä ovat tärkeimmät asiat ennen varausta.',
+      lead: 'Majoitus varataan suoraan majoittajalta. Tässä ovat tärkeimmät asiat ennen varausta.',
       cards: [
         {
           title: 'Varaat suoraan majoituspaikasta',
-          body: 'Jokainen huone- tai mökkitarjous vie majoittajan omaan varaukseen tai puhelinnumeroon. Sopimus, maksu ja peruutusehdot sovitaan suoraan majoituspaikan kanssa.',
+          body: 'Jokainen huone- ja mökkikortti vie majoittajan omaan varaukseen tai puhelinnumeroon. Sopimus, maksu ja peruutusehdot sovitaan suoraan majoituspaikan kanssa.',
         },
         {
-          title: 'Normaalihinta ja tarjoushinta rinnakkain',
-          body: 'Kortissa näkyy yrittäjän oma normaalihinta ja viime hetken hinta joko yötä kohden tai koko majoitusjaksolle. Päättynyt tarjous katoaa listalta automaattisesti.',
+          title: 'Hinta näkyy kortissa selvästi',
+          body: 'Kortissa näkyy hinta joko yötä kohden tai koko majoitusjaksolle. Kun majoitusjakso alkaa tai paikka varataan, kohde poistuu listalta automaattisesti.',
         },
         {
           title: 'Kaikki Lapin pääkohteet samalla listalla',
@@ -211,13 +214,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Kun kortissa lukee jäljellä olevien paikkojen määrä, luku tulee suoraan varauskalenterista. Jos järjestäjä myy omassa varausikkunassaan, vapaat paikat ja hinta näkyvät siellä.',
         },
         {
-          title: 'Alennus yrittäjän omasta hinnasta',
-          body: 'Vertailuhinta on retken järjestäjän oma normaalihinta. Kun paikat täyttyvät tai lähtöaika koittaa, tarjous poistuu listalta automaattisesti.',
+          title: 'Hinta ja vapaa paikka ennen lähtöä',
+          body: 'Hinta näkyy kortissa tai varausikkunassa. Kun paikat täyttyvät tai lähtöaika koittaa, kohde poistuu listalta automaattisesti.',
         },
       ],
     },
     faq: {
-      title: 'Usein kysyttyä viime hetken tarjouksista',
+      title: 'Usein kysyttyä viime hetken paikoista',
       lead: 'Lyhyet ja suorat vastaukset siihen, miten Lapin viime hetken huoneet ja retket varataan.',
       items: [
         {
@@ -231,8 +234,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Kuuluvatko lennot näihin tarjouksiin?',
-          a: 'Eivät kuulu. Täällä näkyvät vain Lapin majoittajien vapaat huoneet ja mökit sekä retkien järjestäjien vapaat retkipaikat. Lennot varataan erikseen.',
+          q: 'Kuuluvatko lennot näihin paikkoihin?',
+          a: 'Eivät kuulu. Tällä sivustolla näkyvät vain Lapin majoittajien vapaat huoneet ja mökit sekä retkien järjestäjien vapaat retkipaikat. Lennot varataan erikseen.',
           links: ['hotels', 'activities'],
         },
         {
@@ -256,7 +259,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   en: {
     navMenu: 'Menu',
     navClose: 'Close menu',
-    skipToList: 'Skip to live deals',
+    skipToList: 'Skip to free places',
     filter: {
       dayLabel: 'Day',
       placeLabel: 'Place',
@@ -275,24 +278,24 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: 'Free places right now',
-      lead: 'Hotels, cabin owners and tour operators in Finnish Lapland list their unsold rooms and tour places here at a reduced price. Expired offers disappear automatically.',
+      lead: 'Hotels, cabin owners and tour operators in Finnish Lapland post their available rooms and tour places here.',
       hotelsTitle: 'Available rooms and cabins right now',
       hotelsLead: 'Accommodation providers post their own unsold nights here. You book directly with the place where you stay.',
       activitiesTitle: 'Available tour places right now',
-      activitiesLead: 'Tour operators post their freed-up spots at a reduced price. You see the departure time, duration and price before you book.',
-      countLabel: (n) => (n === 1 ? '1 offer shown' : `${n} offers shown`),
+      activitiesLead: 'Tour operators post their available places. You see the departure time, duration and price before you book.',
+      countLabel: (n) => (n === 1 ? '1 place shown' : `${n} places shown`),
       roomTag: 'Room',
       tourTag: 'Tour',
       whenRow: 'When',
       seatsRow: 'Places',
       durationRow: 'Duration',
       noSeatsText: 'Checked at booking',
-      note: 'Times are Finnish time. Rooms are booked directly with the accommodation and tours in the booking window. The struck price is always the operator’s own normal price.',
+      note: 'Times are Finnish time. Rooms are booked directly with the accommodation and tours in the booking window. The price is the operator’s own price.',
       showAll: (n) => `Show all (${n})`,
     },
     empty: {
       title: 'No free places right now',
-      lead: 'Hotels, cabin owners and tour operators in Finnish Lapland post their unsold rooms and tour places here as soon as cancellations or open slots appear. Flights are not included.',
+      lead: 'Hotels, cabin owners and tour operators in Finnish Lapland post freed-up rooms and tour places here as soon as cancellations or open slots appear. Flights are not included.',
       filteredTitle: 'No free places match your current filter',
       filteredLead: 'Try a wider day or place selection, or view every place currently available.',
       filteredCta: 'Show all free places',
@@ -309,44 +312,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'How last-minute places work',
-      lead: 'Operators post reduced places themselves. Free tour departures are read from the operators’ booking calendars.',
+      lead: 'Operators post available places themselves. Free tour departures are read from the operators’ booking calendars.',
+      discountNote: 'When a place is discounted, the struck-through price is the company’s own normal price.',
       steps: [
         {
-          title: 'Operators post reduced places',
-          body: 'When a hotel room opens after a cancellation or a safari leaves with empty seats, the company posts it here at its own reduced price.',
+          title: 'Operators post available places',
+          body: 'When a hotel room opens after a cancellation or a safari has a few seats left, the company posts it here.',
         },
         {
-          title: 'The normal price is always shown alongside',
-          body: 'The struck-through price is always the company’s real normal price. Remaining seats appear only when read from the booking calendar, and expired offers vanish automatically.',
+          title: 'Price and remaining seats are clear',
+          body: 'Remaining seats are shown only when the number comes straight from the booking calendar. When a place sells out or the departure time arrives, it leaves the list automatically.',
         },
         {
           title: 'You see who sells before you book',
-          body: 'You book a reduced room with the hotel or cabin owner and a reduced tour in the booking window. Departures at the normal price are booked on GetYourGuide. Flights are not included.',
+          body: 'You book a room with the accommodation and a tour in the booking window or on GetYourGuide. Flights are not included.',
         },
       ],
     },
     browse: {
       title: 'See rooms and tours separately',
       lead: 'Open rooms and cabins or tour places on their own dedicated pages.',
-      hotelsTitle: 'Last-minute rooms and cabins',
+      hotelsTitle: 'Available rooms and cabins',
       hotelsBody: 'Hotels and cabin owners list their unsold nights directly here. You book straight with the place where you stay.',
-      hotelsCta: 'See room deals',
-      activitiesTitle: 'Last-minute tour places',
+      hotelsCta: 'See available rooms and cabins',
+      activitiesTitle: 'Available tour places',
       activitiesBody: 'Husky safaris, snowmobile rides, reindeer visits and aurora tours with open seats. Departure time, duration and price are visible before you book.',
-      activitiesCta: 'See tour deals',
+      activitiesCta: 'See available tour places',
       otherTitle: 'Other pages on this site',
     },
     hotelsGuide: {
       title: 'What to know about last-minute rooms in Lapland',
-      lead: 'Direct accommodation offers differ from standard hotel comparison sites. Here is how they work before you book.',
+      lead: 'Accommodation is booked directly with the host. Here are the key points before you book.',
       cards: [
         {
           title: 'Book directly with the place you stay',
-          body: 'Every room or cabin card links to the property’s own booking page or phone number. Payment and cancellation terms are handled directly with the host.',
+          body: 'Every room and cabin card links to the host’s own booking page or phone number. Payment and cancellation terms are agreed directly with the accommodation.',
         },
         {
-          title: 'Normal price and offer price side by side',
-          body: 'Each card displays the host’s own normal price alongside the last-minute rate per night or per stay. Once the check-in day or expiry passes, the offer disappears.',
+          title: 'The price is shown clearly on the card',
+          body: 'The card shows the price per night or for the whole stay. When the stay begins or the place is booked, the listing leaves the list automatically.',
         },
         {
           title: 'Filter by day and destination',
@@ -367,13 +371,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'When a card shows remaining spots, the count comes straight from the booking calendar. For external booking windows, live availability and prices appear inside the window.',
         },
         {
-          title: 'Discounted from the operator’s own rate',
-          body: 'The comparison price is the operator’s real normal rate. When spots sell out or departure begins, the offer leaves the list automatically.',
+          title: 'Price and availability before departure',
+          body: 'The price is shown on the card or in the booking window. When places fill up or the departure time arrives, the listing leaves the list automatically.',
         },
       ],
     },
     faq: {
-      title: 'Frequently asked questions',
+      title: 'Frequently asked questions about last-minute places',
       lead: 'Straight answers on booking last-minute rooms and tours in Finnish Lapland.',
       items: [
         {
@@ -387,8 +391,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Are flights included in these offers?',
-          a: 'No. This site lists unsold rooms, cabins and tour places posted by Lapland operators. Flights are booked separately.',
+          q: 'Are flights included in these places?',
+          a: 'No. This site lists only free rooms and cabins from Lapland hosts and free tour places from Lapland operators. Flights are booked separately.',
           links: ['hotels', 'activities'],
         },
         {
@@ -412,7 +416,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   sv: {
     navMenu: 'Meny',
     navClose: 'Stäng meny',
-    skipToList: 'Hoppa till listan',
+    skipToList: 'Hoppa till listan med lediga platser',
     filter: {
       dayLabel: 'Dag',
       placeLabel: 'Plats',
@@ -431,29 +435,29 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: 'Lediga platser just nu',
-      lead: 'Hotell, stugägare och arrangörer i finska Lappland lägger ut lediga rum och platser här till nedsatt pris. Utgångna erbjudanden försvinner direkt.',
+      lead: 'Hotell, stugägare och turarrangörer i finska Lappland lägger ut sina lediga rum och platser här.',
       hotelsTitle: 'Lediga rum och stugor just nu',
       hotelsLead: 'Boenden lägger ut sina lediga nätter själva. Du bokar direkt hos boendet.',
       activitiesTitle: 'Lediga turplatser just nu',
-      activitiesLead: 'Arrangörer lägger ut sina lediga platser till nedsatt pris. Avgångstid, längd och pris visas innan du bokar.',
-      countLabel: (n) => (n === 1 ? '1 erbjudande visas' : `${n} erbjudanden visas`),
+      activitiesLead: 'Arrangörerna lägger ut sina lediga platser. Du ser avgångstid, längd och pris innan du bokar.',
+      countLabel: (n) => (n === 1 ? '1 plats visas' : `${n} platser visas`),
       roomTag: 'Rum',
       tourTag: 'Tur',
       whenRow: 'När',
       seatsRow: 'Platser',
       durationRow: 'Längd',
       noSeatsText: 'Visas vid bokning',
-      note: 'Alla tider är finsk tid. Rum bokas direkt hos boendet och turer i bokningsfönstret. Normalpriset är företagets eget pris.',
+      note: 'Tiderna anges i finsk tid. Rum bokas direkt hos boendet och turer i bokningsfönstret. Priset är företagets eget pris.',
       showAll: (n) => `Visa alla (${n})`,
     },
     empty: {
       title: 'Det finns inga lediga platser just nu',
-      lead: 'Hotell, stugägare och arrangörer i finska Lappland lägger ut lediga rum och platser här så snart avbokningar eller lediga tider dyker upp. Flyg ingår inte.',
+      lead: 'Hotell, stugägare och turarrangörer i finska Lappland lägger ut rum och turplatser här så snart något avbokas eller blir ledigt. Flyg ingår inte.',
       filteredTitle: 'Inga lediga platser matchar ditt urval',
       filteredLead: 'Prova ett bredare val av dag eller plats, eller visa alla lediga platser.',
       filteredCta: 'Visa alla lediga platser',
       appTitle: 'Vill du få en avisering när platser blir lediga?',
-      appLead: 'I den kostnadsfria LaplandVibes-appen kan du slå på aviseringar för sista minuten-erbjudanden på din destination. Aviseringar är avstängda som standard.',
+      appLead: 'I den kostnadsfria LaplandVibes-appen kan du slå på aviseringar för sista minuten-platser på din destination. Aviseringar är avstängda som standard.',
       appCta: 'Öppna gratisappen',
     },
     demo: {
@@ -465,44 +469,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Så fungerar sista minuten-platser',
-      lead: 'Företagen lägger själva ut platser till nedsatt pris. Turernas lediga avgångar läses in från arrangörernas bokningskalendrar.',
+      lead: 'Företagen lägger själva ut sina lediga platser. Turernas lediga avgångar läses in från arrangörernas bokningskalendrar.',
+      discountNote: 'När en plats är nedsatt är det överstrukna priset företagets eget ordinarie pris.',
       steps: [
         {
-          title: 'Företaget lägger ut platsen till nedsatt pris',
-          body: 'När ett hotellrum blir ledigt efter en avbokning eller en tur har tomma platser läggs erbjudandet ut här till nedsatt pris.',
+          title: 'Företaget lägger ut en ledig plats',
+          body: 'När ett hotellrum blir ledigt efter en avbokning eller en tur har några platser kvar lägger företaget ut dem här.',
         },
         {
-          title: 'Normalpriset visas alltid bredvid',
-          body: 'Det överstrukna priset är alltid företagets eget ordinarie pris. Antalet platser kvar visas bara när siffran kommer från bokningskalendern.',
+          title: 'Pris och antal platser syns tydligt',
+          body: 'Antalet platser som är kvar visas bara när siffran kommer direkt från bokningskalendern. När platserna är slut eller det är dags för avgång försvinner turen från listan av sig själv.',
         },
         {
           title: 'Du ser vem som säljer innan du bokar',
-          body: 'Ett rum till nedsatt pris bokar du hos boendet och en tur till nedsatt pris i bokningsfönstret. Avgångar till ordinarie pris bokar du hos GetYourGuide. Flyg ingår inte.',
+          body: 'Rummet bokar du hos boendet och turen i bokningsfönstret eller på GetYourGuide. Flyg ingår inte.',
         },
       ],
     },
     browse: {
       title: 'Se rum och turer var för sig',
       lead: 'Öppna enbart boenden eller enbart turer på sina egna sidor.',
-      hotelsTitle: 'Rum och stugor till nedsatt pris',
+      hotelsTitle: 'Lediga rum och stugor',
       hotelsBody: 'Hotell och stugägare lägger ut lediga nätter här. Du bokar direkt hos boendet.',
-      hotelsCta: 'Se boendeerbjudanden',
-      activitiesTitle: 'Lediga turplatser till nedsatt pris',
+      hotelsCta: 'Se lediga rum och stugor',
+      activitiesTitle: 'Lediga turplatser',
       activitiesBody: 'Huskysafarier, skoterturer, renbesök och norrskensturer med lediga platser.',
-      activitiesCta: 'Se turerbjudanden',
+      activitiesCta: 'Se lediga turplatser',
       otherTitle: 'Övriga sidor på webbplatsen',
     },
     hotelsGuide: {
       title: 'Bra att veta om sista minuten-boende i Lappland',
-      lead: 'Direkta erbjudanden från boenden skiljer sig från vanliga jämförelsesajter.',
+      lead: 'Boendet bokar du direkt hos värden. Här är det viktigaste att veta innan du bokar.',
       cards: [
         {
           title: 'Du bokar direkt hos boendet',
-          body: 'Varje rumskort leder till boendets egen bokningssida eller telefon. Betalning och avbokningsvillkor sköts direkt med värden.',
+          body: 'Varje rums- och stugkort leder till värdens egen bokningssida eller telefonnummer. Avtal, betalning och avbokningsvillkor gör du upp direkt med boendet.',
         },
         {
-          title: 'Normalpris och erbjudandepris sida vid sida',
-          body: 'Kortet visar boendets eget normalpris och sista minuten-priset per natt eller per vistelse. Utgångna erbjudanden försvinner automatiskt.',
+          title: 'Priset syns tydligt på kortet',
+          body: 'Kortet visar priset per natt eller för hela vistelsen. När vistelsen börjar eller boendet blir bokat försvinner kortet från listan automatiskt.',
         },
         {
           title: 'Filtrera efter dag och ort',
@@ -523,13 +528,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'När antalet platser kvar visas kommer det direkt från bokningskalendern. För externa bokningsfönster visas platser och pris direkt i fönstret.',
         },
         {
-          title: 'Rabatt på arrangörens ordinarie pris',
-          body: 'Jämförpriset är arrangörens eget normalpris. När platserna tar slut eller turen startar tas erbjudandet bort automatiskt.',
+          title: 'Pris och lediga platser före avgång',
+          body: 'Priset syns på kortet eller i bokningsfönstret. När platserna är slut eller det är dags för avgång försvinner kortet från listan automatiskt.',
         },
       ],
     },
     faq: {
-      title: 'Vanliga frågor',
+      title: 'Vanliga frågor om platser i sista minuten',
       lead: 'Korta svar om hur du bokar sista minuten-rum och turer i finska Lappland.',
       items: [
         {
@@ -543,8 +548,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Ingår flyg i erbjudandena?',
-          a: 'Nej. Här visas bara lediga rum, stugor och turplatser från företag i Lappland. Flyg bokas separat.',
+          q: 'Ingår flyg i de här platserna?',
+          a: 'Nej. Här visas bara lediga rum och stugor hos värdar i Lappland och lediga platser på turer med arrangörer i Lappland. Flyg bokar du separat.',
           links: ['hotels', 'activities'],
         },
         {
@@ -568,7 +573,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   de: {
     navMenu: 'Menü',
     navClose: 'Menü schließen',
-    skipToList: 'Zur Angebotsliste',
+    skipToList: 'Zur Liste der freien Plätze',
     filter: {
       dayLabel: 'Tag',
       placeLabel: 'Ort',
@@ -582,31 +587,31 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       kindRoom: 'Zimmer und Hütten',
       kindTour: 'Touren',
       heroCta: 'Freie Plätze ansehen',
-      heroCtaCount: (n) => (n === 1 ? '1 freies Angebot anzeigen' : `Freie Angebote anzeigen (${n})`),
+      heroCtaCount: (n) => (n === 1 ? '1 freien Platz anzeigen' : `Freie Plätze anzeigen (${n})`),
       reset: 'Alle anzeigen',
     },
     board: {
       title: 'Freie Plätze gerade jetzt',
-      lead: 'Hotels, Hüttenvermieter und Veranstalter in Finnisch-Lappland stellen hier freie Zimmer und Plätze zum reduzierten Preis ein. Abgelaufene Angebote verschwinden sofort.',
+      lead: 'Hotels, Hüttenvermieter und Tourveranstalter in Finnisch-Lappland tragen hier ihre freien Zimmer und Plätze ein.',
       hotelsTitle: 'Freie Zimmer und Hütten gerade jetzt',
       hotelsLead: 'Unterkünfte stellen ihre freien Nächte selbst ein. Sie buchen direkt bei der Unterkunft.',
       activitiesTitle: 'Freie Tourplätze gerade jetzt',
-      activitiesLead: 'Veranstalter stellen freie Plätze mit Rabatt ein. Startzeit, Dauer und Preis sehen Sie vor der Buchung.',
-      countLabel: (n) => (n === 1 ? '1 Angebot sichtbar' : `${n} Angebote sichtbar`),
+      activitiesLead: 'Die Veranstalter tragen ihre freien Plätze ein. Startzeit, Dauer und Preis sehen Sie vor der Buchung.',
+      countLabel: (n) => (n === 1 ? '1 Eintrag sichtbar' : `${n} Einträge sichtbar`),
       roomTag: 'Zimmer',
       tourTag: 'Tour',
       whenRow: 'Wann',
       seatsRow: 'Plätze',
       durationRow: 'Dauer',
       noSeatsText: 'Im Buchungsfenster sichtbar',
-      note: 'Alle Zeiten in finnischer Zeit. Zimmer buchen Sie direkt bei der Unterkunft, Touren im Buchungsfenster. Der Normalpreis ist immer der reguläre Preis des Anbieters.',
+      note: 'Alle Zeiten sind finnische Zeit. Zimmer buchen Sie direkt bei der Unterkunft, Touren im Buchungsfenster. Der Preis ist der eigene Preis des Betriebs.',
       showAll: (n) => `Alle anzeigen (${n})`,
     },
     empty: {
       title: 'Aktuell gibt es keine freien Plätze',
-      lead: 'Hotels, Hüttenvermieter und Veranstalter in Finnisch-Lappland veröffentlichen hier freie Zimmer und Plätze, sobald Stornierungen oder Restplätze entstehen. Ohne Flug.',
-      filteredTitle: 'Für Ihre Auswahl gibt es aktuell keine freien Plätze',
-      filteredLead: 'Wählen Sie einen größeren Zeitraum oder alle Orte, um alle aktuellen Angebote zu sehen.',
+      lead: 'Hotels, Hüttenvermieter und Tourveranstalter in Finnisch-Lappland tragen hier freie Zimmer und Tourplätze ein, sobald etwas storniert wird oder frei bleibt. Flüge sind nicht enthalten.',
+      filteredTitle: 'Für Ihre Auswahl gibt es keine freien Plätze',
+      filteredLead: 'Wählen Sie einen größeren Zeitraum oder alle Orte, um alle aktuellen Plätze zu sehen.',
       filteredCta: 'Alle freien Plätze anzeigen',
       appTitle: 'Benachrichtigung erhalten, sobald Plätze frei werden?',
       appLead: 'In der kostenlosen LaplandVibes-App können Sie Hinweise für Last-Minute-Plätze an Ihrem Reiseziel aktivieren. Benachrichtigungen sind standardmäßig ausgeschaltet.',
@@ -621,44 +626,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'So funktionieren Last-Minute-Plätze',
-      lead: 'Anbieter stellen reduzierte Plätze selbst ein. Freie Touren werden aus den Buchungskalendern der Veranstalter gelesen.',
+      lead: 'Die Betriebe tragen freie Plätze selbst ein. Freie Plätze bei Touren lesen wir aus den Buchungskalendern der Veranstalter.',
+      discountNote: 'Ist ein Platz reduziert, ist der durchgestrichene Preis der eigene Normalpreis des Betriebs.',
       steps: [
         {
-          title: 'Der Anbieter stellt den reduzierten Platz ein',
-          body: 'Wird ein Zimmer nach einer Stornierung frei oder hat eine Safari noch Plätze, stellt der Anbieter das Angebot hier direkt mit Rabatt ein.',
+          title: 'Der Betrieb trägt einen freien Platz ein',
+          body: 'Wird ein Hotelzimmer nach einer Stornierung frei oder bleiben bei einer Tour ein paar Plätze übrig, trägt der Betrieb sie hier ein.',
         },
         {
-          title: 'Der Normalpreis steht immer daneben',
-          body: 'Der durchgestrichene Preis ist immer der reguläre Preis des Anbieters. Restplätze werden nur angezeigt, wenn die Zahl direkt aus dem Buchungskalender kommt.',
+          title: 'Preis und Restplätze sind klar zu sehen',
+          body: 'Die Zahl der Restplätze zeigen wir nur, wenn sie direkt aus dem Buchungskalender kommt. Ist alles belegt oder die Startzeit erreicht, verschwindet der Eintrag von selbst aus der Liste.',
         },
         {
           title: 'Sie sehen vor der Buchung, wer verkauft',
-          body: 'Ein reduziertes Zimmer buchen Sie bei der Unterkunft, eine reduzierte Tour im Buchungsfenster. Touren zum Normalpreis buchen Sie bei GetYourGuide. Flüge sind nicht enthalten.',
+          body: 'Das Zimmer buchen Sie bei der Unterkunft, die Tour im Buchungsfenster oder bei GetYourGuide. Flüge sind nicht enthalten.',
         },
       ],
     },
     browse: {
       title: 'Zimmer und Touren getrennt ansehen',
       lead: 'Öffnen Sie nur Unterkünfte oder nur Touren auf der jeweiligen Seite.',
-      hotelsTitle: 'Zimmer und Hütten mit Rabatt',
+      hotelsTitle: 'Freie Zimmer und Hütten',
       hotelsBody: 'Hotels und Hüttenvermieter stellen freie Nächte selbst ein. Sie buchen direkt bei der Unterkunft.',
-      hotelsCta: 'Hotelangebote ansehen',
-      activitiesTitle: 'Freie Plätze für Touren',
+      hotelsCta: 'Freie Zimmer und Hütten ansehen',
+      activitiesTitle: 'Freie Tourplätze',
       activitiesBody: 'Husky-Safaris, Schneemobiltouren, Rentierbesuche und Polarlichttouren mit freien Plätzen.',
-      activitiesCta: 'Tourangebote ansehen',
+      activitiesCta: 'Freie Tourplätze ansehen',
       otherTitle: 'Weitere Seiten auf dieser Website',
     },
     hotelsGuide: {
       title: 'Was Sie über Last-Minute-Unterkünfte in Lappland wissen sollten',
-      lead: 'Direkte Angebote der Unterkünfte unterscheiden sich von gewöhnlichen Preisvergleichen.',
+      lead: 'Die Unterkunft buchen Sie direkt beim Gastgeber. Das sollten Sie vor der Buchung wissen.',
       cards: [
         {
           title: 'Direkte Buchung bei der Unterkunft',
-          body: 'Jede Karte führt zur eigenen Buchungsseite oder Telefonnummer der Unterkunft. Zahlung und Stornobedingungen laufen direkt über den Gastgeber.',
+          body: 'Jede Zimmer- und Hüttenkarte führt zur eigenen Buchungsseite oder Telefonnummer des Gastgebers. Vertrag, Zahlung und Stornobedingungen klären Sie direkt mit der Unterkunft.',
         },
         {
-          title: 'Normalpreis und Angebotspreis nebeneinander',
-          body: 'Sie sehen den regulären Preis neben dem Last-Minute-Preis pro Nacht oder Aufenthalt. Abgelaufene Angebote verschwinden automatisch.',
+          title: 'Der Preis steht gut sichtbar auf der Karte',
+          body: 'Die Karte zeigt den Preis pro Nacht oder für den ganzen Aufenthalt. Beginnt der Aufenthalt oder ist die Unterkunft gebucht, verschwindet der Eintrag automatisch aus der Liste.',
         },
         {
           title: 'Nach Tag und Ort filtern',
@@ -679,13 +685,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Wenn Restplätze angegeben sind, stammt die Zahl direkt aus dem Buchungskalender. Bei externen Buchungsfenstern sehen Sie Verfügbarkeit und Preis dort.',
         },
         {
-          title: 'Rabatt auf den regulären Anbieterpreis',
-          body: 'Der Vergleichspreis ist der echte Normalpreis des Veranstalters. Sobald alle Plätze vergeben sind oder die Tour startet, entfällt das Angebot.',
+          title: 'Preis und freie Plätze vor dem Start',
+          body: 'Der Preis steht auf der Karte oder im Buchungsfenster. Sind alle Plätze belegt oder ist die Startzeit erreicht, verschwindet der Eintrag automatisch aus der Liste.',
         },
       ],
     },
     faq: {
-      title: 'Häufige Fragen',
+      title: 'Häufige Fragen zu Last-Minute-Plätzen',
       lead: 'Klare Antworten rund um Last-Minute-Zimmer und Touren in Finnisch-Lappland.',
       items: [
         {
@@ -699,8 +705,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Sind Flüge in den Angeboten enthalten?',
-          a: 'Nein. Hier stehen ausschließlich freie Zimmer, Hütten und Tourplätze lokaler Anbieter in Lappland. Flüge werden separat gebucht.',
+          q: 'Sind Flüge dabei?',
+          a: 'Nein. Auf dieser Seite finden Sie nur freie Zimmer und Hütten von Gastgebern in Lappland und freie Plätze bei Touren von Veranstaltern in Lappland. Flüge buchen Sie separat.',
           links: ['hotels', 'activities'],
         },
         {
@@ -724,7 +730,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   fr: {
     navMenu: 'Menu',
     navClose: 'Fermer le menu',
-    skipToList: 'Aller aux offres',
+    skipToList: 'Aller à la liste des places libres',
     filter: {
       dayLabel: 'Jour',
       placeLabel: 'Lieu',
@@ -738,30 +744,30 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       kindRoom: 'Chambres et chalets',
       kindTour: 'Excursions',
       heroCta: 'Voir les disponibilités',
-      heroCtaCount: (n) => (n === 1 ? 'Voir 1 offre disponible' : `Voir les offres disponibles (${n})`),
+      heroCtaCount: (n) => (n === 1 ? 'Voir 1 place disponible' : `Voir les places disponibles (${n})`),
       reset: 'Tout afficher',
     },
     board: {
       title: 'Places libres en ce moment',
-      lead: 'Hôtels, propriétaires de chalets et organisateurs d’excursions en Laponie finlandaise publient ici leurs disponibilités à prix réduit. Les offres expirées disparaissent aussitôt.',
+      lead: 'Hôtels, propriétaires de chalets et organisateurs d’excursions en Laponie finlandaise publient ici leurs chambres et leurs places libres.',
       hotelsTitle: 'Chambres et chalets disponibles',
       hotelsLead: 'Les hébergements publient eux-mêmes leurs nuits libres. Vous réservez directement auprès de l’établissement.',
       activitiesTitle: 'Places d’excursions disponibles',
-      activitiesLead: 'Les organisateurs publient leurs places libres à prix réduit. Horaire, durée et tarif s’affichent avant la réservation.',
-      countLabel: (n) => (n === 1 ? '1 offre affichée' : `${n} offres affichées`),
+      activitiesLead: 'Les organisateurs publient leurs places libres. Vous voyez l’heure de départ, la durée et le prix avant de réserver.',
+      countLabel: (n) => (n === 1 ? '1 place affichée' : `${n} places affichées`),
       roomTag: 'Chambre',
       tourTag: 'Excursion',
       whenRow: 'Quand',
       seatsRow: 'Places',
       durationRow: 'Durée',
       noSeatsText: 'Visible à la réservation',
-      note: 'Les horaires sont à l’heure de Finlande. Les chambres se réservent directement auprès de l’hébergement et les excursions dans la fenêtre de réservation.',
+      note: 'Les horaires sont à l’heure finlandaise. Les chambres se réservent directement auprès de l’hébergement et les excursions dans la fenêtre de réservation. Le prix est celui du professionnel.',
       showAll: (n) => `Tout afficher (${n})`,
     },
     empty: {
       title: 'Aucune place libre pour le moment',
-      lead: 'Les hôtels, chalets et organisateurs publient ici leurs chambres et places dès qu’une annulation ou une disponibilité apparaît. Vols non compris.',
-      filteredTitle: 'Aucune disponibilité pour ces critères',
+      lead: 'Hôtels, propriétaires de chalets et organisateurs d’excursions en Laponie finlandaise publient ici les chambres et les places qui se libèrent, dès qu’il y a une annulation ou un créneau vide. Les vols ne sont pas compris.',
+      filteredTitle: 'Aucune place libre ne correspond à vos critères',
       filteredLead: 'Élargissez le jour ou le lieu, ou affichez toutes les disponibilités actuelles.',
       filteredCta: 'Voir toutes les disponibilités',
       appTitle: 'Recevoir une alerte dès qu’une place se libère ?',
@@ -777,44 +783,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Comment fonctionnent les places de dernière minute',
-      lead: 'Les professionnels publient eux-mêmes leurs places à prix réduit. Les départs libres sont lus dans les calendriers de réservation des organisateurs.',
+      lead: 'Les professionnels publient eux-mêmes leurs places libres. Pour les excursions, les départs libres sont lus dans les calendriers de réservation des organisateurs.',
+      discountNote: 'Quand une place est à prix réduit, le prix barré est le prix normal pratiqué par l’entreprise.',
       steps: [
         {
-          title: 'Le professionnel publie sa place à prix réduit',
-          body: 'Lorsqu’une chambre se libère après une annulation ou qu’un départ compte encore des sièges vides, l’entreprise publie son tarif réduit ici.',
+          title: 'Le professionnel publie une place libre',
+          body: 'Quand une chambre d’hôtel se libère après une annulation ou qu’il reste quelques places pour une excursion, l’entreprise les publie ici.',
         },
         {
-          title: 'Le prix normal est toujours affiché à côté',
-          body: 'Le prix barré correspond toujours au tarif normal du prestataire. Le nombre de places restantes n’apparaît que lorsqu’il provient du calendrier.',
+          title: 'Le prix et les places restantes sont bien visibles',
+          body: 'Le nombre de places restantes ne s’affiche que s’il vient directement du calendrier de réservation. Quand tout est complet ou que l’heure du départ arrive, l’annonce disparaît d’elle-même.',
         },
         {
           title: 'Vous savez qui vend avant de réserver',
-          body: 'Une chambre à prix réduit se réserve auprès de l’hébergement et une excursion à prix réduit dans la fenêtre de réservation. Les départs au prix normal se réservent sur GetYourGuide. Les vols ne sont pas inclus.',
+          body: 'Vous réservez la chambre auprès de l’hébergement et l’excursion dans la fenêtre de réservation ou sur GetYourGuide. Les vols ne sont pas compris.',
         },
       ],
     },
     browse: {
       title: 'Voir les chambres et les excursions séparément',
       lead: 'Accédez uniquement aux hébergements ou uniquement aux excursions.',
-      hotelsTitle: 'Chambres et chalets en promotion',
+      hotelsTitle: 'Chambres et chalets libres',
       hotelsBody: 'Les hébergements publient leurs nuits libres ici. Vous réservez directement auprès de l’établissement.',
-      hotelsCta: 'Voir les hébergements',
-      activitiesTitle: 'Excursions avec places libres',
-      activitiesBody: 'Safaris en huskies, motoneige, fermes de rennes et sorties aurores boréales à prix réduit.',
-      activitiesCta: 'Voir les excursions',
+      hotelsCta: 'Voir les chambres et chalets libres',
+      activitiesTitle: 'Places d’excursion libres',
+      activitiesBody: 'Safaris en huskies, motoneige, fermes de rennes et sorties aurores boréales.',
+      activitiesCta: 'Voir les places d’excursion libres',
       otherTitle: 'Autres pages du site',
     },
     hotelsGuide: {
       title: 'À savoir sur les nuits de dernière minute en Laponie',
-      lead: 'Une offre directe d’un hôtel ou chalet diffère d’un comparateur classique.',
+      lead: 'L’hébergement se réserve directement auprès de l’hôte. Voici l’essentiel à savoir avant de réserver.',
       cards: [
         {
           title: 'Réservation directe auprès de l’hébergement',
-          body: 'Chaque carte renvoie vers le site ou le téléphone de l’établissement. Le paiement et les conditions sont convenus directement avec l’hôte.',
+          body: 'Chaque fiche de chambre ou de chalet mène à la page de réservation ou au numéro de téléphone de l’hôte. Le contrat, le paiement et les conditions d’annulation se règlent directement avec l’hébergement.',
         },
         {
-          title: 'Prix normal et prix de l’offre côte à côte',
-          body: 'Le tarif normal du propriétaire figure à côté du prix réduit par nuit ou par séjour. Les offres expirées disparaissent automatiquement.',
+          title: 'Le prix est bien visible sur la fiche',
+          body: 'La fiche indique le prix par nuit ou pour tout le séjour. Quand le séjour commence ou que l’hébergement est réservé, la fiche disparaît automatiquement de la liste.',
         },
         {
           title: 'Filtrage par date et destination',
@@ -835,13 +842,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Lorsqu’un nombre de places restantes est indiqué, il provient directement du calendrier de réservation.',
         },
         {
-          title: 'Réduction sur le tarif normal de l’opérateur',
-          body: 'Le prix comparé est toujours le tarif habituel de l’organisateur. Dès que le départ est complet ou passé, l’annonce est retirée.',
+          title: 'Prix et places libres avant le départ',
+          body: 'Le prix figure sur la fiche ou dans la fenêtre de réservation. Quand tout est complet ou que l’heure du départ arrive, la fiche disparaît automatiquement de la liste.',
         },
       ],
     },
     faq: {
-      title: 'Questions fréquentes',
+      title: 'Questions fréquentes sur les places de dernière minute',
       lead: 'Réponses claires sur les chambres et excursions de dernière minute en Laponie finlandaise.',
       items: [
         {
@@ -855,8 +862,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Les vols sont-ils inclus dans ces offres ?',
-          a: 'Non. Ce site recense uniquement les chambres, chalets et places d’excursions publiés par des prestataires en Laponie. Les vols se réservent à part.',
+          q: 'Les vols sont-ils compris ?',
+          a: 'Non. Ce site ne présente que des chambres et chalets libres chez des hôtes de Laponie et des places libres dans des excursions d’organisateurs de Laponie. Les vols se réservent à part.',
           links: ['hotels', 'activities'],
         },
         {
@@ -880,7 +887,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   es: {
     navMenu: 'Menú',
     navClose: 'Cerrar menú',
-    skipToList: 'Ir a las ofertas',
+    skipToList: 'Ir a la lista de plazas libres',
     filter: {
       dayLabel: 'Día',
       placeLabel: 'Lugar',
@@ -894,30 +901,30 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       kindRoom: 'Habitaciones y cabañas',
       kindTour: 'Excursiones',
       heroCta: 'Ver plazas libres',
-      heroCtaCount: (n) => (n === 1 ? 'Ver 1 oferta libre' : `Ver ofertas libres (${n})`),
+      heroCtaCount: (n) => (n === 1 ? 'Ver 1 plaza libre' : `Ver plazas libres (${n})`),
       reset: 'Ver todo',
     },
     board: {
       title: 'Plazas libres ahora mismo',
-      lead: 'Hoteles, propietarios de cabañas y organizadores de la Laponia finlandesa publican aquí sus plazas libres con descuento. Las ofertas caducadas desaparecen al instante.',
+      lead: 'Hoteles, propietarios de cabañas y organizadores de excursiones de la Laponia finlandesa publican aquí sus habitaciones y plazas libres.',
       hotelsTitle: 'Habitaciones y cabañas disponibles',
       hotelsLead: 'Los alojamientos publican aquí sus noches libres. Usted reserva directamente con el alojamiento.',
       activitiesTitle: 'Plazas libres en excursiones',
-      activitiesLead: 'Los organizadores publican sus plazas libres con descuento. Verá hora de salida, duración y precio antes de reservar.',
-      countLabel: (n) => (n === 1 ? '1 oferta visible' : `${n} ofertas visibles`),
+      activitiesLead: 'Los organizadores publican sus plazas libres. Verá la hora de salida, la duración y el precio antes de reservar.',
+      countLabel: (n) => (n === 1 ? '1 plaza a la vista' : `${n} plazas a la vista`),
       roomTag: 'Alojamiento',
       tourTag: 'Tour',
       whenRow: 'Cuándo',
       seatsRow: 'Plazas',
       durationRow: 'Duración',
       noSeatsText: 'Visible al reservar',
-      note: 'Todos los horarios están en hora de Finlandia. Las habitaciones se reservan directamente con el alojamiento y las excursiones en la ventana de reserva.',
+      note: 'Los horarios están en hora de Finlandia. Las habitaciones se reservan directamente con el alojamiento y las excursiones en la ventana de reserva. El precio es el del propio negocio.',
       showAll: (n) => `Ver todo (${n})`,
     },
     empty: {
       title: 'Ahora mismo no hay plazas libres',
-      lead: 'Hoteles, propietarios de cabañas y organizadores de excursiones publican aquí sus huecos libres en cuanto surge una cancelación o una salida disponible. Vuelos no incluidos.',
-      filteredTitle: 'No hay plazas libres con este filtro',
+      lead: 'Hoteles, propietarios de cabañas y organizadores de excursiones de la Laponia finlandesa publican aquí habitaciones y plazas en cuanto hay una cancelación o queda un hueco. Los vuelos no están incluidos.',
+      filteredTitle: 'No hay plazas libres con los filtros elegidos',
       filteredLead: 'Pruebe con otro día o destino, o muestre todas las plazas disponibles.',
       filteredCta: 'Ver todas las plazas libres',
       appTitle: '¿Quiere recibir un aviso cuando queden plazas libres?',
@@ -933,44 +940,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Cómo funcionan las plazas de última hora',
-      lead: 'Los propios negocios publican sus plazas con descuento. Las salidas libres se consultan en los calendarios de reserva de los organizadores.',
+      lead: 'Cada negocio publica sus propias plazas libres. Las salidas libres de las excursiones se consultan en los calendarios de reserva de los organizadores.',
+      discountNote: 'Cuando una plaza está rebajada, el precio tachado es el precio normal del propio negocio.',
       steps: [
         {
-          title: 'El negocio publica su plaza con descuento',
-          body: 'Cuando se cancela una noche o quedan plazas sin ocupar en una excursión, el proveedor la publica aquí con descuento.',
+          title: 'El negocio publica una plaza libre',
+          body: 'Cuando una habitación queda libre por una cancelación o sobran algunas plazas en una excursión, el negocio las publica aquí.',
         },
         {
-          title: 'El precio normal aparece siempre al lado',
-          body: 'El precio tachado es siempre la tarifa habitual del negocio. El número de plazas restantes solo aparece si procede del calendario.',
+          title: 'El precio y las plazas se ven con claridad',
+          body: 'El número de plazas restantes solo aparece cuando viene directamente del calendario de reservas. Cuando se llena o llega la hora de salida, desaparece de la lista por sí solo.',
         },
         {
           title: 'Antes de reservar ve quién vende',
-          body: 'La habitación con descuento se reserva con el alojamiento y la excursión con descuento, en la ventana de reserva. Las salidas al precio normal se reservan en GetYourGuide. Los vuelos no están incluidos.',
+          body: 'La habitación se reserva con el alojamiento, y la excursión en la ventana de reserva o en GetYourGuide. Los vuelos no están incluidos.',
         },
       ],
     },
     browse: {
       title: 'Ver habitaciones y excursiones por separado',
       lead: 'Consulte solo alojamientos o solo excursiones en su propia página.',
-      hotelsTitle: 'Habitaciones y cabañas con descuento',
+      hotelsTitle: 'Habitaciones y cabañas libres',
       hotelsBody: 'Hoteles y cabañas publican aquí sus noches disponibles. Reserva directa con el alojamiento.',
-      hotelsCta: 'Ver ofertas de alojamiento',
-      activitiesTitle: 'Excursiones con plazas libres',
+      hotelsCta: 'Ver habitaciones y cabañas libres',
+      activitiesTitle: 'Plazas libres en excursiones',
       activitiesBody: 'Safaris en husky, motonieve, granjas de renos y auroras con hora de salida, duración y precio claros.',
-      activitiesCta: 'Ver ofertas de excursiones',
+      activitiesCta: 'Ver plazas libres en excursiones',
       otherTitle: 'Otras páginas del sitio',
     },
     hotelsGuide: {
       title: 'Qué conviene saber sobre alojamientos de última hora en Laponia',
-      lead: 'Una oferta directa del alojamiento funciona de forma distinta a un comparador.',
+      lead: 'El alojamiento se reserva directamente con el anfitrión. Esto es lo más importante antes de reservar.',
       cards: [
         {
           title: 'Reserva directa con el alojamiento',
-          body: 'Cada tarjeta lleva a la web o al teléfono del hotel o cabaña. Pago y condiciones se tratan directamente con el anfitrión.',
+          body: 'Cada ficha de habitación o cabaña lleva a la página de reserva o al teléfono del anfitrión. El contrato, el pago y las condiciones de cancelación se acuerdan directamente con el alojamiento.',
         },
         {
-          title: 'Precio normal y precio de la oferta uno al lado del otro',
-          body: 'Verá el precio habitual junto a la oferta por noche o estancia. Las fechas pasadas se retiran solas.',
+          title: 'El precio se ve claramente en la ficha',
+          body: 'La ficha muestra el precio por noche o de toda la estancia. Cuando la estancia empieza o el alojamiento se reserva, la ficha desaparece de la lista automáticamente.',
         },
         {
           title: 'Filtre por fecha y destino',
@@ -991,13 +999,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Cuando aparece un número de plazas disponibles, procede directamente del calendario de reservas.',
         },
         {
-          title: 'Descuento sobre la tarifa real del organizador',
-          body: 'El precio de referencia es siempre la tarifa normal del proveedor. Al llenarse o comenzar la salida, la oferta desaparece.',
+          title: 'Precio y plazas libres antes de la salida',
+          body: 'El precio aparece en la ficha o en la ventana de reserva. Cuando se llenan las plazas o llega la hora de salida, la ficha desaparece de la lista automáticamente.',
         },
       ],
     },
     faq: {
-      title: 'Preguntas frecuentes',
+      title: 'Preguntas frecuentes sobre las plazas de última hora',
       lead: 'Respuestas claras sobre habitaciones y excursiones de última hora en Laponia.',
       items: [
         {
@@ -1011,8 +1019,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: '¿Incluyen vuelos estas ofertas?',
-          a: 'No. Aquí solo aparecen habitaciones, cabañas y plazas de excursiones publicadas por proveedores locales en Laponia. Los vuelos se reservan aparte.',
+          q: '¿Están incluidos los vuelos?',
+          a: 'No. En este sitio solo aparecen habitaciones y cabañas libres de anfitriones de Laponia y plazas libres en excursiones de organizadores de Laponia. Los vuelos se reservan aparte.',
           links: ['hotels', 'activities'],
         },
         {
@@ -1036,7 +1044,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   it: {
     navMenu: 'Menu',
     navClose: 'Chiudi menu',
-    skipToList: 'Vai alle offerte',
+    skipToList: 'Vai alla lista dei posti liberi',
     filter: {
       dayLabel: 'Giorno',
       placeLabel: 'Località',
@@ -1050,30 +1058,30 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       kindRoom: 'Camere e baite',
       kindTour: 'Escursioni',
       heroCta: 'Vedi posti liberi',
-      heroCtaCount: (n) => (n === 1 ? 'Mostra 1 offerta libera' : `Mostra offerte libere (${n})`),
+      heroCtaCount: (n) => (n === 1 ? 'Mostra 1 posto libero' : `Mostra posti liberi (${n})`),
       reset: 'Mostra tutto',
     },
     board: {
       title: 'Posti liberi in questo momento',
-      lead: 'Hotel, proprietari di baite e organizzatori della Lapponia finlandese pubblicano qui camere e posti liberi a prezzo ridotto. Le offerte scadute scompaiono subito.',
+      lead: 'Hotel, proprietari di baite e organizzatori di escursioni della Lapponia finlandese pubblicano qui le camere e i posti liberi.',
       hotelsTitle: 'Camere e baite disponibili ora',
       hotelsLead: 'Le strutture pubblicano qui le notti libere. Si prenota direttamente con la struttura.',
       activitiesTitle: 'Posti liberi per escursioni ora',
-      activitiesLead: 'Gli organizzatori pubblicano qui i posti liberi con sconto. Orario, durata e prezzo sono visibili prima della prenotazione.',
-      countLabel: (n) => (n === 1 ? '1 offerta visibile' : `${n} offerte visibili`),
+      activitiesLead: 'Gli organizzatori pubblicano i loro posti liberi. Orario di partenza, durata e prezzo si vedono prima di prenotare.',
+      countLabel: (n) => (n === 1 ? '1 posto visibile' : `${n} posti visibili`),
       roomTag: 'Camera',
       tourTag: 'Escursione',
       whenRow: 'Quando',
       seatsRow: 'Posti',
       durationRow: 'Durata',
       noSeatsText: 'Visibile in prenotazione',
-      note: 'Gli orari seguono l’ora finlandese. Le camere si prenotano direttamente con la struttura e le escursioni nella finestra di prenotazione.',
+      note: 'Gli orari sono in ora finlandese. Le camere si prenotano direttamente presso la struttura e le escursioni nella finestra di prenotazione. Il prezzo è quello dell’operatore.',
       showAll: (n) => `Mostra tutto (${n})`,
     },
     empty: {
       title: 'Al momento non ci sono posti liberi',
-      lead: 'Hotel, baite e organizzatori pubblicano qui camere e posti liberi non appena arrivano cancellazioni o disponibilità. Voli non inclusi.',
-      filteredTitle: 'Nessun posto libero con questi filtri',
+      lead: 'Hotel, proprietari di baite e organizzatori di escursioni della Lapponia finlandese pubblicano qui camere e posti non appena arriva una cancellazione o resta un turno libero. I voli non sono inclusi.',
+      filteredTitle: 'Nessun posto libero con i filtri scelti',
       filteredLead: 'Provi un altro giorno o un’altra località, oppure visualizzi tutti i posti disponibili.',
       filteredCta: 'Mostra tutti i posti liberi',
       appTitle: 'Vuole una notifica quando si liberano posti?',
@@ -1089,44 +1097,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Come funzionano i posti last minute',
-      lead: 'Gli operatori pubblicano da soli i posti a prezzo ridotto. Le partenze libere vengono lette dai calendari di prenotazione degli organizzatori.',
+      lead: 'Gli operatori pubblicano da soli i posti liberi. Le partenze libere delle escursioni vengono lette dai calendari di prenotazione degli organizzatori.',
+      discountNote: 'Quando un posto è a prezzo ridotto, il prezzo barrato è il prezzo normale dell’operatore.',
       steps: [
         {
-          title: 'L’operatore pubblica il posto a prezzo ridotto',
-          body: 'Quando una camera si libera per una disdetta o un’escursione ha ancora posti, la struttura la inserisce qui a prezzo ridotto.',
+          title: 'L’operatore pubblica un posto libero',
+          body: 'Quando una camera d’hotel si libera per una cancellazione o in un’escursione resta qualche posto, l’operatore lo pubblica qui.',
         },
         {
-          title: 'Il prezzo normale è sempre indicato accanto',
-          body: 'Il prezzo barrato è sempre la tariffa normale dell’operatore. I posti rimasti compaiono solo se provengono dal calendario.',
+          title: 'Prezzo e posti rimasti sono ben visibili',
+          body: 'Il numero dei posti rimasti compare solo quando arriva direttamente dal calendario di prenotazione. Quando è tutto occupato o arriva l’ora della partenza, l’annuncio esce dalla lista da solo.',
         },
         {
           title: 'Prima di prenotare vede chi vende',
-          body: 'La camera a prezzo ridotto si prenota con la struttura e l’escursione a prezzo ridotto nella finestra di prenotazione. Le partenze a prezzo normale si prenotano su GetYourGuide. I voli non sono inclusi.',
+          body: 'La camera si prenota presso la struttura, l’escursione nella finestra di prenotazione o su GetYourGuide. I voli non sono inclusi.',
         },
       ],
     },
     browse: {
       title: 'Vedi camere ed escursioni separatamente',
       lead: 'Consulti solo gli alloggi o solo le escursioni nelle rispettive pagine.',
-      hotelsTitle: 'Camere e baite a prezzo ridotto',
+      hotelsTitle: 'Camere e baite libere',
       hotelsBody: 'Hotel e baite pubblicano qui le loro notti libere. Prenotazione diretta con la struttura.',
-      hotelsCta: 'Vedi offerte alloggi',
-      activitiesTitle: 'Escursioni con posti liberi',
+      hotelsCta: 'Vedi camere e baite libere',
+      activitiesTitle: 'Posti liberi nelle escursioni',
       activitiesBody: 'Safari con husky, motoslitta, fattorie di renne e aurore con orario, durata e prezzo chiari.',
-      activitiesCta: 'Vedi offerte escursioni',
+      activitiesCta: 'Vedi i posti liberi nelle escursioni',
       otherTitle: 'Altre pagine del sito',
     },
     hotelsGuide: {
       title: 'Cosa sapere sugli alloggi last minute in Lapponia',
-      lead: 'Un’offerta diretta della struttura funziona diversamente dai soliti comparatori.',
+      lead: 'L’alloggio si prenota direttamente con chi ospita. Ecco le cose più importanti da sapere prima.',
       cards: [
         {
           title: 'Prenotazione diretta con la struttura',
-          body: 'Ogni scheda rimanda al sito o al telefono della struttura. Pagamento e condizioni sono gestiti direttamente con l’ospitante.',
+          body: 'Ogni scheda di camera o baita porta alla pagina di prenotazione o al numero di telefono di chi ospita. Contratto, pagamento e condizioni di cancellazione si concordano direttamente con la struttura.',
         },
         {
-          title: 'Prezzo normale e prezzo dell’offerta affiancati',
-          body: 'Accanto al prezzo scontato per notte o soggiorno compare sempre la tariffa normale. Le offerte scadute scompaiono automaticamente.',
+          title: 'Il prezzo è ben visibile sulla scheda',
+          body: 'La scheda mostra il prezzo a notte o per tutto il soggiorno. Quando il soggiorno inizia o l’alloggio viene prenotato, la scheda esce automaticamente dalla lista.',
         },
         {
           title: 'Filtra per giorno e località',
@@ -1147,13 +1156,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Quando compare il numero di posti rimasti, arriva direttamente dal calendario di prenotazione.',
         },
         {
-          title: 'Sconto sulla tariffa reale dell’operatore',
-          body: 'Il prezzo di confronto è quello normalmente applicato dall’organizzatore. A posti esauriti l’offerta si rimuove da sola.',
+          title: 'Prezzo e posti liberi prima della partenza',
+          body: 'Il prezzo si vede sulla scheda o nella finestra di prenotazione. Quando i posti sono esauriti o arriva l’ora della partenza, la scheda esce automaticamente dalla lista.',
         },
       ],
     },
     faq: {
-      title: 'Domande frequenti',
+      title: 'Domande frequenti sui posti last minute',
       lead: 'Risposte dirette su camere ed escursioni last minute nella Lapponia finlandese.',
       items: [
         {
@@ -1167,8 +1176,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'I voli sono inclusi in queste offerte?',
-          a: 'No. Qui compaiono solo camere, baite e posti per escursioni pubblicati dagli operatori in Lapponia. I voli si prenotano separatamente.',
+          q: 'I voli sono inclusi?',
+          a: 'No. Su questo sito trova solo camere e baite libere di strutture della Lapponia e posti liberi nelle escursioni di organizzatori della Lapponia. I voli si prenotano a parte.',
           links: ['hotels', 'activities'],
         },
         {
@@ -1192,7 +1201,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   nl: {
     navMenu: 'Menu',
     navClose: 'Menu sluiten',
-    skipToList: 'Naar de aanbiedingen',
+    skipToList: 'Naar de lijst met vrije plekken',
     filter: {
       dayLabel: 'Dag',
       placeLabel: 'Plaats',
@@ -1211,25 +1220,25 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: 'Vrije plekken op dit moment',
-      lead: 'Hotels, verhuurders van huisjes en organisatoren in Fins Lapland plaatsen hier vrije kamers en plekken met korting. Verlopen aanbiedingen verdwijnen meteen.',
+      lead: 'Hotels, eigenaren van huisjes en organisatoren van excursies in Fins Lapland zetten hier hun vrije kamers en plekken neer.',
       hotelsTitle: 'Vrije kamers en huisjes op dit moment',
       hotelsLead: 'Accommodaties plaatsen hier zelf hun beschikbare nachten. U boekt rechtstreeks bij de accommodatie.',
       activitiesTitle: 'Vrije excursieplekken op dit moment',
-      activitiesLead: 'Organisatoren plaatsen hier hun vrije plekken met korting. Vertrektijd, duur en prijs ziet u voordat u boekt.',
-      countLabel: (n) => (n === 1 ? '1 aanbieding zichtbaar' : `${n} aanbiedingen zichtbaar`),
+      activitiesLead: 'Organisatoren plaatsen hun vrije plekken. U ziet de vertrektijd, de duur en de prijs voordat u boekt.',
+      countLabel: (n) => (n === 1 ? '1 plek zichtbaar' : `${n} plekken zichtbaar`),
       roomTag: 'Kamer',
       tourTag: 'Excursie',
       whenRow: 'Wanneer',
       seatsRow: 'Plekken',
       durationRow: 'Duur',
       noSeatsText: 'Zichtbaar bij boeken',
-      note: 'Alle tijden zijn in Finse tijd. Kamers boekt u rechtstreeks bij de accommodatie en excursies in het boekingsvenster. De normale prijs is altijd de eigen prijs van de aanbieder.',
+      note: 'Alle tijden zijn in Finse tijd. Een kamer boekt u rechtstreeks bij de accommodatie en een excursie in het boekingsvenster. De prijs is de eigen prijs van het bedrijf.',
       showAll: (n) => `Alles tonen (${n})`,
     },
     empty: {
       title: 'Er zijn nu geen vrije plekken',
-      lead: 'Hotels, verhuurders van huisjes en organisatoren plaatsen hier vrije kamers en plekken zodra er annuleringen of open plaatsen ontstaan. Zonder vlucht.',
-      filteredTitle: 'Geen vrije plekken voor deze selectie',
+      lead: 'Hotels, eigenaren van huisjes en organisatoren van excursies in Fins Lapland plaatsen hier kamers en plekken zodra er iets wordt geannuleerd of vrij blijft. Vluchten horen er niet bij.',
+      filteredTitle: 'Geen vrije plekken voor uw keuze',
       filteredLead: 'Kies een bredere dag of plaats, of bekijk alle beschikbare plekken.',
       filteredCta: 'Toon alle vrije plekken',
       appTitle: 'Een melding ontvangen zodra er plekken vrijkomen?',
@@ -1245,44 +1254,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Zo werken lastminute-plekken',
-      lead: 'Aanbieders plaatsen plekken met korting zelf. De vrije excursies worden gelezen uit de boekingskalenders van de organisatoren.',
+      lead: 'Bedrijven plaatsen hun vrije plekken zelf. Vrije plekken bij excursies lezen we uit de boekingskalenders van de organisatoren.',
+      discountNote: 'Is een plek afgeprijsd, dan is de doorgestreepte prijs de eigen normale prijs van het bedrijf.',
       steps: [
         {
-          title: 'De aanbieder plaatst de plek met korting',
-          body: 'Komt er een kamer vrij door een annulering of blijven er plaatsen over op een tocht, dan zet de aanbieder die hier met korting neer.',
+          title: 'Het bedrijf plaatst een vrije plek',
+          body: 'Komt er een hotelkamer vrij door een annulering of blijven er bij een excursie een paar plekken over, dan zet het bedrijf die hier neer.',
         },
         {
-          title: 'De normale prijs staat altijd ernaast',
-          body: 'De doorgestreepte prijs is altijd het eigen normale tarief van de aanbieder. Resterende plaatsen verschijnen alleen wanneer het aantal uit de boekingskalender komt.',
+          title: 'Prijs en aantal plekken zijn duidelijk te zien',
+          body: 'Hoeveel plekken er nog zijn, tonen we alleen als het aantal rechtstreeks uit de boekingskalender komt. Is alles vol of is het tijd voor vertrek, dan verdwijnt de plek vanzelf van de lijst.',
         },
         {
           title: 'U ziet voor het boeken wie verkoopt',
-          body: 'Een kamer met korting boekt u bij de accommodatie en een excursie met korting in het boekingsvenster. Excursies voor de normale prijs boekt u bij GetYourGuide. Vluchten zijn niet inbegrepen.',
+          body: 'De kamer boekt u bij de accommodatie en de excursie in het boekingsvenster of via GetYourGuide. Vluchten horen er niet bij.',
         },
       ],
     },
     browse: {
       title: 'Bekijk kamers en excursies apart',
       lead: 'Open alleen accommodaties of alleen excursies op hun eigen pagina.',
-      hotelsTitle: 'Kamers en huisjes met korting',
+      hotelsTitle: 'Vrije kamers en huisjes',
       hotelsBody: 'Hotels en verhuurders plaatsen hier zelf vrije nachten. U boekt rechtstreeks bij de accommodatie.',
-      hotelsCta: 'Bekijk hotelaanbiedingen',
-      activitiesTitle: 'Excursies met vrije plekken',
-      activitiesBody: 'Huskysafari’s, sneeuwscootertochten, rendierbezoeken en noorderlichttochten met korting.',
-      activitiesCta: 'Bekijk excursie-aanbiedingen',
+      hotelsCta: 'Bekijk vrije kamers en huisjes',
+      activitiesTitle: 'Vrije excursieplekken',
+      activitiesBody: 'Huskysafari’s, sneeuwscootertochten, rendierbezoeken en noorderlichttochten.',
+      activitiesCta: 'Bekijk vrije excursieplekken',
       otherTitle: 'Overige pagina’s op deze site',
     },
     hotelsGuide: {
       title: 'Wat u moet weten over lastminute-overnachtingen in Lapland',
-      lead: 'Een directe aanbieding van de accommodatie werkt anders dan een gewone vergelijkingssite.',
+      lead: 'Een verblijf boekt u rechtstreeks bij de verhuurder. Dit is het belangrijkste om vooraf te weten.',
       cards: [
         {
           title: 'Rechtstreeks boeken bij de accommodatie',
-          body: 'Elke kaart verwijst naar de eigen boekingspagina of het telefoonnummer van de accommodatie. Betaling en voorwaarden regelt u direct met de verhuurder.',
+          body: 'Elke kaart van een kamer of huisje leidt naar de eigen boekingspagina of het telefoonnummer van de verhuurder. Contract, betaling en annuleringsvoorwaarden regelt u rechtstreeks met de accommodatie.',
         },
         {
-          title: 'Normale prijs en actieprijs naast elkaar',
-          body: 'U ziet de reguliere prijs naast het lastminute-tarief per nacht of verblijf. Verlopen aanbiedingen verdwijnen vanzelf.',
+          title: 'De prijs staat duidelijk op de kaart',
+          body: 'Op de kaart staat de prijs per nacht of voor het hele verblijf. Als het verblijf begint of geboekt is, verdwijnt de kaart automatisch van de lijst.',
         },
         {
           title: 'Filter op dag en bestemming',
@@ -1303,13 +1313,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Wanneer resterende plaatsen worden vermeld, komt dat aantal direct uit de boekingskalender.',
         },
         {
-          title: 'Korting op het eigen tarief van de aanbieder',
-          body: 'De vergelijkingsprijs is altijd het normale tarief van de organisator. Zodra een tocht vol is of start, verdwijnt het aanbod.',
+          title: 'Prijs en vrije plekken voor vertrek',
+          body: 'De prijs staat op de kaart of in het boekingsvenster. Als alle plekken bezet zijn of het tijd is voor vertrek, verdwijnt de kaart automatisch van de lijst.',
         },
       ],
     },
     faq: {
-      title: 'Veelgestelde vragen',
+      title: 'Veelgestelde vragen over lastminuteplekken',
       lead: 'Duidelijke antwoorden over lastminute-kamers en excursies in Fins Lapland.',
       items: [
         {
@@ -1323,8 +1333,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Zijn vluchten inbegrepen bij deze aanbiedingen?',
-          a: 'Nee. Hier staan alleen vrije kamers, huisjes en excursieplekken van aanbieders in Lapland. Vluchten boekt u apart.',
+          q: 'Zijn vluchten inbegrepen?',
+          a: 'Nee. Op deze site staan alleen vrije kamers en huisjes van verhuurders in Lapland en vrije plekken bij excursies van organisatoren in Lapland. Vluchten boekt u apart.',
           links: ['hotels', 'activities'],
         },
         {
@@ -1348,7 +1358,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   'pt-BR': {
     navMenu: 'Menu',
     navClose: 'Fechar menu',
-    skipToList: 'Ir para as ofertas',
+    skipToList: 'Ir para a lista de vagas livres',
     filter: {
       dayLabel: 'Dia',
       placeLabel: 'Lugar',
@@ -1367,25 +1377,25 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: 'Vagas livres agora',
-      lead: 'Hotéis, donos de cabanas e operadores da Lapônia finlandesa publicam aqui quartos e vagas livres com desconto. Ofertas encerradas saem da lista na hora.',
+      lead: 'Hotéis, donos de cabanas e operadores de passeios da Lapônia finlandesa publicam aqui seus quartos e vagas livres.',
       hotelsTitle: 'Quartos e cabanas disponíveis agora',
       hotelsLead: 'As hospedagens publicam aqui as noites livres. Você reserva diretamente com o local.',
       activitiesTitle: 'Vagas de passeios disponíveis agora',
-      activitiesLead: 'Os operadores publicam aqui vagas livres com desconto. Horário, duração e preço aparecem antes da reserva.',
-      countLabel: (n) => (n === 1 ? '1 oferta visível' : `${n} ofertas visíveis`),
+      activitiesLead: 'Os operadores publicam suas vagas livres nos passeios. Você vê o horário de saída, a duração e o preço antes de reservar.',
+      countLabel: (n) => (n === 1 ? '1 vaga à mostra' : `${n} vagas à mostra`),
       roomTag: 'Quarto',
       tourTag: 'Passeio',
       whenRow: 'Quando',
       seatsRow: 'Vagas',
       durationRow: 'Duração',
       noSeatsText: 'Visível na reserva',
-      note: 'Todos os horários seguem o fuso da Finlândia. Quartos são reservados diretamente com a hospedagem e passeios na janela de reserva.',
+      note: 'Os horários seguem o fuso da Finlândia. Quartos são reservados direto com a hospedagem e passeios na janela de reserva. O preço é o da própria empresa.',
       showAll: (n) => `Mostrar tudo (${n})`,
     },
     empty: {
       title: 'Não há vagas livres no momento',
-      lead: 'Hotéis, cabanas e operadores da Lapônia finlandesa publicam aqui vagas e noites livres assim que surgem cancelamentos ou horários abertos. Voos não incluídos.',
-      filteredTitle: 'Nenhuma vaga livre com estes filtros',
+      lead: 'Hotéis, donos de cabanas e operadores de passeios da Lapônia finlandesa publicam aqui quartos e vagas em passeios assim que há um cancelamento ou sobra um horário. Voos não estão incluídos.',
+      filteredTitle: 'Nenhuma vaga livre com os filtros escolhidos',
       filteredLead: 'Tente outro dia ou destino, ou veja todas as vagas disponíveis no momento.',
       filteredCta: 'Ver todas as vagas livres',
       appTitle: 'Quer receber aviso quando surgirem vagas?',
@@ -1401,44 +1411,45 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Como funcionam as vagas de última hora',
-      lead: 'As próprias empresas publicam as vagas com desconto. As saídas livres são consultadas nos calendários de reserva dos operadores.',
+      lead: 'As próprias empresas publicam as vagas livres. As saídas livres dos passeios são consultadas nos calendários de reserva dos operadores.',
+      discountNote: 'Quando uma vaga está com desconto, o preço riscado é o preço normal da própria empresa.',
       steps: [
         {
-          title: 'A empresa publica a vaga com desconto',
-          body: 'Quando um quarto libera por cancelamento ou um passeio tem assentos vagos, o operador publica aqui com desconto.',
+          title: 'A empresa publica uma vaga livre',
+          body: 'Quando um quarto de hotel fica livre por causa de um cancelamento ou sobram alguns lugares em um passeio, a empresa publica aqui.',
         },
         {
-          title: 'O preço normal aparece sempre ao lado',
-          body: 'O preço riscado é sempre a tarifa normal da empresa. Vagas restantes só aparecem quando vêm direto do calendário.',
+          title: 'Preço e número de vagas bem visíveis',
+          body: 'O número de vagas restantes só aparece quando vem direto do calendário de reservas. Quando tudo é preenchido ou chega a hora da saída, o anúncio some da lista sozinho.',
         },
         {
-          title: 'Antes de reservar, você vê quem vende',
-          body: 'O quarto com desconto é reservado com a hospedagem e o passeio com desconto, na janela de reserva. As saídas pelo preço normal são reservadas na GetYourGuide. Voos não estão incluídos.',
+          title: 'Você vê quem vende antes de reservar',
+          body: 'O quarto você reserva com a hospedagem, e o passeio na janela de reserva ou na GetYourGuide. Voos não estão incluídos.',
         },
       ],
     },
     browse: {
       title: 'Ver quartos e passeios separadamente',
       lead: 'Acesse somente hospedagens ou somente passeios em páginas dedicadas.',
-      hotelsTitle: 'Quartos e cabanas com desconto',
+      hotelsTitle: 'Quartos e cabanas livres',
       hotelsBody: 'Hotéis e cabanas anunciam aqui noites livres. Você reserva diretamente com a hospedagem.',
-      hotelsCta: 'Ver ofertas de hospedagem',
-      activitiesTitle: 'Passeios com vagas livres',
+      hotelsCta: 'Ver quartos e cabanas livres',
+      activitiesTitle: 'Vagas livres em passeios',
       activitiesBody: 'Safáris de husky, snowmobile, renas e aurora com horário, duração e preço antes da reserva.',
-      activitiesCta: 'Ver ofertas de passeios',
+      activitiesCta: 'Ver vagas livres em passeios',
       otherTitle: 'Outras páginas deste site',
     },
     hotelsGuide: {
       title: 'O que saber sobre hospedagens de última hora na Lapônia',
-      lead: 'Uma oferta direta do hotel ou cabana funciona diferente de comparadores comuns.',
+      lead: 'A hospedagem é reservada direto com o anfitrião. Veja o mais importante antes de reservar.',
       cards: [
         {
           title: 'Reserva direta com a hospedagem',
-          body: 'Cada cartão leva ao site ou telefone do local. Pagamento e regras de cancelamento são tratados direto com o anfitrião.',
+          body: 'Cada cartão de quarto ou cabana leva à página de reserva ou ao telefone do anfitrião. Contrato, pagamento e condições de cancelamento são combinados direto com a hospedagem.',
         },
         {
-          title: 'Preço normal e preço da oferta lado a lado',
-          body: 'Você vê o valor normal ao lado da tarifa de última hora por noite ou estadia. Ofertas vencidas saem automaticamente.',
+          title: 'O preço aparece bem visível no cartão',
+          body: 'O cartão mostra o preço por noite ou da estadia inteira. Quando a estadia começa ou a hospedagem é reservada, o cartão some da lista automaticamente.',
         },
         {
           title: 'Filtre por dia e destino',
@@ -1459,13 +1470,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Quando o cartão mostra quantas vagas restam, o número vem direto do calendário de reservas.',
         },
         {
-          title: 'Desconto sobre a tarifa real do operador',
-          body: 'O preço de referência é sempre o valor normal da empresa. Quando lota ou começa, a oferta sai da lista.',
+          title: 'Preço e vagas livres antes da saída',
+          body: 'O preço aparece no cartão ou na janela de reserva. Quando as vagas acabam ou chega a hora da saída, o cartão some da lista automaticamente.',
         },
       ],
     },
     faq: {
-      title: 'Perguntas frequentes',
+      title: 'Perguntas frequentes sobre passeios e quartos de última hora',
       lead: 'Respostas diretas sobre quartos e passeios de última hora na Lapônia finlandesa.',
       items: [
         {
@@ -1479,8 +1490,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: 'Voos estão incluídos nessas ofertas?',
-          a: 'Não. Aqui aparecem apenas quartos, cabanas e vagas de passeios anunciados por empresas da Lapônia. Voos são reservados à parte.',
+          q: 'Os voos estão incluídos?',
+          a: 'Não. Este site mostra só quartos e cabanas livres de anfitriões da Lapônia e vagas livres em passeios de operadores da Lapônia. Voos são reservados à parte.',
           links: ['hotels', 'activities'],
         },
         {
@@ -1504,7 +1515,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   ja: {
     navMenu: 'メニュー',
     navClose: 'メニューを閉じる',
-    skipToList: '一覧へ進む',
+    skipToList: '空き枠の一覧へ進む',
     filter: {
       dayLabel: '日程',
       placeLabel: 'エリア',
@@ -1523,29 +1534,29 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: '現在の空き枠一覧',
-      lead: 'フィンランド・ラップランドのホテル、コテージ、現地ツアー会社が空き室や空き枠を割引価格で直接掲載しています。終了した割引は自動で消えます。',
+      lead: 'フィンランド・ラップランドのホテル、コテージのオーナー、ツアー会社が、空室と空き枠をここに掲載しています。',
       hotelsTitle: '現在の空室とコテージ',
       hotelsLead: '宿泊施設が空室日を直接掲載しています。予約は施設へ直接行います。',
       activitiesTitle: '現在の現地ツアー空き枠',
-      activitiesLead: '現地ツアー会社が空き枠を割引価格で掲載しています。出発時刻、所要時間、料金を予約前に確認できます。',
-      countLabel: (n) => `${n}件を表示中`,
+      activitiesLead: 'ツアー会社が空き枠を掲載しています。出発時刻、所要時間、料金を予約前に確認できます。',
+      countLabel: (n) => (n === 1 ? '1件を表示中' : `${n}件を表示中`),
       roomTag: '宿泊',
       tourTag: 'ツアー',
       whenRow: '日時',
       seatsRow: '空き枠',
       durationRow: '所要時間',
       noSeatsText: '予約画面で確認',
-      note: '時刻はすべてフィンランド時間です。宿泊は施設へ直接予約し、ツアーは予約画面から手続きします。通常価格は事業者の正規料金です。',
+      note: '時刻はフィンランド時間です。客室は宿泊施設へ直接、ツアーは予約画面で予約します。料金は事業者が決めたものです。',
       showAll: (n) => `すべて表示（${n}件）`,
     },
     empty: {
       title: '現在掲載中の空き枠はありません',
-      lead: 'キャンセルや直前の空きが出次第、ラップランドの宿泊施設やツアー会社がこちらに掲載します。航空券は含まれません。',
+      lead: 'キャンセルや空きが出ると、フィンランド・ラップランドのホテル、コテージのオーナー、ツアー会社がすぐに客室やツアーの空き枠をここに掲載します。航空券は含まれません。',
       filteredTitle: '選択した条件に合う空き枠はありません',
       filteredLead: '日程やエリアを広げるか、現在の全件表示をお試しください。',
       filteredCta: 'すべての空き枠を表示',
       appTitle: '空き枠が出たら通知を受け取りますか',
-      appLead: '無料のLaplandVibesアプリでは、滞在エリアの直前割引通知をオンにできます。初期設定はオフなので必要な地域だけ選べます。',
+      appLead: '無料のLaplandVibesアプリでは、滞在エリアの直前の空き通知をオンにできます。初期設定はオフなので必要な地域だけ選べます。',
       appCta: '無料アプリを開く',
     },
     demo: {
@@ -1556,45 +1567,46 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       clickNote: 'これはプレビュー用のサンプルです。実際の掲載では直接予約画面が開きます。',
     },
     how: {
-      title: '直前割引の仕組み',
-      lead: '割引枠は事業者が自分で掲載します。ツアーの空き状況は、ツアー会社の予約カレンダーから取得しています。',
+      title: '直前の空き枠の仕組み',
+      lead: '空き枠は事業者が自分で掲載します。ツアーの空き状況は、ツアー会社の予約カレンダーから取得しています。',
+      discountNote: '割引の枠では、取り消し線の付いた料金が事業者の通常料金です。',
       steps: [
         {
-          title: '事業者が割引枠を掲載',
-          body: 'キャンセルで空いた客室や出発前に残ったツアー枠を、事業者が割引価格で直接掲載します。',
+          title: '事業者が空き枠を掲載',
+          body: 'キャンセルでホテルの客室が空いたとき、またはツアーに数名分の空きが残ったときに、事業者がここに掲載します。',
         },
         {
-          title: '通常料金を常に並べて表示',
-          body: '取り消し線の価格は事業者の通常料金のみを表示します。残席数はカレンダー連動時のみ表示し、期限切れは自動で削除されます。',
+          title: '料金と残りの枠数がはっきりわかります',
+          body: '残りの枠数は、予約カレンダーから直接取得できたときだけ表示します。満席になるか出発時刻になると、自動で一覧から消えます。',
         },
         {
           title: '予約前に販売元がわかります',
-          body: '割引の客室は宿泊施設で、割引のツアーは予約画面で予約します。通常料金のツアーはGetYourGuideで予約します。航空券は含まれません。',
+          body: '客室は宿泊施設で、ツアーは予約画面またはGetYourGuideで予約します。航空券は含まれません。',
         },
       ],
     },
     browse: {
       title: '宿とツアーを別々に見る',
       lead: '宿泊のみ、または現地ツアーのみの専用ページから確認できます。',
-      hotelsTitle: '空室とコテージの直前割引',
+      hotelsTitle: '空室とコテージ',
       hotelsBody: 'ホテルやコテージが空室日を直接掲載しています。宿泊施設へ直接予約できます。',
-      hotelsCta: '宿泊の割引を見る',
-      activitiesTitle: '現地ツアーの空き枠割引',
+      hotelsCta: '空室とコテージを見る',
+      activitiesTitle: 'ツアーの空き枠',
       activitiesBody: 'ハスキー、スノーモービル、トナカイ、オーロラツアーの空き枠を出発時刻と料金付きで確認できます。',
-      activitiesCta: 'ツアーの割引を見る',
+      activitiesCta: 'ツアーの空き枠を見る',
       otherTitle: 'サイト内の他のページ',
     },
     hotelsGuide: {
       title: 'ラップランド直前宿泊のポイント',
-      lead: '宿泊施設からの直接掲載は一般的な比較サイトとは仕組みが異なります。',
+      lead: '宿泊は施設へ直接予約します。予約前に知っておきたい点をまとめました。',
       cards: [
         {
           title: '宿泊施設へ直接予約',
-          body: '各カードから施設の予約ページや電話へ直接進めます。お支払いとキャンセル条件は施設との直接契約です。',
+          body: '客室とコテージのカードから、宿泊施設の予約ページまたは電話番号へ進めます。契約、支払い、キャンセル条件は宿泊施設と直接取り決めます。',
         },
         {
-          title: '通常料金と割引価格を並べて表示',
-          body: '1泊または滞在合計の割引料金と通常料金を並べて表示します。対象日を過ぎた割引は自動で消えます。',
+          title: '料金はカードにはっきり表示',
+          body: 'カードには1泊あたり、または滞在全体の料金が表示されます。滞在開始日になるか予約が入ると、自動で一覧から消えます。',
         },
         {
           title: '日程とエリアで絞り込み',
@@ -1615,13 +1627,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '残り枠数が表示される場合は予約カレンダーから直接取得しています。',
         },
         {
-          title: '事業者の正規料金からの割引',
-          body: '比較価格は事業者の通常料金です。満席や出発時刻になると一覧から自動で消えます。',
+          title: '出発前に料金と空きを確認',
+          body: '料金はカードまたは予約画面に表示されます。満席になるか出発時刻になると、自動で一覧から消えます。',
         },
       ],
     },
     faq: {
-      title: 'よくある質問',
+      title: '直前の空き枠についてよくある質問',
       lead: 'ラップランドの直前宿泊と現地ツアー予約について。',
       items: [
         {
@@ -1635,8 +1647,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: '航空券は含まれますか',
-          a: '含まれません。ラップランドの宿泊施設と現地ツアー会社が掲載する空室と空き枠のみを扱っています。',
+          q: '航空券は含まれますか？',
+          a: '含まれません。このサイトに掲載しているのは、ラップランドの宿泊施設の空室とコテージ、ツアー会社の空き枠だけです。航空券は別にご予約ください。',
           links: ['hotels', 'activities'],
         },
         {
@@ -1660,7 +1672,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   ko: {
     navMenu: '메뉴',
     navClose: '메뉴 닫기',
-    skipToList: '목록으로 이동',
+    skipToList: '남은 자리 목록으로 이동',
     filter: {
       dayLabel: '날짜',
       placeLabel: '지역',
@@ -1679,29 +1691,29 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: '지금 예약 가능한 빈 자리',
-      lead: '핀란드 라플란드의 호텔, 통나무집, 투어 업체가 빈 객실과 남은 자리를 할인가로 직접 올립니다. 종료된 특가는 목록에서 즉시 사라집니다.',
+      lead: '핀란드 라플란드의 호텔, 통나무집 주인, 투어 업체가 빈 객실과 남은 자리를 이곳에 올립니다.',
       hotelsTitle: '지금 가능한 빈 객실과 통나무집',
       hotelsLead: '숙소가 직접 비어 있는 날짜를 올립니다. 예약은 숙소에 직접 진행합니다.',
       activitiesTitle: '지금 가능한 현지 투어 남은 자리',
-      activitiesLead: '투어 업체가 남은 자리를 할인가로 올립니다. 출발 시간, 소요 시간, 가격을 예약 전에 확인할 수 있습니다.',
-      countLabel: (n) => `총 ${n}건 표시 중`,
+      activitiesLead: '투어 업체가 남은 자리를 올립니다. 출발 시간, 소요 시간, 가격을 예약 전에 확인할 수 있습니다.',
+      countLabel: (n) => (n === 1 ? '1건 표시 중' : `${n}건 표시 중`),
       roomTag: '숙소',
       tourTag: '투어',
       whenRow: '일정',
       seatsRow: '자리',
       durationRow: '소요 시간',
       noSeatsText: '예약 창에서 확인',
-      note: '모든 시간은 핀란드 현지 시각 기준입니다. 숙소는 직접 예약하며 투어는 예약 창에서 진행합니다. 정상가는 업체의 실제 요금입니다.',
+      note: '시간은 핀란드 현지 시각입니다. 객실은 숙소에 직접, 투어는 예약 창에서 예약합니다. 가격은 업체가 정한 가격입니다.',
       showAll: (n) => `전체 보기 (${n})`,
     },
     empty: {
       title: '지금은 남은 자리가 없습니다',
-      lead: '취소 객실이나 출발 전 남은 투어 자리가 생기면 라플란드 업체들이 이곳에 바로 올립니다. 항공권은 포함되지 않습니다.',
-      filteredTitle: '선택한 조건에 맞는 자리가 없습니다',
+      lead: '취소가 생기거나 자리가 비면 핀란드 라플란드의 호텔, 통나무집 주인, 투어 업체가 객실과 투어 자리를 바로 이곳에 올립니다. 항공권은 포함되지 않습니다.',
+      filteredTitle: '선택한 조건에 맞는 남은 자리가 없습니다',
       filteredLead: '날짜나 지역 조건을 넓히거나 현재 올라온 전체 목록을 확인해 보세요.',
       filteredCta: '전체 빈 자리 보기',
       appTitle: '빈 자리가 나오면 알림을 받으시겠어요',
-      appLead: '무료 LaplandVibes 앱에서 원하는 지역의 막판 특가 알림을 켤 수 있습니다. 기본값은 꺼져 있습니다.',
+      appLead: '무료 LaplandVibes 앱에서 원하는 지역의 막판 빈자리 알림을 켤 수 있습니다. 기본값은 꺼져 있습니다.',
       appCta: '무료 앱 열기',
     },
     demo: {
@@ -1712,45 +1724,46 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       clickNote: '미리보기용 샘플입니다. 실제 특가는 바로 예약 화면으로 연결됩니다.',
     },
     how: {
-      title: '막판 특가 이용 방법',
-      lead: '할인 자리는 업체가 직접 올립니다. 투어의 남은 자리는 투어 업체의 예약 캘린더에서 가져옵니다.',
+      title: '막판 빈자리 이용 방법',
+      lead: '남은 자리는 업체가 직접 올립니다. 투어의 남은 자리는 투어 업체의 예약 캘린더에서 가져옵니다.',
+      discountNote: '할인 자리의 경우, 줄이 그어진 가격이 업체의 정상가입니다.',
       steps: [
         {
-          title: '업체가 할인 자리를 올립니다',
-          body: '취소로 빈 객실이 생기거나 투어에 남은 자리가 있으면 업체가 할인가로 이곳에 바로 올립니다.',
+          title: '업체가 남은 자리를 올립니다',
+          body: '취소로 호텔 객실이 비거나 투어에 몇 자리가 남으면 업체가 이곳에 올립니다.',
         },
         {
-          title: '정상가는 항상 옆에 표시됩니다',
-          body: '취소선 가격은 업체의 실제 정상가만 표시합니다. 남은 자리 수는 캘린더와 연동된 경우에만 보여주며 기한이 지나면 자동으로 사라집니다.',
+          title: '가격과 남은 자리 수가 잘 보입니다',
+          body: '남은 자리 수는 예약 캘린더에서 직접 가져온 경우에만 표시됩니다. 자리가 다 차거나 출발 시간이 되면 목록에서 저절로 사라집니다.',
         },
         {
           title: '예약 전에 판매처를 확인할 수 있습니다',
-          body: '할인 객실은 숙소에서, 할인 투어는 예약 창에서 예약합니다. 정상가 투어는 GetYourGuide에서 예약합니다. 항공권은 포함되지 않습니다.',
+          body: '객실은 숙소에서, 투어는 예약 창이나 GetYourGuide에서 예약합니다. 항공권은 포함되지 않습니다.',
         },
       ],
     },
     browse: {
       title: '숙소와 투어를 따로 보기',
       lead: '숙소만 보거나 투어만 모아 전용 페이지에서 확인하세요.',
-      hotelsTitle: '빈 객실과 통나무집 특가',
+      hotelsTitle: '빈 객실과 통나무집',
       hotelsBody: '호텔과 통나무집 주인이 빈 날짜를 직접 올립니다. 숙소에 직접 예약합니다.',
-      hotelsCta: '숙소 특가 보기',
-      activitiesTitle: '현지 투어 남은 자리 특가',
+      hotelsCta: '빈 객실과 통나무집 보기',
+      activitiesTitle: '투어 남은 자리',
       activitiesBody: '허스키, 스노모빌, 순록, 오로라 투어의 출발 시간과 가격을 확인하고 예약하세요.',
-      activitiesCta: '투어 특가 보기',
+      activitiesCta: '투어 남은 자리 보기',
       otherTitle: '사이트 내 다른 페이지',
     },
     hotelsGuide: {
       title: '라플란드 막판 숙소 예약 안내',
-      lead: '숙소가 직접 올리는 특가는 일반 비교 사이트와 다릅니다.',
+      lead: '숙소는 운영자에게 직접 예약합니다. 예약 전에 알아 둘 점을 정리했습니다.',
       cards: [
         {
           title: '숙소에 직접 예약',
-          body: '각 카드는 숙소의 예약 페이지나 전화로 바로 연결됩니다. 결제와 취소 규정은 숙소와 직접 진행합니다.',
+          body: '객실과 통나무집 카드를 누르면 숙소의 예약 페이지나 전화번호로 연결됩니다. 계약, 결제, 취소 조건은 숙소와 직접 정합니다.',
         },
         {
-          title: '정상가와 할인가를 나란히 표시',
-          body: '1박 또는 전체 숙박 기준 할인가와 정상가를 함께 보여줍니다. 날짜가 지나면 목록에서 사라집니다.',
+          title: '가격이 카드에 잘 보입니다',
+          body: '카드에는 1박 또는 전체 숙박 기간의 가격이 표시됩니다. 숙박이 시작되거나 예약이 완료되면 목록에서 자동으로 사라집니다.',
         },
         {
           title: '날짜와 지역으로 빠른 필터링',
@@ -1771,13 +1784,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '남은 자리 수가 표시될 때는 예약 캘린더에서 실시간으로 불러온 수치입니다.',
         },
         {
-          title: '업체 정상가 기준 할인',
-          body: '비교 가격은 업체의 실제 정상가입니다. 마감되거나 출발하면 자동으로 목록에서 내려갑니다.',
+          title: '출발 전에 가격과 남은 자리 확인',
+          body: '가격은 카드나 예약 창에 표시됩니다. 자리가 다 차거나 출발 시간이 되면 목록에서 자동으로 사라집니다.',
         },
       ],
     },
     faq: {
-      title: '자주 묻는 질문',
+      title: '출발 직전 남은 자리에 관해 자주 묻는 질문',
       lead: '핀란드 라플란드 막판 객실과 투어 예약에 대한 안내입니다.',
       items: [
         {
@@ -1791,8 +1804,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: '항공권도 포함되나요',
-          a: '포함되지 않습니다. 라플란드 현지 숙소와 투어 업체가 올리는 빈 객실과 투어 자리만 안내합니다.',
+          q: '항공권도 포함되나요?',
+          a: '포함되지 않습니다. 이 사이트에는 라플란드 숙소의 빈 객실과 통나무집, 투어 업체의 남은 자리만 나옵니다. 항공권은 따로 예약하셔야 합니다.',
           links: ['hotels', 'activities'],
         },
         {
@@ -1816,7 +1829,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
   'zh-CN': {
     navMenu: '菜单',
     navClose: '关闭菜单',
-    skipToList: '跳至特价列表',
+    skipToList: '跳至余位列表',
     filter: {
       dayLabel: '日期',
       placeLabel: '地区',
@@ -1835,29 +1848,29 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     board: {
       title: '当前可订空房与余位',
-      lead: '芬兰拉普兰的酒店、木屋和活动商家在这里直接发布空房和余位折扣。过期优惠会自动下线。',
+      lead: '芬兰拉普兰的酒店、木屋业主和活动商家在这里发布空房和余位。',
       hotelsTitle: '当前可订空房与木屋',
       hotelsLead: '住宿方直接发布空房日期，您直接向住宿方预订。',
       activitiesTitle: '当前可订活动余位',
-      activitiesLead: '活动商家直接发布余位折扣。预订前即可看到出发时间、时长和价格。',
-      countLabel: (n) => `当前显示 ${n} 条优惠`,
+      activitiesLead: '活动商家在这里发布余位。预订前即可看到出发时间、时长和价格。',
+      countLabel: (n) => (n === 1 ? '显示1个余位' : `显示${n}个余位`),
       roomTag: '住宿',
       tourTag: '活动',
       whenRow: '时间',
       seatsRow: '名额',
       durationRow: '时长',
       noSeatsText: '预订窗口查看',
-      note: '所有时间均为芬兰当地时间。住宿直接向酒店或木屋预订，活动在预订窗口完成。划线价始终为商家的真实原价。',
+      note: '所有时间均为芬兰当地时间。客房直接向住宿方预订，活动在预订窗口预订。价格由商家自行确定。',
       showAll: (n) => `显示全部（${n}条）`,
     },
     empty: {
       title: '目前没有空房或余位',
-      lead: '一旦出现退订空房或活动余位，芬兰拉普兰的商家会第一时间发布在这里。不含机票。',
-      filteredTitle: '当前筛选条件下暂无可用优惠',
+      lead: '一旦有人取消或出现空档，芬兰拉普兰的酒店、木屋业主和活动商家就会在这里发布客房和活动余位。不含机票。',
+      filteredTitle: '没有符合所选条件的余位',
       filteredLead: '您可以放宽日期或地区范围，或查看当前全部可用名额。',
       filteredCta: '查看全部可用名额',
       appTitle: '有新空房或余位时接收提醒？',
-      appLead: '在免费的 LaplandVibes 应用中，您可以为目的地开启尾单提醒。通知默认关闭，由您自行选择关注内容。',
+      appLead: '在免费的 LaplandVibes 应用中，您可以为目的地开启近期余位提醒。通知默认关闭，由您自行选择关注内容。',
       appCta: '打开免费应用',
     },
     demo: {
@@ -1868,45 +1881,46 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       clickNote: '这是预览示例。正式优惠将直接打开预订页面。',
     },
     how: {
-      title: '尾单特价如何运作',
-      lead: '优惠名额由商家自行发布。活动余位读取自活动商家的预订日历。',
+      title: '近期余位如何运作',
+      lead: '余位由商家自行发布。活动余位读取自活动商家的预订日历。',
+      discountNote: '如果名额有优惠，划线价格是商家自己的正常价格。',
       steps: [
         {
-          title: '商家发布优惠名额',
-          body: '当房间因取消而空出或活动出发前仍有空位时，商家会以折扣价直接发布在这里。',
+          title: '商家发布余位',
+          body: '酒店客房因取消而空出，或活动还剩几个名额时，商家会在这里发布。',
         },
         {
-          title: '原价始终显示在旁边',
-          body: '划线价始终是商家的正常价格。剩余名额仅在来自预订日历时才显示，过期后自动移除。',
+          title: '价格和剩余名额一目了然',
+          body: '只有直接来自预订日历的数字，才会显示为剩余名额。名额订满或到了出发时间，就会自动从列表中消失。',
         },
         {
           title: '预订前即可看到由谁销售',
-          body: '优惠客房向住宿方预订，优惠活动在预订窗口预订。正常价格的活动在GetYourGuide预订。不含机票。',
+          body: '客房向住宿方预订，活动在预订窗口或GetYourGuide预订。不含机票。',
         },
       ],
     },
     browse: {
       title: '分别查看住宿和活动',
-      lead: '您也可以单独进入住宿特价页或活动特价页查看。',
-      hotelsTitle: '空房与木屋特价',
+      lead: '您也可以单独进入住宿页或活动页查看。',
+      hotelsTitle: '空房与木屋',
       hotelsBody: '酒店和木屋主人直接发布空房日期，直接向住宿方预订。',
-      hotelsCta: '查看住宿特价',
-      activitiesTitle: '当地活动余位特价',
+      hotelsCta: '查看空房与木屋',
+      activitiesTitle: '活动余位',
       activitiesBody: '哈士奇雪橇、雪地摩托、驯鹿农场与极光活动余位，出发时间与价格清晰透明。',
-      activitiesCta: '查看活动特价',
+      activitiesCta: '查看活动余位',
       otherTitle: '本站其他页面',
     },
     hotelsGuide: {
       title: '拉普兰临时空房预订说明',
-      lead: '商家直发特价与常规比价网站有所不同，预订前可先了解以下要点。',
+      lead: '住宿直接向房东或酒店预订。以下是预订前需要了解的要点。',
       cards: [
         {
           title: '直接向住宿方预订',
-          body: '每张卡片均链接至酒店或木屋的预订页面或电话，付款与取消规则直接与住宿方确认。',
+          body: '每张客房和木屋卡片都会带您前往住宿方自己的预订页面或电话号码。合同、付款和取消条款由您与住宿方直接商定。',
         },
         {
-          title: '原价与优惠价并列显示',
-          body: '卡片展示商家原价以及按晚或按整段入住的折扣价，过期后自动从列表移除。',
+          title: '卡片上清楚显示价格',
+          body: '卡片显示每晚或整段住宿的价格。住宿开始或房间订出后，会自动从列表中消失。',
         },
         {
           title: '按日期和地区快速筛选',
@@ -1927,13 +1941,13 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '当卡片显示剩余名额时，数据直接来自商家的预订日历。',
         },
         {
-          title: '基于商家正常价格的真实折扣',
-          body: '对比价为活动商家的常规售价，售罄或发团后优惠会自动下线。',
+          title: '出发前即可看到价格和余位',
+          body: '价格显示在卡片上或预订窗口中。名额订满或到了出发时间，就会自动从列表中消失。',
         },
       ],
     },
     faq: {
-      title: '常见问题',
+      title: '关于近期余位的常见问题',
       lead: '关于芬兰拉普兰临时空房和活动余位的常见解答。',
       items: [
         {
@@ -1947,8 +1961,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           links: ['stays', 'hotels'],
         },
         {
-          q: '这些优惠包含机票吗？',
-          a: '不包含。这里只展示拉普兰当地商家发布的空房、木屋和活动余位，机票需单独预订。',
+          q: '包含机票吗？',
+          a: '不包含。本网站只显示拉普兰住宿方的空房与木屋，以及活动商家的余位。机票需另行预订。',
           links: ['hotels', 'activities'],
         },
         {

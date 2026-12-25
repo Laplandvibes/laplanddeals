@@ -142,9 +142,9 @@ const de: SectionCopy = {
     h1: 'Live-Preise für heute Abend.',
     sub:
       'Glas-Iglus im Polarlichtgürtel, pistennahe Häuser in Levi, Wildnis-Lodges in Ylläs, Familienhotels in Rovaniemi. Vergleichen Sie die heutigen Preise in Echtzeit.',
-    seoTitle: "Hotelangebote in Lappland. Freie Zimmer und Hütten",
+    seoTitle: "Freie Zimmer und Hütten in Lappland, last minute",
     seoDesc:
-      "Hotels und Hüttenvermieter in Finnisch-Lappland stellen hier freie Nächte zum reduzierten Preis ein, auch last minute. Sie buchen direkt bei der Unterkunft.",
+      "Hotels und Hüttenvermieter in Finnisch-Lappland melden hier freie Nächte, zum Beispiel nach einer Stornierung. Sie buchen direkt bei der Unterkunft.",
     bottomTitle: 'Ihr Reiseziel nicht dabei?',
     bottomLead: 'Suchen Sie Orte in Lappland direkt bei Sembo.',
     bottomCta: 'Alle Hotels in Lappland ansehen →',
@@ -157,7 +157,7 @@ const de: SectionCopy = {
       'Husky-Safaris, Polarlichtjagd, Schneemobiltouren, Besuche auf Rentierfarmen, Eisfischen. Live-Verfügbarkeit auf GetYourGuide, keine falschen Timer, keine erfundenen Prozente.',
     seoTitle: "Last-Minute-Touren in Lappland. Freie Plätze",
     seoDesc:
-      "Veranstalter in Finnisch-Lappland stellen hier freie Plätze zum reduzierten Preis ein. Startzeit, Dauer und Preis sehen Sie vor der Buchung.",
+      "Freie Plätze bei Touren in Finnisch-Lappland. Startzeit, Dauer und Preis sehen Sie vor der Buchung. Die Termine stammen aus den Kalendern der Veranstalter.",
     bottomTitle: 'Vollständigen Lappland-Katalog ansehen',
     bottomLead: '900+ Touren, Tagesausflüge und mehrtägige Abenteuer auf GetYourGuide.',
     bottomCta: 'Alle Lappland-Aktivitäten →',

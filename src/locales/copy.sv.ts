@@ -146,9 +146,9 @@ const sv: SectionCopy = {
     h1: 'priser i realtid, i kväll.',
     sub:
       'Glasigloor i norrskensbältet, boende vid backen i Levi, vildmarkslodger i Ylläs, familjehotell i Rovaniemi. Jämför kvällens priser i realtid.',
-    seoTitle: "Erbjudanden på hotell i Lappland. Lediga rum och stugor",
+    seoTitle: "Lediga rum och stugor i Lappland i sista minuten",
     seoDesc:
-      "Hotell och stugägare i finska Lappland lägger ut lediga nätter här till nedsatt pris, även i sista minuten. Du bokar direkt hos boendet.",
+      "Hotell och stugägare i finska Lappland lägger själva ut lediga nätter här när någon avbokar eller en natt står tom. Du bokar direkt hos boendet.",
     bottomTitle: 'Ser du inte ditt resmål?',
     bottomLead: 'Sök orter i Lappland direkt på Sembo.',
     bottomCta: 'Bläddra bland alla hotell i Lappland →',
@@ -161,7 +161,7 @@ const sv: SectionCopy = {
       'Huskysafarier, norrskensturer, skoterexpeditioner, besök på rengårdar, pimpelfiske. Tillgänglighet i realtid på GetYourGuide, inga falska nedräkningar, ingen påhittad procent.',
     seoTitle: "Sista minuten-turer i Lappland. Lediga platser",
     seoDesc:
-      "Arrangörer i finska Lappland lägger ut lediga platser på sina turer här till nedsatt pris. Du ser avgångstid, längd och pris innan du bokar.",
+      "Lediga platser på turer i finska Lappland. Du ser avgångstid, längd och pris innan du bokar. Avgångarna hämtas från arrangörernas kalendrar.",
     bottomTitle: 'Bläddra i hela Lappland-katalogen',
     bottomLead: '900+ turer, dagsturer och flerdagarsäventyr på GetYourGuide.',
     bottomCta: 'Alla aktiviteter i Lappland →',

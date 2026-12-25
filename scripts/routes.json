@@ -9,6 +9,7 @@
   },
   {
     "path": "/hotels",
+    "noindex": true,
     "copyKey": "hotelsPage",
     "ogImage": "/og/hotels.jpg",
     "ogCard": {

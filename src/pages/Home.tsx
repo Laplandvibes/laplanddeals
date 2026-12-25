@@ -9,7 +9,7 @@ import { AppPromoHero } from '../components/AppPromo';
 import { Nuoli, OsionOtsikko, taustat } from '../components/evOsat';
 import { useDealsFilter } from '../lib/useDealsFilter';
 import { useLastMinuteData } from '../lib/useLastMinuteData';
-import { filterOffers } from '../lib/lastMinute';
+import { filterOffers, struckPrice, tourPrice } from '../lib/lastMinute';
 import { useLang, useLocalePath, LANG_PREFIX, type Lang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
 import { DEALS_UI } from '../locales/dealsUi';
@@ -18,19 +18,19 @@ import { boardCredits } from '../lib/boardCredits';
 import { OFFER_PHOTOS, isSummerSeason } from '../data/offerPhotos';
 
 // <title> and description per locale (read by scripts/_prerender_routes.mjs from these const blocks).
-// Source: Shared/uusi-ilme-otsikot/laplanddeals.com.json (OpenSEO + language-checked 24.12.2026).
-const en = { seoTitle: "Last Minute Lapland Deals on Rooms and Tours", seoDescription: "Hotels, cabins and tour operators in Finnish Lapland list their unsold rooms and tour places here at a reduced price. Flights are not included." };
-const fi = { seoTitle: "Viime hetken tarjoukset Lapissa. Huoneet ja retket", seoDescription: "Äkkilähtö Lappiin? Hotellit, mökinomistajat ja retkien järjestäjät ilmoittavat tänne vapaat paikkansa alennuksella. Lennot eivät kuulu tarjouksiin." };
-const de = { seoTitle: "Lappland Last Minute. Zimmer und Touren mit Rabatt", seoDescription: "Hotels, Hütten und Veranstalter in Finnisch-Lappland bieten hier freie Zimmer und Plätze zum reduzierten Preis an. Ohne Flug. Abgelaufene Angebote verschwinden." };
-const ja = { seoTitle: "ラップランドの直前割引｜空室と現地ツアー", seoDescription: "フィンランド・ラップランドのホテル、コテージ、現地ツアー会社が、空室やツアーの空き枠を割引価格で掲載します。航空券は含まれません。終了した割引は一覧から消えます。" };
-const es = { seoTitle: "Ofertas de última hora en Laponia. Alojamiento y tours", seoDescription: "Hoteles, propietarios de cabañas y organizadores de excursiones de la Laponia finlandesa publican aquí sus plazas libres con descuento. Vuelos no incluidos." };
-const ptBR = { seoTitle: "Ofertas de última hora na Lapônia. Quartos e passeios", seoDescription: "Hotéis, donos de cabanas e operadores de passeios da Lapônia finlandesa publicam aqui quartos e vagas livres com desconto. Voos não incluídos." };
-const zhCN = { seoTitle: "拉普兰尾单特价｜空房与当地活动", seoDescription: "芬兰拉普兰的酒店、木屋和活动商家在这里直接发布空房和余位，价格有折扣。不含机票，优惠结束后会从列表中移除，不会留下过期信息。" };
-const ko = { seoTitle: "라플란드 막판 특가, 빈 객실과 현지 투어", seoDescription: "핀란드 라플란드의 호텔, 통나무집, 투어 업체가 빈 객실과 남은 자리를 할인가로 직접 올립니다. 항공권은 포함되지 않으며, 종료된 특가는 목록에서 사라집니다." };
-const fr = { seoTitle: "Laponie last minute. Chambres et excursions en promotion", seoDescription: "Hôtels, propriétaires de chalets et organisateurs d’excursions en Laponie finlandaise publient ici leurs disponibilités à prix réduit. Vols non compris." };
-const it = { seoTitle: "Offerte Lapponia last minute. Camere ed escursioni", seoDescription: "Hotel, proprietari di baite e organizzatori di escursioni della Lapponia finlandese pubblicano qui camere e posti liberi a prezzo ridotto. Voli non inclusi." };
-const nl = { seoTitle: "Last minute Lapland. Aanbiedingen voor kamers en excursies", seoDescription: "Hotels, verhuurders van huisjes en organisatoren van excursies in Fins Lapland plaatsen hier vrije kamers en plekken met korting. Zonder vlucht." };
-const sv = { seoTitle: "Sista minuten-erbjudanden i Lappland. Rum och turer", seoDescription: "Hotell, stugor och arrangörer i finska Lappland lägger ut lediga rum och platser här till nedsatt pris. Flyg ingår inte. Erbjudanden försvinner när de går ut." };
+// Source: Shared/seo-laplanddeals-20261227/otsikot-12.json (25.12.2026).
+const en = { seoTitle: "Last Minute Lapland, Places Still Available", seoDescription: "See what is still available in Finnish Lapland, with date and price. Tour departures come from the operators' booking calendars. Flights are not included." };
+const fi = { seoTitle: "Viime hetken vapaat paikat Lapissa juuri nyt", seoDescription: "Äkkilähtö Lappiin? Näet tästä vapaat paikat, päivän ja hinnan. Retkien lähdöt tulevat järjestäjien varauskalentereista. Lennot eivät kuulu mukaan." };
+const de = { seoTitle: "Lappland Last Minute. Freie Plätze gerade jetzt", seoDescription: "Sehen Sie, was in Finnisch-Lappland noch frei ist, mit Datum und Preis. Die Touren stammen aus den Buchungskalendern der Veranstalter. Ohne Flug." };
+const ja = { seoTitle: "ラップランドの直前空き情報｜いま予約できる枠", seoDescription: "フィンランド・ラップランドでまだ空いている枠を、日付と料金つきで確認できます。ツアーの出発枠は運営会社の予約カレンダーから読み込みます。航空券は含まれません。" };
+const es = { seoTitle: "Plazas libres de última hora en Laponia ahora mismo", seoDescription: "Vea qué queda libre en la Laponia finlandesa, con fecha y precio. Las salidas vienen de los calendarios de los organizadores. Vuelos no incluidos." };
+const ptBR = { seoTitle: "Lapônia de última hora. Lugares disponíveis agora", seoDescription: "Veja o que ainda está livre na Lapônia finlandesa, com data e preço. As saídas vêm dos calendários dos operadores. Voos não incluídos." };
+const zhCN = { seoTitle: "拉普兰近期余位｜现在可以预订的名额", seoDescription: "查看芬兰拉普兰目前还有哪些余位，并附有日期和价格。行程的出发信息来自各运营方的预订日历。不包含机票。" };
+const ko = { seoTitle: "라플란드 막판 빈자리, 지금 예약 가능한 곳", seoDescription: "핀란드 라플란드에서 아직 비어 있는 자리를 날짜, 가격과 함께 볼 수 있습니다. 투어 출발 정보는 투어 업체의 예약 캘린더에서 가져옵니다. 항공권은 포함되지 않습니다." };
+const fr = { seoTitle: "Laponie last minute. Places disponibles en ce moment", seoDescription: "Voyez ce qui reste disponible en Laponie finlandaise, avec date et prix. Les départs viennent des calendriers des organisateurs. Vols non compris." };
+const it = { seoTitle: "Lapponia last minute. Posti disponibili in questo momento", seoDescription: "Veda che cosa è ancora libero nella Lapponia finlandese, con data e prezzo. Le partenze arrivano dai calendari degli organizzatori. Voli non inclusi." };
+const nl = { seoTitle: "Last minute Lapland. Vrije plekken op dit moment", seoDescription: "Bekijk wat er in Fins Lapland nog vrij is, met datum en prijs. De vertrektijden komen uit de boekingskalenders van de organisatoren. Zonder vlucht." };
+const sv = { seoTitle: "Lediga platser i Lappland i sista minuten, just nu", seoDescription: "Se vad som fortfarande är ledigt i finska Lappland, med datum och pris. Turerna hämtas från arrangörernas bokningskalendrar. Flyg ingår inte." };
 const SEO: Record<Lang, { seoTitle: string; seoDescription: string }> = {
   en, fi, de, ja, es, 'pt-BR': ptBR, 'zh-CN': zhCN, ko, fr, it, nl, sv,
 };
@@ -51,6 +51,11 @@ export default function Home() {
   const data = useLastMinuteData('all');
   const filtered = filterOffers(data.offers, filter, data.now);
   const departures = useDepartures(filter);
+  const hasDiscount = filtered.some((o) => {
+    if (o.kind === 'room') return struckPrice(o.cents, o.normalCents) !== null;
+    const price = tourPrice(o);
+    return price !== null && struckPrice(price.cents, price.normalCents) !== null;
+  });
 
   const pathSeg: Record<Lang, string> = {
     en: '', fi: '/fi', de: '/de', ja: '/ja', es: '/es', 'pt-BR': '/br',
@@ -153,6 +158,7 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          {hasDiscount && ui.how.discountNote && <p className="ld-lista-huomautus" data-discount-note>{ui.how.discountNote}</p>}
         </div>
       </section>
 

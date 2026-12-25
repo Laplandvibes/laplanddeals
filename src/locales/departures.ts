@@ -49,9 +49,9 @@ export interface DeparturesCopy {
 
 const fi: DeparturesCopy = {
   heroLead: 'Retket, joihin mahtuu vielä tänään ja lähipäivinä. Saman päivän lähtö voi olla varaussivulla halvempi.',
-  leadNoOffers: 'Retkien vapaat lähdöt seitsemän päivän ajalta. Alennetut paikat tulevat listan alkuun heti, kun yrittäjät ilmoittavat niitä.',
+  leadNoOffers: 'Retkien vapaat lähdöt seitsemän päivän ajalta.',
   leadWithOffers: 'Listan alussa ovat alennetut paikat ja niiden perässä retkien vapaat lähdöt normaalihintaan.',
-  leadRooms: 'Alennetut huoneet tulevat tähän heti, kun majoittajat ilmoittavat niitä. Muut vapaat huoneet löydät varaussivulta paikkakunnan mukaan.',
+  leadRooms: 'Vapaat huoneet löydät varaussivulta paikkakunnan mukaan.',
   count: (n, d) => n === 1 && d === 1 ? '1 vaihtoehto, alennettu' : `${n === 1 ? '1 vaihtoehto' : `${n} vaihtoehtoa`}${d > 0 ? `, joista ${d} alennettu${d === 1 ? '' : 'a'}` : ''}`,
   seats: (n) => (n === 1 ? '1 paikka vapaana' : `${n} paikkaa vapaana`),
   seatsOpen: 'Tilaa on',
@@ -92,9 +92,9 @@ const fi: DeparturesCopy = {
 
 const en: DeparturesCopy = {
   heroLead: 'Tours with places left today and in the next few days. A same-day departure can be cheaper on the booking page.',
-  leadNoOffers: 'Tour departures with free places over the next seven days. Reduced places go to the top of the list as soon as operators post them.',
+  leadNoOffers: 'Tour departures with free places over the next seven days.',
   leadWithOffers: 'Reduced places come first, followed by tour departures with free places at the normal price.',
-  leadRooms: 'Reduced rooms appear here as soon as hosts post them. You can find other free rooms on the booking page by place.',
+  leadRooms: 'You can find free rooms on the booking page by place.',
   count: (n, d) => n === 1 && d === 1 ? '1 option at a reduced price' : `${n === 1 ? '1 option' : `${n} options`}${d > 0 ? `, ${d} at a reduced price` : ''}`,
   seats: (n) => (n === 1 ? '1 place left' : `${n} places left`),
   seatsOpen: 'Places available',

@@ -142,9 +142,9 @@ const es: SectionCopy = {
     h1: 'precios reales, esta noche.',
     sub:
       'Iglús de cristal bajo el cinturón de auroras, alojamientos junto a las pistas en Levi, lodges salvajes en Ylläs, hoteles familiares en Rovaniemi. Compare las tarifas de esta noche en tiempo real.',
-    seoTitle: "Ofertas de hoteles y cabañas en Laponia. Fechas libres",
+    seoTitle: "Habitaciones y cabañas libres en Laponia a última hora",
     seoDesc:
-      "Hoteles y propietarios de cabañas de la Laponia finlandesa publican aquí con descuento sus noches disponibles. Se reserva directamente con el alojamiento.",
+      "Hoteles y propietarios de cabañas de la Laponia finlandesa publican aquí sus noches libres cuando hay una cancelación. Se reserva directamente con ellos.",
     bottomTitle: '¿No ve su destino?',
     bottomLead: 'Busque cualquier pueblo de Laponia directamente en Trip.com.',
     bottomCta: 'Ver todos los hoteles de Laponia →',
@@ -157,7 +157,7 @@ const es: SectionCopy = {
       'Safaris en husky, cacerías de auroras, expediciones en motonieve, visitas a granjas de renos, pesca en hielo. Disponibilidad real en GetYourGuide, sin temporizadores falsos, sin porcentajes inventados.',
     seoTitle: "Excursiones de última hora en Laponia. Plazas libres",
     seoDesc:
-      "Los organizadores de excursiones de Laponia publican aquí sus plazas libres con descuento. Verá la hora de salida, la duración y el precio antes de reservar.",
+      "Plazas libres en excursiones de la Laponia finlandesa. Verá la hora de salida, la duración y el precio antes de reservar, según el calendario del organizador.",
     bottomTitle: 'Explore el catálogo completo de Laponia',
     bottomLead: 'Más de 900 tours, excursiones de un día y aventuras de varios días en GetYourGuide.',
     bottomCta: 'Todas las actividades de Laponia →',

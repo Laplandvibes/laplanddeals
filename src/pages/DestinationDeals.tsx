@@ -40,6 +40,11 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
       : []),
   ];
 
+  // Sivu on noindex ja poissa sivukartasta, kunnes oikeita paikkoja on vähintään kolme (Hero 25.12.2026).
+  const realPlaces = data.offers.filter((o) => !o.demo && o.dest.trim().toLowerCase() === placeName.toLowerCase()).length
+    + departures.cards.length;
+  const noindex = data.loading || departures.status === 'loading' || realPlaces < 3;
+
   const update = (patch: Partial<OfferFilter>) => setFilter((prev) => ({ ...prev, ...patch, dest: placeName, kind: 'all' }));
   const reset = () => setFilter(defaultFilter);
 
@@ -49,7 +54,7 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
         title={c.title}
         description={c.description}
         path={path}
-        noindex
+        noindex={noindex}
         jsonLd={[pillarBreadcrumb(c.h1, path)]}
       />
 
