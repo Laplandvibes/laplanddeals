@@ -8,6 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SEO_META } from '../src/locales/seoMeta.ts';
+import { DESTINATION_DEALS } from '../src/locales/rukaLevi.ts';
+
+const EXTRA = {
+  '/ruka': Object.fromEntries(Object.entries(DESTINATION_DEALS.ruka).map(([l, v]) => [l, { h1: v.h1, description: v.description }])),
+  '/levi': Object.fromEntries(Object.entries(DESTINATION_DEALS.levi).map(([l, v]) => [l, { h1: v.h1, description: v.description }])),
+};
 
 const DIST = path.resolve('dist');
 const LANG_MAP = {
@@ -48,8 +54,8 @@ for (const file of walk(DIST)) {
     changed = true;
   }
 
-  if (route in SEO_META) {
-    const meta = SEO_META[route][lang];
+  if (route in SEO_META || route in EXTRA) {
+    const meta = route in SEO_META ? SEO_META[route][lang] : EXTRA[route][lang];
     const start = html.indexOf('<div id="lv-prerender"');
     if (start >= 0 && meta) {
       const rest = html.slice(start);
@@ -75,7 +81,7 @@ for (const file of walk(DIST)) {
   }
 }
 
-const expected = Object.keys(SEO_META).length * 12;
+const expected = Object.keys(SEO_META).length * 12 + Object.keys(EXTRA).length * 12;
 console.log(`[sync-seo-h1] updated ${updated} prerendered HTML files, ${h1Matched} H1s match (expected ${expected})`);
 if (h1Matched !== expected) {
   console.error(`[sync-seo-h1] refusing a green build: expected ${expected} H1 matches, got ${h1Matched}`);
