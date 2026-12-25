@@ -3,7 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { DEPARTURE_PLACES, GYG_CHECKED, ORGANISERS, openDepartures, selectDepartures, shownPrice } from '../src/lib/departures.ts';
+import { DEPARTURE_PLACES, ORGANISERS, openDepartures, selectDepartures } from '../src/lib/departures.ts';
+import { GYG_AIKUINEN, GYG_TARKISTETTU, naytettavaHinta } from '../src/shared/tanaan/gygHinnat.ts';
 import { DEPARTURE_PHOTOS } from '../src/data/departurePhotos.ts';
 import { DEPARTURES } from '../src/locales/departures.ts';
 import { TANAAN_RETKET } from '../src/shared/tanaan/retket.ts';
@@ -56,11 +57,11 @@ test('tyhjällä valinnalla kerrotaan lähin päivä, ensin samasta paikasta', (
 });
 
 test('hinta näkyy vain, kun se on sama varaussivulla ja tarkistus on tuore', () => {
-  const nyt = Date.parse(GYG_CHECKED + 'T12:00:00Z');
-  assert.equal(shownPrice(L('300556', T, '13:45', 87), nyt), 87);
-  assert.equal(shownPrice(L('300556', T, '13:45', 80), nyt), null, 'järjestäjä muutti hintaa');
-  assert.equal(shownPrice(L('495459', T, '15:00', 95), nyt), null, 'eri hinta varaussivulla');
-  assert.equal(shownPrice(L('300556', T, '13:45', 87), nyt + 8 * 86_400_000), null, 'vanha tarkistus');
+  const nyt = Date.parse(GYG_TARKISTETTU + 'T12:00:00Z');
+  assert.equal(naytettavaHinta(L('300556', T, '13:45', GYG_AIKUINEN['300556']), nyt), GYG_AIKUINEN['300556']);
+  assert.equal(naytettavaHinta(L('300556', T, '13:45', GYG_AIKUINEN['300556'] - 7), nyt), null, 'järjestäjä muutti hintaa');
+  assert.equal(naytettavaHinta(L('495459', T, '15:00', GYG_AIKUINEN['495459'] - 20), nyt), null, 'eri hinta varaussivulla');
+  assert.equal(naytettavaHinta(L('300556', T, '13:45', GYG_AIKUINEN['300556']), nyt + 8 * 86_400_000), null, 'vanha tarkistus');
 });
 
 test('vanhaa, täyttä tai liian pian lähtevää ei näytetä', () => {
@@ -71,4 +72,14 @@ test('vanhaa, täyttä tai liian pian lähtevää ei näytetä', () => {
   assert.equal(selectDepartures(null, F(), NYT).fresh, false);
   assert.equal(openDepartures(V([L('195392', T, '09:29'), L('300556', T, '13:45', 87, { paikkoja: 0 }), L('96006', '2027-01-04', '10:00')]), NYT).length, 0);
   assert.equal(openDepartures(V([L('195392', T, '09:30', 89, { paikkoja: null })]), NYT).length, 1);
+});
+
+test('tekstit 12 kielellä: muuttujat täyttyvät ja monikko toimii', () => {
+  assert.equal(Object.keys(DEPARTURES).length, 12);
+  for (const [lang, c] of Object.entries(DEPARTURES)) {
+    const valmiit = [c.count(1, 0), c.count(1, 1), c.count(14, 0), c.count(14, 1), c.count(20, 6), c.seats(1), c.seats(7), c.othersValue('X', 0), c.othersValue('X', 3), c.more(5)];
+    for (const s of valmiit) assert.ok(s && !/[{}]|undefined/.test(s), lang + ': ' + s);
+    assert.ok(c.count(20, 6).includes('20') && c.count(20, 6).includes('6') && c.seats(7).includes('7'), lang);
+    assert.ok(c.readNote.includes('{t}') && c.priceNote.includes('{d}') && c.nearestAny.includes('{when}') && c.nearestAny.includes('{place}') && c.bookLabel.includes('{name}'), lang);
+  }
 });

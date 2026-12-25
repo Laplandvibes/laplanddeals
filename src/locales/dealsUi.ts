@@ -465,10 +465,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Så fungerar sista minuten-platser',
-      lead: 'Företaget lägger självt ut den lediga platsen, och du bokar den direkt hos dem.',
+      lead: 'Företagen lägger själva ut platser till nedsatt pris. Turernas lediga avgångar läses in från arrangörernas bokningskalendrar.',
       steps: [
         {
-          title: 'Företagen lägger ut lediga platser direkt',
+          title: 'Företaget lägger ut platsen till nedsatt pris',
           body: 'När ett hotellrum blir ledigt efter en avbokning eller en tur har tomma platser läggs erbjudandet ut här till nedsatt pris.',
         },
         {
@@ -476,8 +476,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Det överstrukna priset är alltid företagets eget ordinarie pris. Antalet platser kvar visas bara när siffran kommer från bokningskalendern.',
         },
         {
-          title: 'Direktbokning utan paketresor',
-          body: 'Rum bokas direkt hos boendet och turer i bokningsfönstret. Flyg ingår inte och vi säljer inga paketresor.',
+          title: 'Du ser vem som säljer innan du bokar',
+          body: 'Ett rum till nedsatt pris bokar du hos boendet och en tur till nedsatt pris i bokningsfönstret. Avgångar till ordinarie pris bokar du hos GetYourGuide. Flyg ingår inte.',
         },
       ],
     },
@@ -621,10 +621,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'So funktionieren Last-Minute-Plätze',
-      lead: 'Der Anbieter stellt den freien Platz selbst ein, und Sie buchen ihn direkt bei ihm.',
+      lead: 'Anbieter stellen reduzierte Plätze selbst ein. Freie Touren werden aus den Buchungskalendern der Veranstalter gelesen.',
       steps: [
         {
-          title: 'Anbieter melden freie Plätze selbst',
+          title: 'Der Anbieter stellt den reduzierten Platz ein',
           body: 'Wird ein Zimmer nach einer Stornierung frei oder hat eine Safari noch Plätze, stellt der Anbieter das Angebot hier direkt mit Rabatt ein.',
         },
         {
@@ -632,8 +632,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Der durchgestrichene Preis ist immer der reguläre Preis des Anbieters. Restplätze werden nur angezeigt, wenn die Zahl direkt aus dem Buchungskalender kommt.',
         },
         {
-          title: 'Direktbuchung ohne Pauschalpakete',
-          body: 'Zimmer buchen Sie direkt bei der Unterkunft und Touren im Buchungsfenster. Flüge sind nicht enthalten.',
+          title: 'Sie sehen vor der Buchung, wer verkauft',
+          body: 'Ein reduziertes Zimmer buchen Sie bei der Unterkunft, eine reduzierte Tour im Buchungsfenster. Touren zum Normalpreis buchen Sie bei GetYourGuide. Flüge sind nicht enthalten.',
         },
       ],
     },
@@ -777,10 +777,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Comment fonctionnent les places de dernière minute',
-      lead: 'Le prestataire publie lui-même la place libre, et vous la réservez directement auprès de lui.',
+      lead: 'Les professionnels publient eux-mêmes leurs places à prix réduit. Les départs libres sont lus dans les calendriers de réservation des organisateurs.',
       steps: [
         {
-          title: 'Les professionnels publient leurs places libres',
+          title: 'Le professionnel publie sa place à prix réduit',
           body: 'Lorsqu’une chambre se libère après une annulation ou qu’un départ compte encore des sièges vides, l’entreprise publie son tarif réduit ici.',
         },
         {
@@ -788,8 +788,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Le prix barré correspond toujours au tarif normal du prestataire. Le nombre de places restantes n’apparaît que lorsqu’il provient du calendrier.',
         },
         {
-          title: 'Réservation directe, sans forfait',
-          body: 'Vous réservez les chambres directement auprès de l’hébergement et les sorties dans la fenêtre de réservation. Vols non inclus.',
+          title: 'Vous savez qui vend avant de réserver',
+          body: 'Une chambre à prix réduit se réserve auprès de l’hébergement et une excursion à prix réduit dans la fenêtre de réservation. Les départs au prix normal se réservent sur GetYourGuide. Les vols ne sont pas inclus.',
         },
       ],
     },
@@ -933,10 +933,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Cómo funcionan las plazas de última hora',
-      lead: 'El negocio publica la plaza libre y usted la reserva directamente con él.',
+      lead: 'Los propios negocios publican sus plazas con descuento. Las salidas libres se consultan en los calendarios de reserva de los organizadores.',
       steps: [
         {
-          title: 'Los negocios publican sus huecos libres',
+          title: 'El negocio publica su plaza con descuento',
           body: 'Cuando se cancela una noche o quedan plazas sin ocupar en una excursión, el proveedor la publica aquí con descuento.',
         },
         {
@@ -944,8 +944,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'El precio tachado es siempre la tarifa habitual del negocio. El número de plazas restantes solo aparece si procede del calendario.',
         },
         {
-          title: 'Reserva directa sin paquetes',
-          body: 'El alojamiento se reserva directamente con el hotel o cabaña y las excursiones en la ventana de reserva. Los vuelos no están incluidos.',
+          title: 'Antes de reservar ve quién vende',
+          body: 'La habitación con descuento se reserva con el alojamiento y la excursión con descuento, en la ventana de reserva. Las salidas al precio normal se reservan en GetYourGuide. Los vuelos no están incluidos.',
         },
       ],
     },
@@ -1089,10 +1089,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Come funzionano i posti last minute',
-      lead: 'L’operatore pubblica il posto libero e Lei lo prenota direttamente da lui.',
+      lead: 'Gli operatori pubblicano da soli i posti a prezzo ridotto. Le partenze libere vengono lette dai calendari di prenotazione degli organizzatori.',
       steps: [
         {
-          title: 'Gli operatori pubblicano i posti liberi',
+          title: 'L’operatore pubblica il posto a prezzo ridotto',
           body: 'Quando una camera si libera per una disdetta o un’escursione ha ancora posti, la struttura la inserisce qui a prezzo ridotto.',
         },
         {
@@ -1100,8 +1100,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Il prezzo barrato è sempre la tariffa normale dell’operatore. I posti rimasti compaiono solo se provengono dal calendario.',
         },
         {
-          title: 'Prenotazione diretta, nessun pacchetto',
-          body: 'Le camere si prenotano direttamente presso la struttura e i tour nella finestra dedicata. I voli non sono inclusi.',
+          title: 'Prima di prenotare vede chi vende',
+          body: 'La camera a prezzo ridotto si prenota con la struttura e l’escursione a prezzo ridotto nella finestra di prenotazione. Le partenze a prezzo normale si prenotano su GetYourGuide. I voli non sono inclusi.',
         },
       ],
     },
@@ -1245,10 +1245,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Zo werken lastminute-plekken',
-      lead: 'De aanbieder plaatst de vrije plek zelf en u boekt die rechtstreeks bij hem.',
+      lead: 'Aanbieders plaatsen plekken met korting zelf. De vrije excursies worden gelezen uit de boekingskalenders van de organisatoren.',
       steps: [
         {
-          title: 'Aanbieders plaatsen vrije plekken zelf',
+          title: 'De aanbieder plaatst de plek met korting',
           body: 'Komt er een kamer vrij door een annulering of blijven er plaatsen over op een tocht, dan zet de aanbieder die hier met korting neer.',
         },
         {
@@ -1256,8 +1256,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'De doorgestreepte prijs is altijd het eigen normale tarief van de aanbieder. Resterende plaatsen verschijnen alleen wanneer het aantal uit de boekingskalender komt.',
         },
         {
-          title: 'Direct boeken zonder pakketreizen',
-          body: 'Kamers boekt u rechtstreeks bij de accommodatie en excursies in het boekingsvenster. Vluchten zijn niet inbegrepen.',
+          title: 'U ziet voor het boeken wie verkoopt',
+          body: 'Een kamer met korting boekt u bij de accommodatie en een excursie met korting in het boekingsvenster. Excursies voor de normale prijs boekt u bij GetYourGuide. Vluchten zijn niet inbegrepen.',
         },
       ],
     },
@@ -1401,10 +1401,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Como funcionam as vagas de última hora',
-      lead: 'O operador publica a vaga livre e você reserva diretamente com ele.',
+      lead: 'As próprias empresas publicam as vagas com desconto. As saídas livres são consultadas nos calendários de reserva dos operadores.',
       steps: [
         {
-          title: 'Empresas anunciam vagas livres diretamente',
+          title: 'A empresa publica a vaga com desconto',
           body: 'Quando um quarto libera por cancelamento ou um passeio tem assentos vagos, o operador publica aqui com desconto.',
         },
         {
@@ -1412,8 +1412,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'O preço riscado é sempre a tarifa normal da empresa. Vagas restantes só aparecem quando vêm direto do calendário.',
         },
         {
-          title: 'Reserva direta sem pacotes',
-          body: 'Quartos são reservados direto com o hotel ou cabana e passeios na janela de reserva. Voos não fazem parte das ofertas.',
+          title: 'Antes de reservar, você vê quem vende',
+          body: 'O quarto com desconto é reservado com a hospedagem e o passeio com desconto, na janela de reserva. As saídas pelo preço normal são reservadas na GetYourGuide. Voos não estão incluídos.',
         },
       ],
     },
@@ -1557,10 +1557,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: '直前割引の仕組み',
-      lead: '事業者が空き枠を自分で掲載し、あなたは直接その事業者に予約します。',
+      lead: '割引枠は事業者が自分で掲載します。ツアーの空き状況は、ツアー会社の予約カレンダーから取得しています。',
       steps: [
         {
-          title: '現地事業者が直接掲載',
+          title: '事業者が割引枠を掲載',
           body: 'キャンセルで空いた客室や出発前に残ったツアー枠を、事業者が割引価格で直接掲載します。',
         },
         {
@@ -1568,8 +1568,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '取り消し線の価格は事業者の通常料金のみを表示します。残席数はカレンダー連動時のみ表示し、期限切れは自動で削除されます。',
         },
         {
-          title: 'パッケージなしの直接予約',
-          body: '宿泊は施設へ直接、ツアーは予約画面で手続きします。航空券は含まれません。',
+          title: '予約前に販売元がわかります',
+          body: '割引の客室は宿泊施設で、割引のツアーは予約画面で予約します。通常料金のツアーはGetYourGuideで予約します。航空券は含まれません。',
         },
       ],
     },
@@ -1713,10 +1713,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: '막판 특가 이용 방법',
-      lead: '업체가 빈 자리를 직접 올리고, 고객은 그 업체에 바로 예약합니다.',
+      lead: '할인 자리는 업체가 직접 올립니다. 투어의 남은 자리는 투어 업체의 예약 캘린더에서 가져옵니다.',
       steps: [
         {
-          title: '업체가 빈 자리를 직접 등록',
+          title: '업체가 할인 자리를 올립니다',
           body: '취소로 빈 객실이 생기거나 투어에 남은 자리가 있으면 업체가 할인가로 이곳에 바로 올립니다.',
         },
         {
@@ -1724,8 +1724,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '취소선 가격은 업체의 실제 정상가만 표시합니다. 남은 자리 수는 캘린더와 연동된 경우에만 보여주며 기한이 지나면 자동으로 사라집니다.',
         },
         {
-          title: '패키지 없는 직접 예약',
-          body: '숙소는 숙소에 직접, 투어는 예약 창에서 예약합니다. 항공권은 포함되지 않습니다.',
+          title: '예약 전에 판매처를 확인할 수 있습니다',
+          body: '할인 객실은 숙소에서, 할인 투어는 예약 창에서 예약합니다. 정상가 투어는 GetYourGuide에서 예약합니다. 항공권은 포함되지 않습니다.',
         },
       ],
     },
@@ -1869,10 +1869,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: '尾单特价如何运作',
-      lead: '商家自行发布空位，您直接向商家预订。',
+      lead: '优惠名额由商家自行发布。活动余位读取自活动商家的预订日历。',
       steps: [
         {
-          title: '商家直接发布空房与余位',
+          title: '商家发布优惠名额',
           body: '当房间因取消而空出或活动出发前仍有空位时，商家会以折扣价直接发布在这里。',
         },
         {
@@ -1880,8 +1880,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '划线价始终是商家的正常价格。剩余名额仅在来自预订日历时才显示，过期后自动移除。',
         },
         {
-          title: '直接预订，不含打包套餐',
-          body: '住宿直接向酒店或木屋预订，活动在预订窗口完成。不含机票。',
+          title: '预订前即可看到由谁销售',
+          body: '优惠客房向住宿方预订，优惠活动在预订窗口预订。正常价格的活动在GetYourGuide预订。不含机票。',
         },
       ],
     },

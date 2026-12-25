@@ -2,7 +2,8 @@ import { useLang } from '../i18n/useLang';
 import { DEALS_UI } from '../locales/dealsUi';
 import { departuresCopy } from '../locales/departures';
 import { DEPARTURE_PHOTOS } from '../data/departurePhotos';
-import { ORGANISERS, shownPrice, type DepartureCard as Card } from '../lib/departures';
+import { ORGANISERS, type DepartureCard as Card } from '../lib/departures';
+import { naytettavaHinta } from '../shared/tanaan/gygHinnat';
 import { gygDeepLink } from '../lib/gyg';
 import { formatDuration, formatEur, formatStart } from '../lib/lastMinute';
 import type { Lang } from '../i18n/useLang';
@@ -20,7 +21,7 @@ export default function DepartureCard({ card, index, now }: { card: Card; index:
   const sep = lang === 'ja' || lang === 'zh-CN' ? '、' : ', ';
   const when = (ms: number) => formatStart(new Date(ms).toISOString(), lang);
   const [next] = card.others;
-  const price = shownPrice(lahto, now);
+  const price = naytettavaHinta(lahto, now);
 
   return (
     <li className="ld-kortti" data-departure-card={retki.id}>
@@ -59,7 +60,7 @@ export default function DepartureCard({ card, index, now }: { card: Card; index:
             {price !== null ? (
               <>
                 <span className="ld-hinta-nyt">{eur(price, lang)}</span>
-                <span className="ld-hinta-yksikko">{t.adult}</span>
+                <span className="ld-hinta-yksikko">{card.day === 0 ? `${t.orLess}${sep}` : ''}{t.adult}</span>
               </>
             ) : (
               <p className="ld-hinta-ikkuna">{t.priceAtBooking}</p>
@@ -68,7 +69,7 @@ export default function DepartureCard({ card, index, now }: { card: Card; index:
           {retki.vahintaan && <p className="ld-muut-hintahuomio">{t.minGroup.replace('{n}', String(retki.vahintaan))}</p>}
           <a
             className="ld-varaa-nappi"
-            href={gygDeepLink(`-t${retki.id}`, `laplanddeals_open_t${retki.id}`, lang)}
+            href={gygDeepLink(`-t${retki.id}`, `laplanddeals_open_t${retki.id}`, lang) + `&date_from=${lahto.pv}&date_to=${lahto.pv}`}
             target="_blank"
             rel="sponsored nofollow noopener"
             aria-label={t.bookLabel.replace('{name}', name)}

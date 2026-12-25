@@ -151,11 +151,12 @@ const KUVAT = [
     const kaikki = await kortit(page);
     vaadi(nappi.includes(`(${kaikki.length})`), `napin luku "${nappi}" ei ole ${kaikki.length}`);
     vaadi(new Set(kaikki.map((k) => k.kuva)).size === kaikki.length, 'sama kuva kahdessa lähtökortissa');
+    const paiva = (h) => new URL(h).searchParams.get('date_from');
     for (const k of kaikki) {
       const omat = api.lahdot.filter((l) => l.id === k.id);
       const osuu = omat.some((l) => (k.teksti.includes('Hinta näkyy varaussivulla') || k.teksti.includes(`${l.aikuinen} €`)) && k.teksti.includes(l.klo.replace(':', '.')) && (l.paikkoja === null ? k.teksti.includes('Tilaa on') : k.teksti.includes(`${l.paikkoja} paikka`)));
       vaadi(osuu, `kortti ${k.id} ei vastaa rajapintaa: ${k.teksti.replace(/\n/g, ' | ')}`);
-      vaadi(k.href === `https://go.laplandvibes.com/go/activities/fi-fi/-t${k.id}/?sid=laplanddeals_open_t${k.id}`, `linkki ${k.href}`);
+      vaadi(k.href === `https://go.laplandvibes.com/go/activities/fi-fi/-t${k.id}/?sid=laplanddeals_open_t${k.id}&date_from=${paiva(k.href)}&date_to=${paiva(k.href)}` && omat.some((l) => l.pv === paiva(k.href)), `linkki ${k.href}`);
       vaadi(!k.ale, `alennusmerkki lähtökortissa ${k.id}`);
     }
     vaadi((await page.locator('[data-offer-card]').count()) === 0, 'koetarjous näkyy ilman ?demo=1');

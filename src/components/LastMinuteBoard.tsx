@@ -9,6 +9,7 @@ import { OsionOtsikko, taustat } from './evOsat';
 import DepartureCard from './DepartureCard';
 import StayCards from './StayCards';
 import type { DeparturesState } from '../lib/useDepartures';
+import { GYG_TARKISTETTU, naytettavaHinta } from '../shared/tanaan/gygHinnat';
 import { alternativeLinks } from '../lib/alternatives';
 import {
   discountPercent,
@@ -102,6 +103,7 @@ export default function LastMinuteBoard({
   const loading = offersLoading || (wantsTours && departures?.status === 'loading');
   const nearest = departures?.nearest ?? null;
   const nearestWhen = nearest ? formatStart(new Date(nearest.start).toISOString(), lang) : '';
+  const priceDay = new Intl.DateTimeFormat(INTL_LOCALE[lang], { day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${GYG_TARKISTETTU}T12:00:00Z`));
   const readAt = departures?.readAt
     ? new Intl.DateTimeFormat(INTL_LOCALE[lang], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Helsinki' }).format(new Date(departures.readAt))
     : null;
@@ -238,7 +240,7 @@ export default function LastMinuteBoard({
                   )}
 
                   {filtered.length > 0 && <p className="ld-lista-huomautus">{ui.board.note}</p>}
-                  {cards.length > 0 && readAt && <p className="ld-lista-huomautus" data-read-at={departures?.readAt}>{t.readNote.replace('{t}', readAt)}</p>}
+                  {cards.length > 0 && readAt && <p className="ld-lista-huomautus" data-read-at={departures?.readAt}>{cards.some((c) => naytettavaHinta(c.lahto, now) !== null) && `${t.priceNote.replace('{d}', priceDay)} `}{t.readNote.replace('{t}', readAt)}</p>}
                 </>
               )}
 

@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/useLang';
+import { DEPARTURES_KIELET } from './departuresKielet.ts';
 
 /** Vapaat lähdöt ja majoitus paikkakunnittain (Hero 25.12.2026). `{…}` täytetään koodissa. */
 export interface DeparturesCopy {
@@ -16,6 +17,10 @@ export interface DeparturesCopy {
   others: string;
   othersValue: (next: string, more: number) => string;
   adult: string;
+  /** Hinnan perään, kun lähtö on tänään: varaussivulla voi olla saman päivän alennus. */
+  orLess: string;
+  /** {d} on hintojen tarkistuspäivä. */
+  priceNote: string;
   /** Kun hinta ei ole varmasti sama varaussivulla. */
   priceAtBooking: string;
   minGroup: string;
@@ -43,16 +48,18 @@ export interface DeparturesCopy {
 }
 
 const fi: DeparturesCopy = {
-  heroLead: 'Retket, joihin mahtuu vielä tänään ja lähipäivinä, sekä hotellien ja järjestäjien alennetut paikat.',
+  heroLead: 'Retket, joihin mahtuu vielä tänään ja lähipäivinä. Saman päivän lähtö voi olla varaussivulla halvempi.',
   leadNoOffers: 'Retkien vapaat lähdöt seitsemän päivän ajalta. Alennetut paikat tulevat listan alkuun heti, kun yrittäjät ilmoittavat niitä.',
   leadWithOffers: 'Listan alussa ovat alennetut paikat ja niiden perässä retkien vapaat lähdöt normaalihintaan.',
   leadRooms: 'Alennetut huoneet tulevat tähän heti, kun majoittajat ilmoittavat niitä. Muut vapaat huoneet löydät varaussivulta paikkakunnan mukaan.',
-  count: (n, d) => `${n === 1 ? '1 vaihtoehto' : `${n} vaihtoehtoa`}${d > 0 ? `, joista ${d} alennettu${d === 1 ? '' : 'a'}` : ''}`,
+  count: (n, d) => n === 1 && d === 1 ? '1 vaihtoehto, alennettu' : `${n === 1 ? '1 vaihtoehto' : `${n} vaihtoehtoa`}${d > 0 ? `, joista ${d} alennettu${d === 1 ? '' : 'a'}` : ''}`,
   seats: (n) => (n === 1 ? '1 paikka vapaana' : `${n} paikkaa vapaana`),
   seatsOpen: 'Tilaa on',
   others: 'Muut lähdöt',
   othersValue: (next, more) => (more > 0 ? `${next} ja\u00a0${more}\u00a0muuta` : next),
   adult: 'aikuinen',
+  orLess: 'tai alle',
+  priceNote: 'Hinta on normaalihinta, jonka tarkistimme varaussivulta {d}',
   priceAtBooking: 'Hinta näkyy varaussivulla',
   minGroup: 'Varaus vähintään {n} hengelle',
   book: 'Varaa paikka',
@@ -84,16 +91,18 @@ const fi: DeparturesCopy = {
 };
 
 const en: DeparturesCopy = {
-  heroLead: 'Tours with places left today and in the next few days, plus reduced rooms and tour places from hotels and operators.',
+  heroLead: 'Tours with places left today and in the next few days. A same-day departure can be cheaper on the booking page.',
   leadNoOffers: 'Tour departures with free places over the next seven days. Reduced places go to the top of the list as soon as operators post them.',
   leadWithOffers: 'Reduced places come first, followed by tour departures with free places at the normal price.',
   leadRooms: 'Reduced rooms appear here as soon as hosts post them. You can find other free rooms on the booking page by place.',
-  count: (n, d) => `${n === 1 ? '1 option' : `${n} options`}${d > 0 ? `, ${d} at a reduced price` : ''}`,
+  count: (n, d) => n === 1 && d === 1 ? '1 option at a reduced price' : `${n === 1 ? '1 option' : `${n} options`}${d > 0 ? `, ${d} at a reduced price` : ''}`,
   seats: (n) => (n === 1 ? '1 place left' : `${n} places left`),
   seatsOpen: 'Places available',
   others: 'Other times',
   othersValue: (next, more) => (more > 0 ? `${next} and\u00a0${more}\u00a0more` : next),
   adult: 'adult',
+  orLess: 'or less',
+  priceNote: 'The price is the normal price, checked on the booking page on {d}.',
   priceAtBooking: 'Price is shown on the booking page',
   minGroup: 'Minimum booking {n} people',
   book: 'Book a place',
@@ -124,6 +133,21 @@ const en: DeparturesCopy = {
   },
 };
 
-/** Muut kymmenen kieltä tulevat Kielilokalisoijalta ennen julkaisua. Siihen asti esikatselu näyttää ne englanniksi. */
-export const DEPARTURES: Partial<Record<Lang, DeparturesCopy>> & { fi: DeparturesCopy; en: DeparturesCopy } = { fi, en };
-export const departuresCopy = (lang: Lang): DeparturesCopy => DEPARTURES[lang] ?? DEPARTURES.en;
+type Kieli = keyof typeof DEPARTURES_KIELET;
+const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
+/** Käännöstiedoston lauseet samaan muotoon kuin suomi ja englanti. Uudet lauseet, joita ei ole vielä käännetty, tulevat englannista. */
+function kielesta(l: Kieli): DeparturesCopy {
+  const { count_1, count_n, count_n_disc_1, count_n_disc_d, count_1_disc_1, seats_1, seats_n, othersValue, more, ...k } = DEPARTURES_KIELET[l];
+  return {
+    ...en, ...k, names: { ...en.names, ...k.names },
+    count: (n, d) => (n === 1 ? (d === 1 ? count_1_disc_1 : count_1) : d === 0 ? fill(count_n, { n }) : d === 1 ? fill(count_n_disc_1, { n }) : fill(count_n_disc_d, { n, d })),
+    seats: (n) => (n === 1 ? seats_1 : fill(seats_n, { n })),
+    othersValue: (next, m) => (m > 0 ? fill(othersValue, { next, more: m }) : next),
+    more: (n) => fill(more, { n }),
+  };
+}
+
+export const DEPARTURES = {
+  fi, en, ...(Object.fromEntries((Object.keys(DEPARTURES_KIELET) as Kieli[]).map((l) => [l, kielesta(l)])) as Record<Kieli, DeparturesCopy>),
+} satisfies Record<Lang, DeparturesCopy>;
+export const departuresCopy = (lang: Lang): DeparturesCopy => DEPARTURES[lang];

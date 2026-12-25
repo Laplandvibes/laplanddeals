@@ -556,6 +556,14 @@ body { background: var(--ev-lumi); color: var(--ev-teksti); }
   border-radius: 20px;
   background: linear-gradient(180deg, #D5E4F5 0 42%, #fff 42%);
 }
+/* Vierekkäisten korttien otsikko, järjestäjä, tiedot ja hinta alkavat samalta korkeudelta (Hero 25.12.2026) */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 768px) {
+    .ld-korttirivi:not(.ld-majoitus, [data-count="1"]) > .ld-kortti { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+    .ld-korttirivi:not(.ld-majoitus, [data-count="1"]) > .ld-kortti > .ld-kortti-runko { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
+    .ld-korttirivi:not(.ld-majoitus, [data-count="1"]) .ld-kortti-pohja { align-self: end; }
+  }
+}
 /* Puhelimella majoituskortti on matala rivi: kuva vasemmalla */
 @media (max-width: 767px) {
   .ld-majoitus { gap: 12px; }
