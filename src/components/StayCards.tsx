@@ -14,7 +14,7 @@ export default function StayCards({ filter, now }: { filter: OfferFilter; now: n
     <div className="ld-muut-paikat" data-stays>
       <h3 className="ld-muut-paikat-otsikko">{t.staysTitle}</h3>
       {filter.when !== 'all' && <p className="ld-muut-johdanto">{t.staysLead}</p>}
-      <ul className="ld-korttirivi" data-count={places.length}>
+      <ul className="ld-korttirivi ld-majoitus" data-count={places.length}>
         {places.map((p) => (
           <li key={p.name} className="ld-kortti" data-stay-card={p.name}>
             {p.photo && (

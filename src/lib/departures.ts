@@ -24,6 +24,18 @@ export const ORGANISERS: Record<string, string> = {
   '673126': 'Kairankutsu', '1134130': 'Ruka Adventures',
 };
 
+/**
+ * Aikuisen hinta GetYourGuidessa, katsottu `GYG_CHECKED`. Varausnappi vie sinne, ja osalla retkistä hinta on siellä eri kuin järjestäjän
+ * omassa kalenterissa (esimerkiksi jääkarting 95 ja 115 euroa, huskysafari päivästä riippuen 189 tai 209). Kortissa on hinta vain,
+ * kun luvut ovat samat ja tarkistus on enintään viikon vanha. Retki, jota ei ole täällä, sanoo että hinta näkyy varaussivulla.
+ */
+export const GYG_CHECKED = '2026-12-25';
+export const GYG_ADULT: Record<string, number> = {
+  '300556': 87, '195392': 89, '349531': 145, '672280': 119, '97047': 89, '96006': 259, '486232': 119, '509765': 255,
+};
+export const shownPrice = (l: Lahto, now: number): number | null =>
+  GYG_ADULT[l.id] === l.aikuinen && now - Date.parse(GYG_CHECKED) < 8 * 86_400_000 ? l.aikuinen : null;
+
 export interface Departure {
   retki: TanaanRetki;
   lahto: Lahto;

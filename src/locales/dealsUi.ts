@@ -153,10 +153,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Näin viime hetken paikat toimivat',
-      lead: 'Yrittäjä ilmoittaa vapaan paikan itse, ja sinä varaat sen suoraan häneltä.',
+      lead: 'Yrittäjä ilmoittaa alennetun paikan itse. Retkien vapaat lähdöt luetaan järjestäjien varauskalentereista.',
       steps: [
         {
-          title: 'Yrittäjä ilmoittaa vapaan paikan',
+          title: 'Yrittäjä ilmoittaa alennetun paikan',
           body: 'Kun hotellihuone vapautuu peruutuksen takia tai retkelle jää muutama tyhjä paikka, yrittäjä julkaisee sen tänne omalla alennetulla hinnallaan.',
         },
         {
@@ -164,8 +164,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Yliviivattu hinta on aina yrittäjän oma normaalihinta. Jäljellä oleva paikkamäärä näytetään vain, kun luku tulee suoraan varauskalenterista, ja päättynyt tarjous poistuu itsestään.',
         },
         {
-          title: 'Suora varaus ilman paketteja',
-          body: 'Huoneet ja mökit varataan suoraan majoituspaikasta ja retket omassa varausikkunassa. Lennot eivät kuulu tarjouksiin, emmekä myy matkapaketteja.',
+          title: 'Näet ennen varausta, kuka myy',
+          body: 'Alennetun huoneen varaat majoituspaikasta ja alennetun retken varausikkunassa. Normaalihintaisen lähdön varaat GetYourGuidessa. Lennot eivät kuulu tarjouksiin.',
         },
       ],
     },
@@ -309,10 +309,10 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'How last-minute places work',
-      lead: 'The operator posts the free place themselves, and you book it directly with them.',
+      lead: 'Operators post reduced places themselves. Free tour departures are read from the operators’ booking calendars.',
       steps: [
         {
-          title: 'Operators post open places directly',
+          title: 'Operators post reduced places',
           body: 'When a hotel room opens after a cancellation or a safari leaves with empty seats, the company posts it here at its own reduced price.',
         },
         {
@@ -320,8 +320,8 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'The struck-through price is always the company’s real normal price. Remaining seats appear only when read from the booking calendar, and expired offers vanish automatically.',
         },
         {
-          title: 'Direct booking, no packages',
-          body: 'You book rooms directly with the hotel or cabin owner and tours in the booking window. Flights are not included and we do not bundle packages.',
+          title: 'You see who sells before you book',
+          body: 'You book a reduced room with the hotel or cabin owner and a reduced tour in the booking window. Departures at the normal price are booked on GetYourGuide. Flights are not included.',
         },
       ],
     },

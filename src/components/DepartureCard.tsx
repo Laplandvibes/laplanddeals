@@ -2,7 +2,7 @@ import { useLang } from '../i18n/useLang';
 import { DEALS_UI } from '../locales/dealsUi';
 import { departuresCopy } from '../locales/departures';
 import { DEPARTURE_PHOTOS } from '../data/departurePhotos';
-import { ORGANISERS, type DepartureCard as Card } from '../lib/departures';
+import { ORGANISERS, shownPrice, type DepartureCard as Card } from '../lib/departures';
 import { gygDeepLink } from '../lib/gyg';
 import { formatDuration, formatEur, formatStart } from '../lib/lastMinute';
 import type { Lang } from '../i18n/useLang';
@@ -10,7 +10,7 @@ import type { Lang } from '../i18n/useLang';
 const eur = (n: number, lang: Lang) => formatEur(Math.round(n * 100), lang);
 
 /** Vapaa lähtö järjestäjän kalenterista. Sama kortti kuin tarjouksella, mutta ilman alennusta, koska hinta on järjestäjän normaalihinta. */
-export default function DepartureCard({ card, index }: { card: Card; index: number }) {
+export default function DepartureCard({ card, index, now }: { card: Card; index: number; now: number }) {
   const lang = useLang();
   const ui = DEALS_UI[lang];
   const t = departuresCopy(lang);
@@ -20,6 +20,7 @@ export default function DepartureCard({ card, index }: { card: Card; index: numb
   const sep = lang === 'ja' || lang === 'zh-CN' ? '、' : ', ';
   const when = (ms: number) => formatStart(new Date(ms).toISOString(), lang);
   const [next] = card.others;
+  const price = shownPrice(lahto, now);
 
   return (
     <li className="ld-kortti" data-departure-card={retki.id}>
@@ -55,11 +56,14 @@ export default function DepartureCard({ card, index }: { card: Card; index: numb
 
         <div className="ld-kortti-pohja">
           <div className="ld-hintarivi">
-            <span className="ld-hinta-nyt">{eur(lahto.aikuinen, lang)}</span>
-            <span className="ld-hinta-yksikko">
-              {t.adult}
-              {lahto.lapsi !== null && `${sep}${t.child.replace('{p}', eur(lahto.lapsi, lang))}`}
-            </span>
+            {price !== null ? (
+              <>
+                <span className="ld-hinta-nyt">{eur(price, lang)}</span>
+                <span className="ld-hinta-yksikko">{t.adult}</span>
+              </>
+            ) : (
+              <p className="ld-hinta-ikkuna">{t.priceAtBooking}</p>
+            )}
           </div>
           {retki.vahintaan && <p className="ld-muut-hintahuomio">{t.minGroup.replace('{n}', String(retki.vahintaan))}</p>}
           <a

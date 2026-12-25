@@ -522,7 +522,7 @@ body { background: var(--ev-lumi); color: var(--ev-teksti); }
 
 /* ── Tyhjä lista + sovelluksen ilmoituskortti (Hero #3 & SEO #4) ── */
 /* ── Muut varattavat paikat, kun omia tarjouksia on alle 3 (Hero 25.12.2026) ── */
-.ld-muut-paikat { margin-top: 22px; }
+.ld-muut-paikat { margin-top: 40px; }
 .ld-muut-paikat-otsikko {
   margin: 0 0 14px;
   font-family: var(--font-body);
@@ -555,6 +555,15 @@ body { background: var(--ev-lumi); color: var(--ev-teksti); }
   border: 1px solid var(--ev-reunaviiva);
   border-radius: 20px;
   background: linear-gradient(180deg, #D5E4F5 0 42%, #fff 42%);
+}
+/* Puhelimella majoituskortti on matala rivi: kuva vasemmalla */
+@media (max-width: 767px) {
+  .ld-majoitus { gap: 12px; }
+  .ld-majoitus .ld-kortti { flex-direction: row; }
+  .ld-majoitus .ld-kortti-kuva { flex: 0 0 34%; aspect-ratio: auto; }
+  .ld-majoitus .ld-kortti-runko { min-width: 0; padding: 14px; }
+  .ld-majoitus .ld-kortti-ala { margin-top: 4px; font-size: 15px; }
+  .ld-majoitus .ld-kortti-pohja { padding-top: 12px; }
 }
 /* Yksi ainoa kortti: kuva ja tiedot vierekkäin, jotta rivi ei jää tyhjäksi */
 @media (min-width: 768px) {

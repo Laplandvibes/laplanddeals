@@ -34,6 +34,8 @@ const SITE = 'laplanddeals.com';
 const SID = 'lastminute_list';
 const SURFACE = 'deals';
 const LIMIT = 9;
+/** Puhelimella kortit ovat allekkain, joten alussa niitä on vähemmän. */
+const firstLimit = () => (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches ? 5 : LIMIT);
 
 function track(event: string, data?: Record<string, unknown>) {
   try {
@@ -86,7 +88,7 @@ export default function LastMinuteBoard({
   const lang = useLang();
   const ui = DEALS_UI[lang];
   const t = departuresCopy(lang);
-  const [limit, setLimit] = useState(LIMIT);
+  const [limit, setLimit] = useState(firstLimit);
   const sectionRef = useRef<HTMLElement | null>(null);
   const viewed = useRef(false);
 
@@ -224,7 +226,7 @@ export default function LastMinuteBoard({
                         <TourDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
                       ),
                     )}
-                    {shownCards.map((card, i) => <DepartureCard key={card.retki.sama ?? card.retki.id} card={card} index={shown.length + i} />)}
+                    {shownCards.map((card, i) => <DepartureCard key={card.retki.sama ?? card.retki.id} card={card} index={shown.length + i} now={now} />)}
                   </ul>
 
                   {total > limit && (

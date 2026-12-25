@@ -107,6 +107,7 @@ const KUVAT = [
   ['home-en-1280', '/', 1280, 800], ['home-en-390', '/', 390, 844], ['home-de-1280', '/de/', 1280, 800], ['home-ja-1280', '/ja/', 1280, 800],
   ...['hotels', 'activities'].flatMap((p) => [[390, 844], [1280, 800], [1920, 1000], [2560, 1270]].map(([w, h]) => [`${p}-fi-${w}`, `/fi/${p}/`, w, h])),
   ['levi-fi-1280', '/fi/levi/', 1280, 800], ['ruka-fi-390', '/fi/ruka/', 390, 844],
+  ['levi-fi-390', '/fi/levi/', 390, 844], ['home-fi-huoneet-390', '/fi/?kind=room&when=tomorrow', 390, 844],
   ...['flights', 'cars', 'packages', 'summer'].map((p) => [`${p}-fi-1280`, `/fi/${p}/`, 1280, 800]),
 ];
 // Neljä sivua kerrallaan: sama tarkistus lyhyemmässä ajassa.
@@ -152,7 +153,7 @@ const KUVAT = [
     vaadi(new Set(kaikki.map((k) => k.kuva)).size === kaikki.length, 'sama kuva kahdessa lähtökortissa');
     for (const k of kaikki) {
       const omat = api.lahdot.filter((l) => l.id === k.id);
-      const osuu = omat.some((l) => k.teksti.includes(`${String(l.aikuinen).replace('.', ',')}`) && k.teksti.includes(l.klo.replace(':', '.')) && (l.paikkoja === null ? k.teksti.includes('Tilaa on') : k.teksti.includes(`${l.paikkoja} paikka`)));
+      const osuu = omat.some((l) => (k.teksti.includes('Hinta näkyy varaussivulla') || k.teksti.includes(`${l.aikuinen} €`)) && k.teksti.includes(l.klo.replace(':', '.')) && (l.paikkoja === null ? k.teksti.includes('Tilaa on') : k.teksti.includes(`${l.paikkoja} paikka`)));
       vaadi(osuu, `kortti ${k.id} ei vastaa rajapintaa: ${k.teksti.replace(/\n/g, ' | ')}`);
       vaadi(k.href === `https://go.laplandvibes.com/go/activities/fi-fi/-t${k.id}/?sid=laplanddeals_open_t${k.id}`, `linkki ${k.href}`);
       vaadi(!k.ale, `alennusmerkki lähtökortissa ${k.id}`);
@@ -171,6 +172,7 @@ const KUVAT = [
 
     await page.locator('header a[href="/fi/hotels/"]').first().click();
     await page.waitForURL('**/fi/hotels/**');
+    await page.waitForFunction(() => document.querySelector('[data-lastminute="room"]'), null, { timeout: 15000 });
     vaadi((await page.locator('[data-departure-card]').count()) === 0, 'retkiä hotellisivulla');
     await page.goBack();
     await page.waitForFunction(() => document.querySelector('.ld-hakunappi'));

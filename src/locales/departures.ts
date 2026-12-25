@@ -14,7 +14,8 @@ export interface DeparturesCopy {
   others: string;
   othersValue: (next: string, more: number) => string;
   adult: string;
-  child: string;
+  /** Kun hinta ei ole varmasti sama varaussivulla. */
+  priceAtBooking: string;
   minGroup: string;
   book: string;
   bookLabel: string;
@@ -49,12 +50,12 @@ const fi: DeparturesCopy = {
   others: 'Muut lähdöt',
   othersValue: (next, more) => (more > 0 ? `${next} ja ${more} muuta` : next),
   adult: 'aikuinen',
-  child: 'lapsi {p}',
+  priceAtBooking: 'Hinta näkyy varaussivulla',
   minGroup: 'Varaus vähintään {n} hengelle',
   book: 'Varaa paikka',
   bookLabel: 'Varaa paikka, {name}',
   partner: 'Varaus GetYourGuidessa, kumppanilinkki',
-  readNote: 'Retkien vapaat paikat ja hinnat on luettu järjestäjien varauskalentereista klo {t}. Ajat ovat Suomen aikaa. Varaat ja maksat GetYourGuidessa, jossa näet lopullisen hinnan, lapsen ikärajan ja peruutusehdon ennen maksua.',
+  readNote: 'Retkien vapaat paikat on luettu järjestäjien varauskalentereista klo {t}. Ajat ovat Suomen aikaa. Varaat ja maksat GetYourGuidessa. Siellä näet ennen maksua lopullisen hinnan, lapsen hinnan ja ikärajan sekä peruutusehdon.',
   more: (n) => `Näytä lisää (${n})`,
   nearestPlace: 'Seuraava vapaa lähtö valitussa paikassa on {when}.',
   nearestSoon: 'Seuraava vapaa lähtö on {when}, lähtöpaikka {place}.',
@@ -89,12 +90,12 @@ const en: DeparturesCopy = {
   others: 'Other times',
   othersValue: (next, more) => (more > 0 ? `${next} and ${more} more` : next),
   adult: 'adult',
-  child: 'child {p}',
+  priceAtBooking: 'Price is shown on the booking page',
   minGroup: 'Minimum booking {n} people',
   book: 'Book a place',
   bookLabel: 'Book a place, {name}',
   partner: 'Booked on GetYourGuide, affiliate link',
-  readNote: 'Free places and prices were read from the operators’ booking calendars at {t}. Times are Finnish time. You book and pay on GetYourGuide, which shows the final price, the child age limit and the cancellation terms before you pay.',
+  readNote: 'Free places were read from the operators’ booking calendars at {t}. Times are Finnish time. You book and pay on GetYourGuide, which shows the final price, the child price and age limit, and the cancellation terms before you pay.',
   more: (n) => `Show more (${n})`,
   nearestPlace: 'The next departure with free places here is {when}.',
   nearestSoon: 'The next departure with free places is {when}, leaving from {place}.',

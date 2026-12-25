@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { DEPARTURE_PLACES, ORGANISERS, openDepartures, selectDepartures } from '../src/lib/departures.ts';
+import { DEPARTURE_PLACES, GYG_CHECKED, ORGANISERS, openDepartures, selectDepartures, shownPrice } from '../src/lib/departures.ts';
 import { DEPARTURE_PHOTOS } from '../src/data/departurePhotos.ts';
 import { DEPARTURES } from '../src/locales/departures.ts';
 import { TANAAN_RETKET } from '../src/shared/tanaan/retket.ts';
@@ -53,6 +53,14 @@ test('tyhjällä valinnalla kerrotaan lähin päivä, ensin samasta paikasta', (
   const s = selectDepartures(v, F({ dest: 'Saariselkä' }), NYT).nearest;
   assert.deepEqual([s.scope, s.when, s.dest], ['any', 'today', 'Rovaniemi']);
   assert.equal(selectDepartures(V([]), F(), NYT).nearest, null);
+});
+
+test('hinta näkyy vain, kun se on sama varaussivulla ja tarkistus on tuore', () => {
+  const nyt = Date.parse(GYG_CHECKED + 'T12:00:00Z');
+  assert.equal(shownPrice(L('300556', T, '13:45', 87), nyt), 87);
+  assert.equal(shownPrice(L('300556', T, '13:45', 80), nyt), null, 'järjestäjä muutti hintaa');
+  assert.equal(shownPrice(L('495459', T, '15:00', 95), nyt), null, 'eri hinta varaussivulla');
+  assert.equal(shownPrice(L('300556', T, '13:45', 87), nyt + 8 * 86_400_000), null, 'vanha tarkistus');
 });
 
 test('vanhaa, täyttä tai liian pian lähtevää ei näytetä', () => {
