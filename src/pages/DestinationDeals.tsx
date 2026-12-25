@@ -25,9 +25,11 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
   const ui = DEALS_UI[lang];
   const placeName = place === 'ruka' ? 'Ruka' : 'Levi';
   const path = lang === 'en' ? `/${place}` : `/${LANG_PREFIX[lang]}/${place}`;
+  // Sama kielitietuliite kuin sivustolla (en ilman etuliitettä).
+  const lfPrefix = LANG_PREFIX[lang] ? `${LANG_PREFIX[lang]}/` : '';
   const airportUrl = place === 'ruka'
-    ? 'https://laplandflights.fi/airports/kuusamo/'
-    : 'https://laplandflights.fi/airports/kittila/';
+    ? `https://laplandflights.fi/${lfPrefix}airports/kuusamo/`
+    : `https://laplandflights.fi/${lfPrefix}airports/kittila/`;
 
   const defaultFilter: OfferFilter = { when: 'all', dest: placeName, kind: 'all' };
   const [filter, setFilter] = useState<OfferFilter>(defaultFilter);
@@ -40,11 +42,6 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
       : []),
   ];
 
-  // Sivu on noindex ja poissa sivukartasta, kunnes oikeita paikkoja on vähintään kolme (Hero 25.12.2026).
-  const realPlaces = data.offers.filter((o) => !o.demo && o.dest.trim().toLowerCase() === placeName.toLowerCase()).length
-    + departures.cards.length;
-  const noindex = data.loading || departures.status === 'loading' || realPlaces < 3;
-
   const update = (patch: Partial<OfferFilter>) => setFilter((prev) => ({ ...prev, ...patch, dest: placeName, kind: 'all' }));
   const reset = () => setFilter(defaultFilter);
 
@@ -54,7 +51,6 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
         title={c.title}
         description={c.description}
         path={path}
-        noindex={noindex}
         jsonLd={[pillarBreadcrumb(c.h1, path)]}
       />
 
@@ -70,6 +66,7 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
 
       <LastMinuteBoard
         mode="all"
+        startTone="lumi"
         showInlineFilter
         fixedDestination={placeName}
         boardCopy={{ title: c.boardTitle, lead: c.boardLead, emptyTitle: c.emptyTitle, emptyLead: c.emptyLead }}

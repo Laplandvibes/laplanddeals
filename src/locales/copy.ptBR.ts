@@ -224,7 +224,7 @@ const ptBR: SectionCopy = {
       '32 dias em que o sol não se põe na Lapônia finlandesa (6 jun – 7 jul). Cabanas com sol da meia-noite, caminhadas em Pallas-Yllästunturi e estadias no lago.',
     offersTitle: 'Ofertas de verão, preços reais dos parceiros',
     offersFallback: 'As ofertas de verão estão sendo selecionadas, volte em breve.',
-    reasonsTitle: 'Três motivos honestos pelos quais o verão é mais barato',
+    reasonsTitle: 'Três motivos pelos quais o verão é mais barato',
     reasons: [
       {
         title: 'A demanda cai em maio',

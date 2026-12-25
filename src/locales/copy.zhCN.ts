@@ -224,7 +224,7 @@ const zhCN: SectionCopy = {
       '芬兰拉普兰32天太阳不落（6月6日 – 7月7日）。午夜阳光下的小屋优惠、帕拉斯-于拉斯通图里国家公园徒步、湖边夏季住宿，价格仅为冬季的几分之一。',
     offersTitle: '夏季优惠，合作伙伴的实时价格',
     offersFallback: '夏季优惠正在精选中、请稍后再来。',
-    reasonsTitle: '夏季更便宜的三个真实原因',
+    reasonsTitle: '夏季更便宜的三个原因',
     reasons: [
       {
         title: '需求在五月下降',

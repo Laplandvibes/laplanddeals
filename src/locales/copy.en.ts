@@ -224,7 +224,7 @@ const en: SectionCopy = {
       '32 days the sun never sets in Finnish Lapland (Jun 6 – Jul 7). Lakeside cabins at a fraction of winter rates and hiking in Pallas-Yllästunturi.',
     offersTitle: 'Summer offers, live partner prices',
     offersFallback: 'Summer offers being curated, check back soon.',
-    reasonsTitle: 'Three honest reasons summer is cheaper',
+    reasonsTitle: 'Three reasons summer is cheaper',
     reasons: [
       {
         title: 'Demand drops in May',

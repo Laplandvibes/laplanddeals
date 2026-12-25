@@ -5,6 +5,7 @@ import PhotoCredits from '../components/PhotoCredits';
 import { OFFER_PHOTOS, creditItems } from '../data/offerPhotos';
 import PillarHeader from '../components/PillarHeader';
 import PartnerAd from '../components/PartnerAd';
+import { OsionOtsikko, taustat } from '../components/evOsat';
 import { offers, getOffers } from '../data/offers';
 import { useLang, LANG_PREFIX } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
@@ -37,31 +38,26 @@ export default function Packages() {
 
       {/* Editorial lead — the same copy block routes.json harvests as this
           route's copyKey, so reader and crawler get one text in one language. */}
-      <section className="relative pt-14 sm:pt-20">
+      <section className="ev-osio" style={taustat('lumi', 'jaa')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl tracking-wide mb-4 text-left">{c.introTitle}</h2>
-          <p className="text-sm sm:text-base leading-relaxed mb-4 opacity-80">{c.introP1}</p>
-          <p className="text-sm sm:text-base leading-relaxed opacity-80">{c.introP2}</p>
+          <OsionOtsikko otsikko={c.introTitle} />
+          <div className="ld-proosa">
+            <p>{c.introP1}</p>
+            <p>{c.introP2}</p>
+          </div>
         </div>
       </section>
 
-      <section className="relative py-16 sm:py-24">
+      <section className="ev-osio" style={taustat('jaa', 'lumi')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-8 text-left">
-            {c.curatedTitle}
-          </h2>
+          <OsionOtsikko otsikko={c.curatedTitle} />
           <OffersGrid offers={packageItems} cols="md:grid-cols-2" />
         </div>
       </section>
 
-      <section className="bg-cream-2 py-16 sm:py-20 border-y border-line">
+      <section className="ev-osio" style={taustat('lumi', 'lumi')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-2 text-left">
-            {c.pairTitle}
-          </h2>
-          <p className="text-ink-soft mb-10 max-w-2xl mx-auto w-fit lg:mx-0 lg:w-auto">
-            {c.pairLead}
-          </p>
+          <OsionOtsikko otsikko={c.pairTitle} johdanto={c.pairLead} />
           <OffersGrid offers={pairsWith} />
           <PartnerAd advertiser="lomarengas" placement="packages_pillar" className="mt-12 sm:mt-16" />
         </div>

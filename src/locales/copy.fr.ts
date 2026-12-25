@@ -224,7 +224,7 @@ const fr: SectionCopy = {
       '32 jours de soleil de minuit en Laponie finlandaise (6 juin – 7 juillet). Chalets, randonnée dans le parc Pallas-Yllästunturi et séjours au bord du lac.',
     offersTitle: 'Offres été, tarifs partenaires en direct',
     offersFallback: 'Les offres estivales sont en cours de sélection, revenez bientôt.',
-    reasonsTitle: 'Trois vraies raisons pour lesquelles l\'été coûte moins cher',
+    reasonsTitle: 'Trois raisons pour lesquelles l\'été coûte moins cher',
     reasons: [
       {
         title: 'La demande chute en mai',

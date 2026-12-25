@@ -183,8 +183,8 @@ const fi: SectionCopy = {
     introP1: 'Kaksi asiaa ratkaisee, toimiiko auto täällä, eikä kumpikaan ole merkki konepellillä: renkaat ja maavara. Lapin lentoasemilta vuokrattavat talviautot on varustettu olosuhteiden mukaan, nastoitettu siellä, missä vuokraamo niin ilmoittaa, joten ratkaiseva valinta on koko. Pieni auto riittää kaupunkien välisillä pääteillä; nelivetoisen hinta maksaa itsensä takaisin auraamattomilla sivuteillä ja mökkiteillä.',
     introP2: 'Nouto on Rovaniemellä, Kittilässä, Ivalossa ja Kuusamossa, mikä kattaa kaikki lentosivun portit, ja yhdensuuntainen vuokraus onnistuu useimpien Suomen lentoasemien välillä, jos haluat lentää sisään ja ulos eri kaupungeista. Hinnat tulevat kumppanilta livenä, joten näet tämän päivän hinnan etkä vanhaa kuvakaappausta.',
     eyebrow: 'Autovuokraus',
-    h1Italic: 'Talvivalmiit autot',
-    h1: 'kumppanin hinnat suoraan.',
+    h1Italic: 'Vuokra-autot',
+    h1: 'Lapin lentoasemilta.',
     sub:
       'Talvirenkaat, 4WD, riittävä matka revontulijahtiin. Nouto jokaiselta Lapin lentokentältä, vertaile DiscoverCarsissa.',
     seoTitle: 'Lapin autovuokraus: nastarenkaat, neliveto, kenttänouto',
@@ -224,7 +224,7 @@ const fi: SectionCopy = {
       'Aurinko ei laske Suomen Lapissa 32 vuorokauteen (6.6.–7.7.). Yöttömän yön mökkialennukset, Pallas-Yllästunturin vaellukset, järvenrantakesä edullisesti.',
     offersTitle: 'Kesätarjoukset, kumppanin senhetkiset hinnat',
     offersFallback: 'Kesätarjoukset kuratoinnissa, palaa pian.',
-    reasonsTitle: 'Kolme rehellistä syytä, miksi kesä on halvempi',
+    reasonsTitle: 'Kolme syytä, miksi kesä on halvempi',
     reasons: [
       {
         title: 'Kysyntä putoaa toukokuussa',

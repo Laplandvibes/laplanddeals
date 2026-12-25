@@ -224,7 +224,7 @@ const it: SectionCopy = {
       '32 giorni di sole di mezzanotte in Lapponia finlandese (6 giugno – 7 luglio). Baite, trekking nel parco Pallas-Yllästunturi e alloggi estivi sul lago.',
     offersTitle: 'Offerte estate, tariffe partner in tempo reale',
     offersFallback: "Stiamo selezionando le offerte estive, torni a trovarci.",
-    reasonsTitle: 'Tre veri motivi per cui l\'estate costa meno',
+    reasonsTitle: 'Tre motivi per cui l\'estate costa meno',
     reasons: [
       {
         title: 'La domanda cala a maggio',

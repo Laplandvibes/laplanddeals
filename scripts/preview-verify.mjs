@@ -21,7 +21,7 @@ async function capture(name, urlPath, width, height, opts = {}) {
     deviceScaleFactor: mobile ? 2 : 1,
     isMobile: mobile,
     hasTouch: mobile,
-    locale: 'fi-FI',
+    locale: opts.locale || (urlPath === '/' || /^\/(flights|cars|packages|summer)\/?$/.test(urlPath) ? 'en-US' : 'fi-FI'),
     timezoneId: 'Europe/Helsinki',
   });
   await ctx.addInitScript(() => {
@@ -40,7 +40,7 @@ async function capture(name, urlPath, width, height, opts = {}) {
   await page.waitForTimeout(500);
 
   if (!opts.keepCookie) {
-    await page.getByRole('button', { name: /^(Hylkää|Vain välttämättömät|Reject|Decline|Ablehnen|拒否)/ }).first().click({ timeout: 1200 }).catch(() => {});
+    await page.getByRole('button', { name: /^(Hylkää|Vain välttämättömät|Reject|Decline|Necessary only|Only necessary|Ablehnen|拒否)/ }).first().click({ timeout: 1200 }).catch(() => {});
     await page.waitForTimeout(250);
   }
 
@@ -104,11 +104,15 @@ const KUVAT = [
   ['home-fi-virhe-1280', '/fi/?kind=tour', 1280, 800, { api: VIRHE }],
   ['home-fi-levi-1280', '/fi/?dest=Levi', 1280, 800], ['home-fi-levi-390', '/fi/?dest=Levi', 390, 844],
   ['home-fi-koe-390', '/fi/?demo=1', 390, 844], ['home-fi-koe-1280', '/fi/?demo=1', 1280, 800],
+  ['home-fi-koe-1920', '/fi/?demo=1', 1920, 1000], ['home-fi-koe-2560', '/fi/?demo=1', 2560, 1270],
   ['home-en-1280', '/', 1280, 800], ['home-en-390', '/', 390, 844], ['home-de-1280', '/de/', 1280, 800], ['home-ja-1280', '/ja/', 1280, 800],
   ...['hotels', 'activities'].flatMap((p) => [[390, 844], [1280, 800], [1920, 1000], [2560, 1270]].map(([w, h]) => [`${p}-fi-${w}`, `/fi/${p}/`, w, h])),
   ['levi-fi-1280', '/fi/levi/', 1280, 800], ['ruka-fi-390', '/fi/ruka/', 390, 844],
   ['levi-fi-390', '/fi/levi/', 390, 844], ['home-fi-huoneet-390', '/fi/?kind=room&when=tomorrow', 390, 844],
-  ...['flights', 'cars', 'packages', 'summer'].map((p) => [`${p}-fi-1280`, `/fi/${p}/`, 1280, 800]),
+  ...['flights', 'cars', 'packages', 'summer'].flatMap((p) => [
+    ...[390, 1280, 1920, 2560].map((w) => [`${p}-fi-${w}`, `/fi/${p}/`, w, w === 390 ? 844 : w === 1280 ? 800 : w === 1920 ? 1000 : 1270]),
+    [`${p}-en-1280`, `/${p}/`, 1280, 800, { locale: 'en-US' }],
+  ]),
 ];
 // Neljä sivua kerrallaan: sama tarkistus lyhyemmässä ajassa.
 {
@@ -248,6 +252,23 @@ const KUVAT = [
   report.slow4g = slow;
   if (slow.rawVisibleMs !== null && slow.rawVisibleMs > 1000) report.failures.push(`slow 4G raw text visible ${slow.rawVisibleMs} ms`);
   await ctx.close();
+}
+
+// 4. Palvelimen noindex ja sivukartta: kolme sivua ovat noindex-otsakkeella ja poissa sivukartasta vain, kun paikkoja on alle kolme.
+{
+  const sm = await fetch(`${BASE}/sitemap.xml`).then((r) => r.text());
+  for (const p of ['/hotels/', '/ruka/', '/levi/']) {
+    const r = await fetch(`${BASE}${p}`, { headers: { 'user-agent': 'laplanddeals-preview-verify' } });
+    const header = r.headers.get('x-robots-tag') || '';
+    const lvNoindex = r.headers.get('x-lv-noindex') === '1';
+    const html = await r.text();
+    const meta = /<meta[^>]*name=["']robots["'][^>]*>/i.exec(html)?.[0] || '';
+    const inSitemap = sm.includes(`<loc>https://laplanddeals.com${p}</loc>`);
+    if (/name=["']robots["'][^>]*noindex/i.test(meta)) report.failures.push(`${p}: kiinteä noindex staattisessa HTML:ssä`);
+    if (lvNoindex && !/noindex, follow/i.test(header)) report.failures.push(`${p}: X-Robots-Tag noindex puuttuu (${header || 'tyhjä'})`);
+    if (lvNoindex === inSitemap) report.failures.push(`${p}: noindex ja sivukartta ovat ristiriidassa (noindex=${lvNoindex}, sitemap=${inSitemap})`);
+    report.checks.push({ robots: p, header, meta, lvNoindex, inSitemap });
+  }
 }
 
 await browser.close();

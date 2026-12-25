@@ -224,7 +224,7 @@ const de: SectionCopy = {
       '32 Tage geht die Sonne nicht unter in Finnisch-Lappland (6.6.–7.7.). Hütten unter Mitternachtssonne, Wandern im Pallas-Yllästunturi, Sommer am See.',
     offersTitle: 'Sommerangebote, Live-Partnerpreise',
     offersFallback: 'Sommerangebote werden kuratiert, schauen Sie bald wieder vorbei.',
-    reasonsTitle: 'Drei ehrliche Gründe, warum der Sommer günstiger ist',
+    reasonsTitle: 'Drei Gründe, warum der Sommer günstiger ist',
     reasons: [
       {
         title: 'Die Nachfrage fällt im Mai',

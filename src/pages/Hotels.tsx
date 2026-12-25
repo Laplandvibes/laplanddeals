@@ -24,9 +24,6 @@ export default function Hotels() {
 
   const { filter, updateFilter, resetFilter } = useDealsFilter('hotels', 'room');
   const data = useLastMinuteData('room');
-  // Sivu on noindex ja poissa sivukartasta, kunnes oikeita paikkoja on vähintään kolme (Hero 25.12.2026).
-  const realPlaces = data.offers.filter((o) => !o.demo).length;
-  const noindex = data.loading || realPlaces < 3;
 
   const credits = [
     { key: 'igloo-saariselka', label: OFFER_PHOTOS['igloo-saariselka'].place },
@@ -45,7 +42,6 @@ export default function Hotels() {
         title={seo.title}
         description={seo.description}
         path={path}
-        noindex={noindex}
         jsonLd={[pillarBreadcrumb(seo.h1, path)]}
       />
 

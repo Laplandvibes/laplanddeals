@@ -7,6 +7,7 @@ import PillarHeader from '../components/PillarHeader';
 import { offers } from '../data/offers';
 import AffiliateCTA from '../components/AffiliateCTA';
 import AffiliateDisclosure from '../components/AffiliateDisclosure';
+import { OsionOtsikko, Nuoli, taustat } from '../components/evOsat';
 import { useLang, LANG_PREFIX } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
 
@@ -35,42 +36,40 @@ export default function Summer() {
 
       {/* Editorial lead — the same copy block routes.json harvests as this
           route's copyKey, so reader and crawler get one text in one language. */}
-      <section className="relative pt-14 sm:pt-20">
+      <section className="ev-osio" style={taustat('lumi', 'jaa')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl tracking-wide mb-4 text-left">{c.introTitle}</h2>
-          <p className="text-sm sm:text-base leading-relaxed mb-4 opacity-80">{c.introP1}</p>
-          <p className="text-sm sm:text-base leading-relaxed opacity-80">{c.introP2}</p>
+          <OsionOtsikko otsikko={c.introTitle} />
+          <div className="ld-proosa">
+            <p>{c.introP1}</p>
+            <p>{c.introP2}</p>
+          </div>
         </div>
       </section>
 
-      <section className="relative py-16 sm:py-24">
+      <section className="ev-osio" style={taustat('jaa', 'lumi')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-8 text-left">
-            {c.offersTitle}
-          </h2>
+          <OsionOtsikko otsikko={c.offersTitle} />
           {summerItems.length > 0 ? (
-            <OffersGrid offers={summerItems} cols="md:grid-cols-2 lg:grid-cols-3" />
+            <OffersGrid offers={summerItems} cols="md:grid-cols-2" />
           ) : (
-            <p className="text-ink-soft">{c.offersFallback}</p>
+            <p className="ld-proosa">{c.offersFallback}</p>
           )}
           <AffiliateDisclosure variant="block" className="mt-10 max-w-3xl" />
         </div>
       </section>
 
-      <section className="bg-flash-yellow-bg py-16 border-y border-line">
+      <section className="ev-osio" style={taustat('lumi', 'lumi')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-8 text-center">
-            {c.reasonsTitle}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <OsionOtsikko otsikko={c.reasonsTitle} />
+          <ul className="ld-syyt">
             {c.reasons.map((r) => (
-              <div key={r.title} className="rounded-lg bg-cream-2 border border-line p-6">
-                <p className="font-heading text-xl font-medium text-summer mb-2">{r.title}</p>
-                <p className="text-ink-soft text-sm leading-relaxed">{r.body}</p>
-              </div>
+              <li key={r.title} className="ld-askel">
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+              </li>
             ))}
-          </div>
-          <div className="text-center mt-10">
+          </ul>
+          <div className="ld-keskus ld-keskus--ala">
             {/* No hardcoded checkin/checkout here. They were '2026-06-15' and
                 '2026-06-22', so by late August every click opened a Trip.com
                 search for a stay that had already ended. Measured through the
@@ -82,9 +81,9 @@ export default function Summer() {
               partner="hotels-seasonal"
               sid="summer_browse_all"
               destination="Lapland, Finland"
-              className="inline-flex items-center gap-2 bg-vibe-pink hover:bg-vibe-pink-2 text-ivory font-bold uppercase tracking-[0.1em] text-[13px] px-7 py-4 rounded-full no-underline"
+              className="ev-nappi ev-nappi--teko no-underline"
             >
-              {c.cta}
+              {c.cta.replace(/\s*→$/u, '')} <Nuoli />
             </AffiliateCTA>
           </div>
         </div>

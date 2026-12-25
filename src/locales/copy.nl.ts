@@ -224,7 +224,7 @@ const nl: SectionCopy = {
       '32 dagen middernachtzon in Fins Lapland (6 juni – 7 juli). Hutaanbiedingen onder de middernachtzon, wandelen in Pallas-Yllästunturi en zomerverblijven.',
     offersTitle: 'Zomeraanbiedingen, live partnerprijzen',
     offersFallback: "We selecteren de zomeraanbiedingen, kom binnenkort terug.",
-    reasonsTitle: 'Drie echte redenen waarom de zomer minder kost',
+    reasonsTitle: 'Drie redenen waarom de zomer minder kost',
     reasons: [
       {
         title: 'De vraag valt in mei terug',

@@ -862,3 +862,63 @@ body { background: var(--ev-lumi); color: var(--ev-teksti); }
   padding-bottom: 14px;
   background: linear-gradient(180deg, var(--ev-lumi) 0, #DCE9F7 100%);
 }
+
+/* ── Uusi ilme: neljän sivun tarjouskortit ja leipäteksti ── */
+.ld-proosa {
+  max-width: 82ch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ld-proosa p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ev-teksti);
+}
+@media (min-width: 1024px) {
+  .ld-proosa p { font-size: 17.5px; }
+}
+.ld-kortti-paikka {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ev-sini);
+}
+.ld-offer-alarivi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #D5E2F0;
+}
+.ld-offer-kumppani {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ev-sivu);
+}
+.ld-syyt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ev-rako);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 900px) {
+  .ld-syyt { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.ld-keskus {
+  display: flex;
+  justify-content: center;
+}
+.ld-keskus--ala { margin-top: 28px; }

@@ -7,7 +7,7 @@ import PillarHeader from '../components/PillarHeader';
 import AffiliateDisclosure from '../components/AffiliateDisclosure';
 import LiveFlights from '../components/LiveFlights';
 import FareCalendar from '../components/FareCalendar';
-import LiveSheet from '../components/LiveSheet';
+import { OsionOtsikko, Nuoli, taustat } from '../components/evOsat';
 import { getOffers } from '../data/offers';
 import { buildTripFlightHome } from '../lib/tripcom';
 import { useLang, LANG_PREFIX } from '../i18n/useLang';
@@ -38,42 +38,48 @@ export default function Flights() {
 
       {/* Editorial lead — the same copy block routes.json harvests as this
           route's copyKey, so reader and crawler get one text in one language. */}
-      <section className="relative pt-14 sm:pt-20">
+      <section className="ev-osio" style={taustat('lumi', 'jaa')}>
         <div className="ev-sisus">
-          <h2 className="font-heading text-3xl sm:text-4xl tracking-wide mb-4 text-left">{c.introTitle}</h2>
-          <p className="text-sm sm:text-base leading-relaxed mb-4 opacity-80">{c.introP1}</p>
-          <p className="text-sm sm:text-base leading-relaxed opacity-80">{c.introP2}</p>
+          <OsionOtsikko otsikko={c.introTitle} />
+          <div className="ld-proosa">
+            <p>{c.introP1}</p>
+            <p>{c.introP2}</p>
+          </div>
         </div>
       </section>
 
-      <LiveSheet intro={false}>
-        <LiveFlights limit={8} kicker />
-        <FareCalendar />
-      </LiveSheet>
-
-      <section className="relative py-16 sm:py-24">
+      <section className="ev-osio" style={taustat('jaa', 'lumi')}>
         <div className="ev-sisus">
-          <OffersGrid offers={items} />
+          <LiveFlights limit={8} kicker />
+        </div>
+      </section>
+
+      <section className="ev-osio" style={taustat('lumi', 'jaa')}>
+        <div className="ev-sisus">
+          <FareCalendar />
+        </div>
+      </section>
+
+      <section className="ev-osio" style={taustat('jaa', 'lumi')}>
+        <div className="ev-sisus">
+          <OffersGrid offers={items} cols="md:grid-cols-2" />
           <AffiliateDisclosure variant="block" className="mt-10 max-w-3xl" />
         </div>
       </section>
 
-      <section className="bg-cream-2 py-14 border-y border-line">
-        <div className="ev-sisus text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl font-medium text-ink mb-3">
-            {c.bottomTitle}
-          </h2>
-          <p className="text-ink-soft mb-7 max-lg:mx-auto max-lg:w-fit max-lg:text-left">
-            {c.bottomLead}
-          </p>
-          <a
-            href={buildTripFlightHome('flights_pillar_browse_all', lang)}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            className="inline-flex items-center gap-2 bg-vibe-pink hover:bg-vibe-pink-2 text-ivory font-bold uppercase tracking-[0.1em] text-[13px] px-7 py-4 rounded-full no-underline"
-          >
-            {c.bottomCta}
-          </a>
+      <section className="ev-osio" style={taustat('lumi', 'lumi')}>
+        <div className="ev-sisus">
+          <OsionOtsikko otsikko={c.bottomTitle} johdanto={c.bottomLead} />
+          <div className="ld-keskus">
+            <a
+              href={buildTripFlightHome('flights_pillar_browse_all', lang)}
+              target="_blank"
+              rel="sponsored nofollow noopener"
+              className="ev-nappi ev-nappi--teko no-underline"
+            >
+              {c.bottomCta.replace(/\s*→$/u, '')} <Nuoli />
+            </a>
+          </div>
         </div>
       </section>
 

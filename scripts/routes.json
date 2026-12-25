@@ -9,7 +9,6 @@
   },
   {
     "path": "/hotels",
-    "noindex": true,
     "copyKey": "hotelsPage",
     "ogImage": "/og/hotels.jpg",
     "ogCard": {
@@ -160,7 +159,6 @@
   },
   {
     "path": "/ruka",
-    "noindex": true,
     "fallbackTitle": "Last Minute Ruka Deals on Rooms, Cabins and Tours",
     "fallbackDescription": "Hotels, cabin owners and tour operators in Ruka and Kuusamo list their unsold rooms and tour places here at a reduced price. Flights are not included.",
     "fallbackTitleByLang": {
@@ -211,7 +209,6 @@
   },
   {
     "path": "/levi",
-    "noindex": true,
     "fallbackTitle": "Last Minute Levi Deals on Hotels, Cabins and Tours",
     "fallbackDescription": "Hotels, cabin owners and tour operators in Levi list their unsold rooms and tour places here at a reduced price. You book direct. Flights are not included.",
     "fallbackTitleByLang": {

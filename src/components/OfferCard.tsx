@@ -7,14 +7,6 @@ import { COPY } from '../locales/copy';
 import { OFFER_PHOTOS } from '../data/offerPhotos';
 import { Erotinrivi, erotinOsat } from '../shared/Erotin';
 
-const FLAG_STYLE: Record<NonNullable<Offer['flag']>, string> = {
-  'last-minute':   'bg-flash-red text-ivory',
-  'end-of-season': 'bg-finland-blue text-ivory',
-  'summer':        'bg-flash-yellow text-ivory',
-  'package':       'bg-vibe-pink text-ivory',
-  'editor-pick':   'bg-ivory text-deep-night border border-line-2',
-};
-
 const PARTNER_LABEL: Record<Offer['partner'], string> = {
   'lodging':         'Trip.com',
   'trip.com':        'Trip.com',
@@ -41,13 +33,9 @@ interface Props {
   showImage?: boolean;
 }
 
-export default function OfferCard({ offer, size = 'md', showImage = true }: Props) {
+export default function OfferCard({ offer, showImage = true }: Props) {
   const lang = useLang();
   const card = COPY[lang].card;
-  const heightClass =
-    size === 'lg' ? 'h-72 md:h-[22rem]' :
-    size === 'sm' ? 'h-44' :
-    'h-60 md:h-64';
 
   // offers.ts on staattinen moduuli ilman kieltä — Worker-aktiviteettilinkin
   // language=-parametri liitetään vasta tässä (gygLocalizeHref ohittaa muut URLit).
@@ -59,16 +47,18 @@ export default function OfferCard({ offer, size = 'md', showImage = true }: Prop
     trackAffiliateClick(offer.partner, offer.id, href);
   };
 
+  // Kenttäkoodit (RVN, KTT, IVL, HEL) eivät kuulu otsikon päälle (Hero 25.12.2026).
+  const showPlace = offer.category !== 'cars' && offer.category !== 'flights';
+
   return (
     <a
       href={href}
       target="_blank"
       rel="sponsored nofollow noopener"
       onClick={handleClick}
-      className="group flex flex-col overflow-hidden rounded-lg bg-cream-2 border border-line hover:border-vibe-pink/40 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.75)] transition-all duration-500 hover:-translate-y-0.5 no-underline"
+      className="ev-kortti group no-underline"
     >
-      {/* Visual */}
-      <div className={`relative ${heightClass} overflow-hidden bg-cream-2`}>
+      <div className="ev-kortti-kuva">
         {showImage && (
           // Real photographs since 9.10.2026 (data/offerPhotos.ts). CC BY-SA frames are not cropped in the
           // file, so the crop is made here with object-position; the credit is on the page's credit line.
@@ -80,51 +70,31 @@ export default function OfferCard({ offer, size = 'md', showImage = true }: Prop
               loading="lazy"
               decoding="async"
               style={{ objectPosition: OFFER_PHOTOS[offer.id]?.pos }}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
             />
           </picture>
         )}
-
-        {/* Subtle bottom fade for legibility on bright photos */}
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 via-black/0 to-transparent" />
-
-        {/* Flag badge */}
-        {offer.flag && (
-          <span
-            className={`absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.14em] uppercase shadow-sm ${FLAG_STYLE[offer.flag]}`}
-          >
-            {offer.flag === 'last-minute' && <span className="w-1.5 h-1.5 rounded-full bg-ivory deal-pulse" />}
-            {card.flags[offer.flag]}
-          </span>
-        )}
       </div>
 
-      {/* Content */}
-      <div className="flex flex-col flex-1 p-6">
-        <div className="flex items-center gap-1.5 text-ink-mute text-[11px] uppercase tracking-[0.16em] mb-2">
-          <MapPin className="w-3 h-3 shrink-0" />
-          <Erotinrivi as="span" className="min-w-0" osat={erotinOsat(offer.location)} />
-        </div>
+      <div className="ev-kortti-teksti">
+        {showPlace && (
+          <p className="ld-kortti-paikka">
+            <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Erotinrivi as="span" className="min-w-0" osat={erotinOsat(offer.location)} />
+          </p>
+        )}
 
-        <h3 className="font-heading text-xl md:text-[1.4rem] font-medium text-ink leading-snug mb-2.5">
+        <h3>
           <Erotinrivi as="span" osat={erotinOsat(offer.title)} />
         </h3>
 
-        <p className="text-ink-soft text-[14px] leading-relaxed mb-5 flex-1">
-          {offer.blurb}
-        </p>
+        <p>{offer.blurb}</p>
 
-        <div className="flex items-end justify-between mt-auto pt-4 border-t border-line">
-          <div className="flex flex-col">
-            <span className="text-ink-mute text-[10px] uppercase tracking-[0.14em]">{card.livePrices}</span>
-            <span className="text-ink text-[13px] font-semibold tracking-tight">
-              {partnerLabel(offer.partner, lang)}
-            </span>
-          </div>
-          <span className="inline-flex items-center gap-1.5 text-vibe-pink text-[13px] font-bold tracking-[0.04em]">
+        <div className="ld-offer-alarivi">
+          <span className="ld-offer-kumppani">{card.livePrices} · {partnerLabel(offer.partner, lang)}</span>
+          <span className="ev-linkki">
             {card.seeDeals}
-            <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </span>
         </div>
       </div>

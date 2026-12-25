@@ -65,6 +65,8 @@ interface BoardProps {
   isDemoMode: boolean;
   forceEmptyPreview: boolean;
   onToggleEmptyPreview: (empty: boolean) => void;
+  /** Section background start tone; default follows mode (all: jaa, room/tour: lumi). */
+  startTone?: 'lumi' | 'jaa';
 }
 
 export default function LastMinuteBoard({
@@ -85,6 +87,7 @@ export default function LastMinuteBoard({
   isDemoMode,
   forceEmptyPreview,
   onToggleEmptyPreview,
+  startTone,
 }: BoardProps) {
   const lang = useLang();
   const ui = DEALS_UI[lang];
@@ -134,7 +137,7 @@ export default function LastMinuteBoard({
       ref={sectionRef}
       id="vapaat-paikat"
       className="ev-osio"
-      style={taustat(mode === 'all' ? 'jaa' : 'lumi', 'lumi')}
+      style={taustat(startTone ?? (mode === 'all' ? 'jaa' : 'lumi'), 'lumi')}
       aria-labelledby="vapaat-paikat-otsikko"
       data-lastminute={mode}
     >

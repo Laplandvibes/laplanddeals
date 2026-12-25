@@ -228,7 +228,7 @@ const sv: SectionCopy = {
       'I 32 dygn går solen aldrig ner i finska Lappland (6 juni – 7 juli). Stugor vid sjön för en bråkdel av vinterpriserna och vandring i Pallas-Yllästunturi.',
     offersTitle: 'Sommarerbjudanden, partnerns priser i realtid',
     offersFallback: 'Sommarerbjudanden håller på att väljas ut, kom tillbaka snart.',
-    reasonsTitle: 'Tre ärliga skäl till att sommaren är billigare',
+    reasonsTitle: 'Tre skäl till att sommaren är billigare',
     reasons: [
       {
         title: 'Efterfrågan sjunker i maj',

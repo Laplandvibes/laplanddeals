@@ -61,12 +61,12 @@ jobs:
           npm ci --no-audit --no-fund
           node scripts/portti.mjs --site "$SIVUSTO_DIR" --taso dist
 
-      - name: Deploy preview to Cloudflare Pages (branch esikatselu-uusi-ilme)
+      - name: Deploy preview to Cloudflare Pages (branch esikatselu-loput)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=laplanddeals --branch=esikatselu-uusi-ilme
+          command: pages deploy dist --project-name=laplanddeals --branch=esikatselu-loput
 
       - name: Install CJK fonts for Japanese screenshots
         run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
@@ -76,12 +76,12 @@ jobs:
           # Haaran osoite voi näyttää hetken edellistä versiota: kuvat vasta, kun sivun koodi on sama kuin juuri rakennettu.
           uusi=$(grep -oE 'assets/index-[^"]+\.js' dist/fi/index.html | head -1)
           for i in $(seq 1 40); do
-            nyt=$(curl -s --max-time 10 "https://esikatselu-uusi-ilme.laplanddeals.pages.dev/fi/?v=$i" | grep -oE 'assets/index-[^"]+\.js' | head -1 || true)
+            nyt=$(curl -s --max-time 10 "https://esikatselu-loput.laplanddeals.pages.dev/fi/?v=$i" | grep -oE 'assets/index-[^"]+\.js' | head -1 || true)
             [ "$nyt" = "$uusi" ] && break; sleep 3
           done
           [ "$nyt" = "$uusi" ] || { echo "Esikatselu näyttää vanhaa versiota: $nyt, uusi $uusi"; exit 1; }
           sleep 5
-          PW_MODULE=/tmp/pw/node_modules/playwright-core node scripts/preview-verify.mjs https://esikatselu-uusi-ilme.laplanddeals.pages.dev preview-shots
+          PW_MODULE=/tmp/pw/node_modules/playwright-core node scripts/preview-verify.mjs https://esikatselu-loput.laplanddeals.pages.dev preview-shots
 
       - name: Upload preview screenshots & light OG cards
         if: always()
