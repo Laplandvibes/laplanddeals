@@ -27,7 +27,7 @@ function walk(dir) {
 }
 
 let updated = 0;
-let h1Updated = 0;
+let h1Matched = 0;
 for (const file of walk(DIST)) {
   const rel = path.relative(DIST, file).split(path.sep).join('/');
   const segs = rel.replace(/(^|\/)index\.html$/, '').split('/').filter(Boolean);
@@ -57,10 +57,13 @@ for (const file of walk(DIST)) {
       if (h1Re.test(rest)) {
         let next = rest.replace(h1Re, (_m, attrs) => `<h1${attrs}>${esc(meta.h1)}</h1>`);
         next = next.replace(/(<\/h1>\s*<p[^>]*>)[\s\S]*?(<\/p>)/, (_m, a, b) => `${a}${esc(meta.description)}${b}`);
-        if (next !== rest) {
-          html = html.slice(0, start) + next;
-          changed = true;
-          h1Updated++;
+        const h1Now = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(next)?.[1];
+        if (h1Now === esc(meta.h1)) {
+          h1Matched++;
+          if (next !== rest) {
+            html = html.slice(0, start) + next;
+            changed = true;
+          }
         }
       }
     }
@@ -73,8 +76,8 @@ for (const file of walk(DIST)) {
 }
 
 const expected = Object.keys(SEO_META).length * 12;
-console.log(`[sync-seo-h1] updated ${updated} prerendered HTML files, ${h1Updated} H1s (expected ${expected})`);
-if (h1Updated !== expected) {
-  console.error(`[sync-seo-h1] refusing a green build: expected ${expected} H1 updates, got ${h1Updated}`);
+console.log(`[sync-seo-h1] updated ${updated} prerendered HTML files, ${h1Matched} H1s match (expected ${expected})`);
+if (h1Matched !== expected) {
+  console.error(`[sync-seo-h1] refusing a green build: expected ${expected} H1 matches, got ${h1Matched}`);
   process.exit(1);
 }
