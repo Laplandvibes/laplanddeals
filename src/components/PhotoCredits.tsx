@@ -3,10 +3,11 @@ import { useLang } from '../i18n/useLang';
 import { DEALS_UI } from '../locales/dealsUi';
 import { licenseLabel } from '../lib/licenseLabel';
 import { COPY } from '../locales/copy';
+import type { ExtraCredit } from '../lib/boardCredits';
 
 export type PhotoCreditItem = { key: string; label: string };
 
-export default function PhotoCredits({ items, className = '' }: { items: PhotoCreditItem[]; className?: string }) {
+export default function PhotoCredits({ items, extra = [], className = '' }: { items: PhotoCreditItem[]; extra?: ExtraCredit[]; className?: string }) {
   const lang = useLang();
   const ui = DEALS_UI[lang];
   const cropped = COPY[lang].live.tonight.cropped;
@@ -27,6 +28,12 @@ export default function PhotoCredits({ items, className = '' }: { items: PhotoCr
       fileUrl: p.fileUrl,
       cropped: !!p.cropped,
     });
+  }
+
+  for (const e of extra) {
+    if (seen.has(e.key)) continue;
+    seen.add(e.key);
+    rows.push(e);
   }
 
   if (!rows.length) return null;

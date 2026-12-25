@@ -13,7 +13,8 @@ import { filterOffers } from '../lib/lastMinute';
 import { useLang, useLocalePath, LANG_PREFIX, type Lang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
 import { DEALS_UI } from '../locales/dealsUi';
-import { DEALS_ALT } from '../locales/dealsAlt';
+import { useDepartures } from '../lib/useDepartures';
+import { boardCredits } from '../lib/boardCredits';
 import { OFFER_PHOTOS, isSummerSeason } from '../data/offerPhotos';
 
 // <title> and description per locale (read by scripts/_prerender_routes.mjs from these const blocks).
@@ -49,6 +50,7 @@ export default function Home() {
   const { filter, updateFilter, resetFilter } = useDealsFilter('home');
   const data = useLastMinuteData('all');
   const filtered = filterOffers(data.offers, filter, data.now);
+  const departures = useDepartures(filter);
 
   const pathSeg: Record<Lang, string> = {
     en: '', fi: '/fi', de: '/de', ja: '/ja', es: '/es', 'pt-BR': '/br',
@@ -84,12 +86,6 @@ export default function Home() {
     { key: heroKey, label: OFFER_PHOTOS[heroKey].place },
     { key: 'yllas-cabins', label: ui.browse.hotelsTitle },
     { key: 'ice-fishing', label: ui.browse.activitiesTitle },
-    ...(filtered.length < 3
-      ? [
-          { key: 'rovaniemi-hotels', label: DEALS_ALT[lang].hotelsTitle },
-          { key: 'package-family-rovaniemi', label: DEALS_ALT[lang].toursTitle },
-        ]
-      : []),
     ...(data.isDemoMode
       ? [
           { key: 'levi-ski', label: OFFER_PHOTOS['levi-ski'].place },
@@ -123,13 +119,14 @@ export default function Home() {
         filter={filter}
         onChange={updateFilter}
         places={data.places}
-        matchCount={filtered.length}
+        matchCount={filtered.length + departures.cards.length}
         loading={data.loading}
       />
 
       <LastMinuteBoard
         mode="all"
         offers={data.offers}
+        departures={departures}
         loading={data.loading}
         now={data.now}
         filter={filter}
@@ -263,7 +260,7 @@ export default function Home() {
         </div>
       </section>
 
-      <PhotoCredits items={credits} />
+      <PhotoCredits items={credits} extra={boardCredits(lang, departures.cards, filter)} />
       <NewsletterSection />
     </>
   );

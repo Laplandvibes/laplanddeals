@@ -2,6 +2,7 @@ import { ArrowDown } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
 import { SEO_META } from '../locales/seoMeta';
 import { DEALS_UI } from '../locales/dealsUi';
+import { departuresCopy } from '../locales/departures';
 import { isSummerSeason } from '../data/offerPhotos';
 import type { KindFilter, OfferFilter, WhenFilter } from '../lib/lastMinute';
 
@@ -18,19 +19,23 @@ export default function DealsHero({ filter, onChange, places, matchCount, loadin
   const seo = SEO_META['/'][lang];
   const ui = DEALS_UI[lang];
   const summer = isSummerSeason();
-  const base = summer ? '/images/home-hero-summer' : '/images/home-hero';
+  // Talvikuva on koko kehys ilman rajausta (CC BY-SA). Suurin koko on 1600 px, jotta kuvan rakeisuus ei korostu leveällä näytöllä.
+  const srcSet = (ext: string) => summer
+    ? `/images/home-hero-summer-1280.${ext} 1280w, /images/home-hero-summer.${ext} 1920w, /images/home-hero-summer-2560.${ext} 2560w`
+    : `/images/home-hero-kehys-960.${ext} 960w, /images/home-hero-kehys-1600.${ext} 1600w`;
 
   return (
     <section className="ld-hero">
       <div className="ld-hero-kuva">
         <picture>
-          <source type="image/avif" srcSet={`${base}-1280.avif 1280w, ${base}.avif 1920w, ${base}-2560.avif 2560w`} sizes="100vw" />
-          <source type="image/webp" srcSet={`${base}-1280.webp 1280w, ${base}.webp 1920w, ${base}-2560.webp 2560w`} sizes="100vw" />
+          <source type="image/avif" srcSet={srcSet('avif')} sizes="100vw" />
+          <source type="image/webp" srcSet={srcSet('webp')} sizes="100vw" />
           <img
-            src={`${base}-2560.webp`}
+            src={summer ? '/images/home-hero-summer.webp' : '/images/home-hero-kehys-1600.webp'}
+            className={summer ? undefined : 'ld-hero-kehys'}
             alt=""
-            width={2560}
-            height={1440}
+            width={summer ? 1920 : 1600}
+            height={summer ? 1280 : 1600}
             loading="eager"
             fetchPriority="high"
             decoding="async"
@@ -90,7 +95,7 @@ export default function DealsHero({ filter, onChange, places, matchCount, loadin
             <ArrowDown className="ev-nuoli" aria-hidden="true" />
           </a>
 
-          <p className="ld-levy-johdanto">{seo.description}</p>
+          <p className="ld-levy-johdanto">{departuresCopy(lang).heroLead}</p>
         </div>
       </div>
     </section>

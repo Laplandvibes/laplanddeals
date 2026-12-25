@@ -15,7 +15,8 @@ export function useLastMinuteData(mode: 'all' | 'room' | 'tour') {
   const [liveOffers, setLiveOffers] = useState<PreviewOffer[] | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
-  const previewAllowed = useMemo(() => isPreviewHost(), []);
+  // Koetarjoukset näkyvät vain esikatselussa osoitteella ?demo=1. Muuten esikatselu näyttää saman kuin oikea sivu.
+  const previewAllowed = useMemo(() => isPreviewHost() && new URLSearchParams(window.location.search).get('demo') === '1', []);
   const [forceEmptyPreview, setForceEmptyPreview] = useState(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('empty') === '1';
@@ -73,9 +74,10 @@ export function useLastMinuteData(mode: 'all' | 'room' | 'tour') {
 
   const places = useMemo(() => {
     const set = new Set<string>(DEFAULT_PLACES);
+    if (mode !== 'room') set.add('Pyhä');
     for (const o of offers) set.add(o.dest);
     return [...set];
-  }, [offers]);
+  }, [offers, mode]);
 
   const dropImage = (id: string) => setBroken((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
 

@@ -31,8 +31,10 @@ async function capture(name, urlPath, width, height, opts = {}) {
   const errs = [];
   page.on('pageerror', (e) => errs.push(String(e)));
 
+  if (opts.api) await page.route('**/api/tanaan', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(opts.api) }));
   await page.goto(`${BASE}${urlPath}`, { waitUntil: 'networkidle', timeout: 45000 });
   await page.waitForSelector('main h1', { timeout: 20000 });
+  await page.waitForFunction(() => !document.querySelector('[data-loading]'), null, { timeout: 25000 });
   await page.waitForFunction(() => { const p = document.getElementById('lv-prerender'); return !p || getComputedStyle(p).display === 'none'; }, null, { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
@@ -90,107 +92,130 @@ async function capture(name, urlPath, width, height, opts = {}) {
   await ctx.close();
 }
 
-// 1. Core screenshots: 390, 1280, 1920, 2560 px
-await capture('home-fi-390', '/fi/', 390, 844);
-await capture('home-fi-hero-390', '/fi/', 390, 844, { aboveFold: true });
-await capture('home-fi-1280', '/fi/', 1280, 800);
-await capture('home-fi-hero-1280', '/fi/', 1280, 800, { aboveFold: true });
-await capture('home-fi-hero-1920', '/fi/', 1920, 1000, { aboveFold: true });
-await capture('home-fi-1920', '/fi/', 1920, 1000);
-await capture('home-fi-2560', '/fi/', 2560, 1270);
-await capture('home-fi-hero-2560', '/fi/', 2560, 1270, { aboveFold: true });
-await capture('home-fi-cookie-390', '/fi/', 390, 844, { aboveFold: true, keepCookie: true });
-
-// Empty state screenshots
-await capture('home-fi-empty-390', '/fi/?empty=1', 390, 844);
-await capture('home-fi-empty-1280', '/fi/?empty=1', 1280, 800);
-await capture('home-fi-empty-1920', '/fi/?empty=1', 1920, 1000);
-await capture('home-fi-empty-2560', '/fi/?empty=1', 2560, 1270);
-
-// Other languages
-await capture('home-en-1280', '/', 1280, 800);
-await capture('home-de-1280', '/de/', 1280, 800);
-await capture('home-ja-1280', '/ja/', 1280, 800);
-
-// Subpages
-await capture('hotels-fi-390', '/fi/hotels/', 390, 844);
-await capture('hotels-fi-1280', '/fi/hotels/', 1280, 800);
-await capture('hotels-fi-1920', '/fi/hotels/', 1920, 1000);
-await capture('hotels-fi-2560', '/fi/hotels/', 2560, 1270);
-
-await capture('activities-fi-390', '/fi/activities/', 390, 844);
-await capture('activities-fi-1280', '/fi/activities/', 1280, 800);
-await capture('activities-fi-1920', '/fi/activities/', 1920, 1000);
-await capture('activities-fi-2560', '/fi/activities/', 2560, 1270);
-
-await capture('flights-fi-1280', '/fi/flights/', 1280, 800);
-await capture('cars-fi-1280', '/fi/cars/', 1280, 800);
-await capture('packages-fi-1280', '/fi/packages/', 1280, 800);
-await capture('summer-fi-1280', '/fi/summer/', 1280, 800);
-
-// 2. Interactive E2E: filter updates immediately, Back button preserves selections, newsletter POST intercepted
+// 1. Kuvat. Etusivu näyttää oikeat lähdöt järjestäjien kalentereista, koetarjoukset vain osoitteella ?demo=1.
+const VIRHE = { luettu: new Date().toISOString(), lahdot: [], luetut: [], saa: {}, revontulet: {} };
+const TYHJA = '/fi/?dest=Saariselk%C3%A4&kind=tour';
+const KUVAT = [
+  ...[[390, 844], [1280, 800], [1920, 1000], [2560, 1270]].flatMap(([w, h]) => [
+    [`home-fi-${w}`, '/fi/', w, h], [`home-fi-hero-${w}`, '/fi/', w, h, { aboveFold: true }],
+  ]),
+  ['home-fi-cookie-390', '/fi/', 390, 844, { aboveFold: true, keepCookie: true }],
+  ['home-fi-tyhja-390', TYHJA, 390, 844], ['home-fi-tyhja-1280', TYHJA, 1280, 800],
+  ['home-fi-virhe-1280', '/fi/?kind=tour', 1280, 800, { api: VIRHE }],
+  ['home-fi-levi-1280', '/fi/?dest=Levi', 1280, 800], ['home-fi-levi-390', '/fi/?dest=Levi', 390, 844],
+  ['home-fi-koe-390', '/fi/?demo=1', 390, 844], ['home-fi-koe-1280', '/fi/?demo=1', 1280, 800],
+  ['home-en-1280', '/', 1280, 800], ['home-en-390', '/', 390, 844], ['home-de-1280', '/de/', 1280, 800], ['home-ja-1280', '/ja/', 1280, 800],
+  ...['hotels', 'activities'].flatMap((p) => [[390, 844], [1280, 800], [1920, 1000], [2560, 1270]].map(([w, h]) => [`${p}-fi-${w}`, `/fi/${p}/`, w, h])),
+  ['levi-fi-1280', '/fi/levi/', 1280, 800], ['ruka-fi-390', '/fi/ruka/', 390, 844],
+  ...['flights', 'cars', 'packages', 'summer'].map((p) => [`${p}-fi-1280`, `/fi/${p}/`, 1280, 800]),
+];
+// Neljä sivua kerrallaan: sama tarkistus lyhyemmässä ajassa.
 {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'fi-FI', timezoneId: 'Europe/Helsinki' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('lv_locale_choice', 'x'); } catch {} });
-  const page = await ctx.newPage();
+  const jono = [...KUVAT];
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    for (let k = jono.shift(); k; k = jono.shift()) {
+      try { await capture(...k); } catch (e) { report.failures.push(`${k[0]}: ${String(e).split('\n')[0]}`); }
+    }
+  }));
+}
 
-  // Intercept newsletter POST so no real email is sent
-  let interceptedNl = null;
-  await page.route('**/functions/v1/send-welcome-email', async (route) => {
-    interceptedNl = route.request().postDataJSON();
-    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true }) });
-  });
+// 2. Toiminnot: luvut ovat samat kuin rajapinnassa, valinnat rajaavat, takaisin-nappi säilyttää ne, vanhaa lukua ei näytetä.
+{
+  const uusi = async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'fi-FI', timezoneId: 'Europe/Helsinki' });
+    await ctx.addInitScript(() => { try { localStorage.setItem('lv_locale_choice', 'x'); } catch {} });
+    return { ctx, page: await ctx.newPage() };
+  };
+  const avaa = async (page, polku) => {
+    await page.goto(`${BASE}${polku}`, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.getByRole('button', { name: /^(Hylkää|Vain välttämättömät)/ }).first().click({ timeout: 1200 }).catch(() => {});
+    await page.waitForFunction(() => !document.querySelector('[data-loading]'), null, { timeout: 25000 });
+  };
+  const vaadi = (ehto, viesti) => { if (!ehto) report.failures.push(viesti); };
+  const kortit = (page) => page.locator('[data-departure-card]').evaluateAll((els) => els.map((e) => ({
+    id: e.getAttribute('data-departure-card'), teksti: e.innerText.replace(/\u00a0/g, ' '), href: e.querySelector('a').getAttribute('href'), kuva: e.querySelector('img').getAttribute('src').split('?')[0],
+    ale: !!e.querySelector('del, .ld-kortti-ale'),
+  })));
 
-  await page.goto(`${BASE}/fi/`, { waitUntil: 'networkidle', timeout: 45000 });
-  await page.getByRole('button', { name: /^(Hylkää|Vain välttämättömät)/ }).first().click({ timeout: 1200 }).catch(() => {});
+  {
+    const { ctx, page } = await uusi();
+    const vastaus = page.waitForResponse((r) => r.url().endsWith('/api/tanaan'));
+    await avaa(page, '/fi/');
+    const api = await (await vastaus).json();
+    const nappi = await page.locator('.ld-hakunappi').innerText();
+    const ensin = await kortit(page);
+    vaadi(api.lahdot.length > 0, 'rajapinta ei palauttanut lähtöjä');
+    vaadi(ensin.length <= 9, `liikaa kortteja alussa: ${ensin.length}`);
+    while (await page.locator('[data-show-more]').count()) await page.locator('[data-show-more]').click();
+    const kaikki = await kortit(page);
+    vaadi(nappi.includes(`(${kaikki.length})`), `napin luku "${nappi}" ei ole ${kaikki.length}`);
+    vaadi(new Set(kaikki.map((k) => k.kuva)).size === kaikki.length, 'sama kuva kahdessa lähtökortissa');
+    for (const k of kaikki) {
+      const omat = api.lahdot.filter((l) => l.id === k.id);
+      const osuu = omat.some((l) => k.teksti.includes(`${String(l.aikuinen).replace('.', ',')}`) && k.teksti.includes(l.klo.replace(':', '.')) && (l.paikkoja === null ? k.teksti.includes('Tilaa on') : k.teksti.includes(`${l.paikkoja} paikka`)));
+      vaadi(osuu, `kortti ${k.id} ei vastaa rajapintaa: ${k.teksti.replace(/\n/g, ' | ')}`);
+      vaadi(k.href === `https://go.laplandvibes.com/go/activities/fi-fi/-t${k.id}/?sid=laplanddeals_open_t${k.id}`, `linkki ${k.href}`);
+      vaadi(!k.ale, `alennusmerkki lähtökortissa ${k.id}`);
+    }
+    vaadi((await page.locator('[data-offer-card]').count()) === 0, 'koetarjous näkyy ilman ?demo=1');
+    vaadi((await page.locator('[data-stay-card]').count()) === 6, 'majoituskortteja ei ole kuusi');
+    vaadi((await page.locator('[data-empty-state]').count()) === 0, 'tyhjän listan laatikko näkyy, vaikka lähtöjä on');
 
-  const initialCards = await page.locator('[data-offer-card]').count();
-  const initialAlt = await page.locator('[data-alternative-card]').count();
-  await page.selectOption('select[data-filter="kind"]', 'room');
-  const roomCards = await page.locator('[data-offer-card]').count();
-  const roomAlt = await page.locator('[data-alternative-card]').count();
-  await page.selectOption('select[data-filter="dest"]', 'Levi');
-  const leviRoomCards = await page.locator('[data-offer-card]').count();
-  const altCards = await page.locator('[data-alternative-card]').count();
-  const altHrefs = await page.locator('[data-alternative-card] a').evaluateAll((els) => els.map((e) => e.getAttribute('href') || ''));
-  const altText = await page.locator('[data-alternatives]').innerText().catch(() => '');
+    await page.selectOption('select[data-filter="when"]', 'tomorrow');
+    await page.selectOption('select[data-filter="dest"]', 'Rovaniemi');
+    const huominen = await page.evaluate(() => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Helsinki' }).format(Date.now() + 86400000));
+    const roi = await kortit(page);
+    vaadi(roi.every((k) => k.teksti.includes('Rovaniemi') && api.lahdot.some((l) => l.id === k.id && l.pv === huominen)), 'huominen ja Rovaniemi eivät rajaa');
+    const majoitus = await page.locator('[data-stay-card] a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    vaadi(majoitus.length === 1 && majoitus[0].includes(`checkin=${huominen}`) && majoitus[0].includes('ss=Rovaniemi'), `majoituslinkki ${majoitus}`);
 
-  // Navigate to /fi/hotels/ and hit browser Back -> selections must persist!
-  await page.locator('header a[href="/fi/hotels/"]').first().click();
-  await page.waitForURL('**/fi/hotels/**');
-  await page.goBack();
-  await page.waitForURL('**/fi/**');
-  const kindAfterBack = await page.locator('select[data-filter="kind"]').inputValue();
-  const destAfterBack = await page.locator('select[data-filter="dest"]').inputValue();
+    await page.locator('header a[href="/fi/hotels/"]').first().click();
+    await page.waitForURL('**/fi/hotels/**');
+    vaadi((await page.locator('[data-departure-card]').count()) === 0, 'retkiä hotellisivulla');
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector('.ld-hakunappi'));
+    const takaisin = [await page.locator('select[data-filter="when"]').inputValue(), await page.locator('select[data-filter="dest"]').inputValue()];
+    vaadi(takaisin.join() === 'tomorrow,Rovaniemi', `takaisin-nappi hukkasi valinnat: ${takaisin}`);
 
-  // Test newsletter form submission (intercepted)
-  const nlInput = page.locator('.lvuk input[type="email"]');
-  await nlInput.scrollIntoViewIfNeeded();
-  await nlInput.fill('testi@esimerkki.fi');
-  await page.locator('.lvuk input[type="checkbox"]').check();
-  await page.locator('.lvuk button[type="submit"]').click();
-  await page.waitForTimeout(400);
+    await page.selectOption('select[data-filter="dest"]', 'Saariselkä');
+    await page.selectOption('select[data-filter="kind"]', 'tour');
+    const tyhja = await page.locator('[data-empty-state]').innerText();
+    vaadi(/Seuraava vapaa lähtö on /.test(tyhja), `lähin päivä puuttuu: ${tyhja}`);
+    await page.locator('[data-show-nearest]').click();
+    vaadi((await page.locator('[data-departure-card]').count()) > 0, 'lähimmän päivän nappi ei tuonut lähtöjä');
 
-  report.checks.push({ initialCards, roomCards, leviRoomCards, initialAlt, roomAlt, altCards, altHrefs, kindAfterBack, destAfterBack, interceptedNl });
-  if (!(initialCards === 6 && roomCards === 3 && leviRoomCards === 1)) {
-    report.failures.push(`filter counts unexpected: ${initialCards}/${roomCards}/${leviRoomCards}`);
+    // Uutiskirje: pyyntö pysäytetään, joten oikeaa viestiä ei lähde.
+    let kirje = null;
+    await page.route('**/functions/v1/send-welcome-email', async (route) => { kirje = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+    const kentta = page.locator('.lvuk input[type="email"]');
+    await kentta.scrollIntoViewIfNeeded();
+    await kentta.fill('testi@esimerkki.fi');
+    await page.locator('.lvuk input[type="checkbox"]').check();
+    await page.locator('.lvuk button[type="submit"]').click();
+    await page.waitForTimeout(400);
+    vaadi(kirje?.email === 'testi@esimerkki.fi', 'uutiskirjeen pyyntö ei lähtenyt');
+    report.checks.push({ luettu: api.luettu, lahtoja: api.lahdot.length, luetut: api.luetut.length, nappi, kortteja: kaikki.length, huomennaRovaniemi: roi.length, takaisin, tyhja });
+    await ctx.close();
+
+    // Vanha luku (16 min) ja kalenterivirhe: ei yhtään korttia eikä lukua.
+    await Promise.all([['vanha', { ...api, luettu: new Date(Date.now() - 16 * 60000).toISOString() }], ['virhe', VIRHE]].map(async ([nimi, body]) => {
+      const u = await uusi();
+      await u.page.route('**/api/tanaan', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) }));
+      await avaa(u.page, '/fi/');
+      vaadi((await u.page.locator('[data-departure-card]').count()) === 0, `${nimi}: kortteja näkyy`);
+      vaadi((await u.page.locator('[data-empty-state="error"]').count()) === 1, `${nimi}: virheteksti puuttuu`);
+      vaadi(!/\(\d+\)/.test(await u.page.locator('.ld-hakunappi').innerText()), `${nimi}: napissa on luku`);
+      await u.ctx.close();
+    }));
   }
-  if (!(initialAlt === 0 && roomAlt === 0 && altCards === 2)) {
-    report.failures.push(`alternative cards unexpected: ${initialAlt}/${roomAlt}/${altCards}`);
+  {
+    const { ctx, page } = await uusi();
+    await avaa(page, '/fi/?demo=1');
+    const jarjestys = await page.locator('.ld-korttirivi').first().locator('> li').evaluateAll((els) => els.map((e) => (e.hasAttribute('data-offer-card') ? 'a' : 'l')).join(''));
+    vaadi(/^a{6}l{1,3}$/.test(jarjestys), `alennetut eivät ole ensin: ${jarjestys}`);
+    report.checks.push({ jarjestys });
+    await ctx.close();
   }
-  if (!altText.includes('Muut vapaat paikat samoille päiville') || !altText.includes('Hinta ja vapaat paikat näkyvät varaussivulla.')) {
-    report.failures.push('alternative copy missing');
-  }
-  if (!altHrefs.every((h) => h.startsWith('https://go.laplandvibes.com/go/'))) {
-    report.failures.push(`alternative hrefs unexpected: ${altHrefs.join(', ')}`);
-  }
-  if (kindAfterBack !== 'room' || destAfterBack !== 'Levi') {
-    report.failures.push(`Back button lost filter: kind=${kindAfterBack}, dest=${destAfterBack}`);
-  }
-  if (!interceptedNl || interceptedNl.email !== 'testi@esimerkki.fi') {
-    report.failures.push('Newsletter form POST was not intercepted');
-  }
-  await ctx.close();
 }
 
 // 3. Slow 4G: raw prerender text must not be visible to a JS browser.

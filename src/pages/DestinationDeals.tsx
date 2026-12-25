@@ -9,11 +9,12 @@ import NewsletterSection from '../components/NewsletterSection';
 import PhotoCredits from '../components/PhotoCredits';
 import { AppPromoHero } from '../components/AppPromo';
 import { Nuoli, OsionOtsikko, taustat } from '../components/evOsat';
-import { filterOffers, type OfferFilter } from '../lib/lastMinute';
+import type { OfferFilter } from '../lib/lastMinute';
 import { useLastMinuteData } from '../lib/useLastMinuteData';
 import { useLang, useLocalePath, LANG_PREFIX } from '../i18n/useLang';
 import { DEALS_UI } from '../locales/dealsUi';
-import { DEALS_ALT } from '../locales/dealsAlt';
+import { useDepartures } from '../lib/useDepartures';
+import { boardCredits } from '../lib/boardCredits';
 import { DESTINATION_DEALS } from '../locales/rukaLevi';
 import { OFFER_PHOTOS } from '../data/offerPhotos';
 
@@ -31,17 +32,11 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
   const defaultFilter: OfferFilter = { when: 'all', dest: placeName, kind: 'all' };
   const [filter, setFilter] = useState<OfferFilter>(defaultFilter);
   const data = useLastMinuteData('all');
-  const filtered = filterOffers(data.offers, filter, data.now);
+  const departures = useDepartures(filter);
 
   const credits = [
     ...(data.isDemoMode
       ? [{ key: place === 'ruka' ? 'ruka-hotels' : 'levi-ski', label: OFFER_PHOTOS[place === 'ruka' ? 'ruka-hotels' : 'levi-ski'].place }]
-      : []),
-    ...(filtered.length < 3
-      ? [
-          { key: 'rovaniemi-hotels', label: DEALS_ALT[lang].hotelsTitle },
-          { key: 'package-family-rovaniemi', label: DEALS_ALT[lang].toursTitle },
-        ]
       : []),
   ];
 
@@ -74,6 +69,7 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
         fixedDestination={placeName}
         boardCopy={{ title: c.boardTitle, lead: c.boardLead, emptyTitle: c.emptyTitle, emptyLead: c.emptyLead }}
         offers={data.offers}
+        departures={departures}
         loading={data.loading}
         now={data.now}
         filter={filter}
@@ -132,7 +128,7 @@ export default function DestinationDeals({ place }: { place: 'ruka' | 'levi' }) 
         </div>
       </section>
 
-      <PhotoCredits items={credits} />
+      <PhotoCredits items={credits} extra={boardCredits(lang, departures.cards, filter)} />
       <NewsletterSection />
     </>
   );

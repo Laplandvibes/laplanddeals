@@ -1,18 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
 import { DEALS_UI } from '../locales/dealsUi';
-import { DEALS_ALT } from '../locales/dealsAlt';
-import { alternativeLinks } from '../lib/alternatives';
+import { departuresCopy } from '../locales/departures';
 import { LASTMINUTE_TOURS } from '../locales/lastMinuteTours';
 import { LASTMINUTE_ROOMS } from '../locales/lastMinuteRooms';
 import { OsionOtsikko, taustat } from './evOsat';
+import DepartureCard from './DepartureCard';
+import StayCards from './StayCards';
+import type { DeparturesState } from '../lib/useDepartures';
+import { alternativeLinks } from '../lib/alternatives';
 import {
   discountPercent,
   filterOffers,
   formatDay,
   formatDuration,
   formatEur,
+  INTL_LOCALE,
   formatStart,
   struckPrice,
   telHref,
@@ -42,6 +46,8 @@ function track(event: string, data?: Record<string, unknown>) {
 interface BoardProps {
   mode: 'all' | 'room' | 'tour';
   offers: PreviewOffer[];
+  /** Retkien vapaat lähdöt järjestäjien kalentereista. Puuttuu sivulta, jolla on vain majoitusta. */
+  departures?: DeparturesState;
   loading: boolean;
   now: number;
   filter: OfferFilter;
@@ -61,7 +67,8 @@ interface BoardProps {
 export default function LastMinuteBoard({
   mode,
   offers,
-  loading,
+  departures,
+  loading: offersLoading,
   now,
   filter,
   places,
@@ -78,25 +85,37 @@ export default function LastMinuteBoard({
 }: BoardProps) {
   const lang = useLang();
   const ui = DEALS_UI[lang];
-  const [expanded, setExpanded] = useState(false);
+  const t = departuresCopy(lang);
+  const [limit, setLimit] = useState(LIMIT);
   const sectionRef = useRef<HTMLElement | null>(null);
   const viewed = useRef(false);
 
   const filtered = filterOffers(offers, filter, now);
-  const shown = expanded ? filtered : filtered.slice(0, LIMIT);
+  const cards = departures?.cards ?? [];
+  const total = filtered.length + cards.length;
+  const shown = filtered.slice(0, limit);
+  const shownCards = cards.slice(0, Math.max(0, limit - filtered.length));
+  const wantsTours = mode !== 'room' && filter.kind !== 'room';
+  const wantsStays = mode !== 'tour' && filter.kind !== 'tour';
+  const loading = offersLoading || (wantsTours && departures?.status === 'loading');
+  const nearest = departures?.nearest ?? null;
+  const nearestWhen = nearest ? formatStart(new Date(nearest.start).toISOString(), lang) : '';
+  const readAt = departures?.readAt
+    ? new Intl.DateTimeFormat(INTL_LOCALE[lang], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Helsinki' }).format(new Date(departures.readAt))
+    : null;
   const hasActiveFilter = filter.when !== 'all' || (filter.dest !== '' && filter.dest !== fixedDestination) || (mode === 'all' && filter.kind !== 'all');
 
   const heading = boardCopy?.title ?? (mode === 'room' ? ui.board.hotelsTitle : mode === 'tour' ? ui.board.activitiesTitle : ui.board.title);
-  const lead = boardCopy?.lead ?? (mode === 'room' ? ui.board.hotelsLead : mode === 'tour' ? ui.board.activitiesLead : ui.board.lead);
+  const lead = boardCopy?.lead ?? (mode === 'room' ? ui.board.hotelsLead : departures ? (filtered.length > 0 ? t.leadWithOffers : t.leadNoOffers) : ui.board.lead);
 
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el || filtered.length === 0 || isDemoMode || viewed.current || typeof IntersectionObserver === 'undefined') return;
+    if (!el || total === 0 || isDemoMode || viewed.current || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(
       (entries) => {
         if (!viewed.current && entries.some((e) => e.isIntersecting)) {
           viewed.current = true;
-          track('lastminute_view', { surface: SURFACE, kind: mode, count: filtered.length });
+          track('lastminute_view', { surface: SURFACE, kind: mode, count: total });
           io.disconnect();
         }
       },
@@ -104,7 +123,7 @@ export default function LastMinuteBoard({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [filtered.length, isDemoMode, mode]);
+  }, [total, isDemoMode, mode]);
 
   return (
     <section
@@ -180,12 +199,16 @@ export default function LastMinuteBoard({
             </div>
           )}
 
-          {loading ? null : (
+          {loading ? (
+            <div className="ld-korttirivi" aria-hidden="true" data-loading>
+              {[0, 1, 2].map((i) => <div key={i} className="ld-luuranko" />)}
+            </div>
+          ) : (
             <>
-              {filtered.length > 0 && (
+              {total > 0 && (
                 <>
                   <div className="ld-lista-meta">
-                    <span className="ld-lista-maara">{ui.board.countLabel(filtered.length)}</span>
+                    <span className="ld-lista-maara">{cards.length > 0 ? t.count(total, filtered.length) : ui.board.countLabel(filtered.length)}</span>
                     {hasActiveFilter && (
                       <button type="button" onClick={onResetFilter} className="ld-nollaa">
                         {ui.filter.reset}
@@ -193,7 +216,7 @@ export default function LastMinuteBoard({
                     )}
                   </div>
 
-                  <ul className="ld-korttirivi" data-count={shown.length}>
+                  <ul className="ld-korttirivi" data-count={shown.length + shownCards.length}>
                     {shown.map((offer, i) =>
                       offer.kind === 'room' ? (
                         <RoomDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
@@ -201,111 +224,60 @@ export default function LastMinuteBoard({
                         <TourDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
                       ),
                     )}
+                    {shownCards.map((card, i) => <DepartureCard key={card.retki.sama ?? card.retki.id} card={card} index={shown.length + i} />)}
                   </ul>
 
-                  {!expanded && filtered.length > LIMIT && (
+                  {total > limit && (
                     <div className="mt-6 text-center">
-                      <button type="button" onClick={() => setExpanded(true)} className="ev-nappi ev-nappi--toinen">
-                        {ui.board.showAll(filtered.length)}
+                      <button type="button" onClick={() => setLimit((n) => n + LIMIT)} className="ev-nappi ev-nappi--toinen" data-show-more>
+                        {t.more(Math.min(LIMIT, total - limit))}
                       </button>
                     </div>
                   )}
 
-                  <p className="ld-lista-huomautus">{ui.board.note}</p>
+                  {filtered.length > 0 && <p className="ld-lista-huomautus">{ui.board.note}</p>}
+                  {cards.length > 0 && readAt && <p className="ld-lista-huomautus" data-read-at={departures?.readAt}>{t.readNote.replace('{t}', readAt)}</p>}
                 </>
               )}
 
-              {filtered.length < 3 && (
-                <>
-                  {filtered.length === 0 && (
-                    <div className="ld-tyhja-kortti ld-tyhja-kortti--yksin" data-empty-state>
-                      <h3>{boardCopy?.emptyTitle ?? (offers.length > 0 && hasActiveFilter ? ui.empty.filteredTitle : ui.empty.title)}</h3>
-                      <p>{boardCopy?.emptyLead ?? (offers.length > 0 && hasActiveFilter ? ui.empty.filteredLead : ui.empty.lead)}</p>
-                      {offers.length > 0 && hasActiveFilter && (
-                        <div className="ld-tyhja-toiminnot">
-                          <button type="button" onClick={onResetFilter} className="ev-nappi ev-nappi--teko">
-                            {ui.empty.filteredCta}
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  <Alternatives filter={filter} now={now} />
-
-                  <div className="ld-tyhja-kortti ld-tyhja-kortti--appi ld-tyhja-kortti--yksin" data-app-notice>
-                    <h3>{ui.empty.appTitle}</h3>
-                    <p>{ui.empty.appLead}</p>
-                    <div className="ld-tyhja-toiminnot">
-                      <a
-                        href="https://app.laplandvibes.com/"
-                        target="_blank"
-                        rel="noopener"
-                        className="ev-nappi ev-nappi--yolla no-underline"
-                      >
-                        {ui.empty.appCta}
-                      </a>
-                    </div>
+              {total === 0 && wantsTours && departures && (
+                <div className="ld-tyhja-kortti ld-tyhja-kortti--yksin" data-empty-state={departures.status === 'error' ? 'error' : nearest?.scope ?? 'none'}>
+                  <h3>{departures.status === 'error' ? t.errorTitle : boardCopy?.emptyTitle ?? ui.empty.title}</h3>
+                  <p>
+                    {departures.status === 'error' ? t.errorLead
+                      : !nearest ? t.noneWeek
+                      : (nearest.scope === 'place' && filter.dest ? t.nearestPlace : nearest.scope === 'place' ? t.nearestSoon : t.nearestAny).replace('{when}', nearestWhen).replace('{place}', nearest.dest)}
+                  </p>
+                  <div className="ld-tyhja-toiminnot">
+                    {nearest?.scope === 'place' && (
+                      <button type="button" onClick={() => onChangeFilter({ when: nearest.when })} className="ev-nappi ev-nappi--teko" data-show-nearest>{t.showNearest}</button>
+                    )}
+                    {nearest?.scope === 'any' && !fixedDestination && (
+                      <button type="button" onClick={() => onChangeFilter({ dest: '', when: nearest.when })} className="ev-nappi ev-nappi--teko" data-show-nearest>{t.showAllPlaces}</button>
+                    )}
+                    <a href={alternativeLinks(lang, filter.dest, filter.when, now).tours} target="_blank" rel="sponsored nofollow noopener" className="ev-nappi ev-nappi--toinen no-underline" data-search-tours>{t.searchTours}</a>
                   </div>
-                </>
+                </div>
+              )}
+
+              {wantsStays && filtered.filter((o) => o.kind === 'room').length < 3 && <StayCards filter={filter} now={now} />}
+
+              {filtered.length < 3 && (
+                <div className="ld-tyhja-kortti ld-tyhja-kortti--appi ld-tyhja-kortti--yksin" data-app-notice>
+                  <h3>{ui.empty.appTitle}</h3>
+                  <p>{ui.empty.appLead}</p>
+                  <div className="ld-tyhja-toiminnot">
+                    <a href="https://app.laplandvibes.com/" target="_blank" rel="noopener" className="ev-nappi ev-nappi--yolla no-underline">
+                      {ui.empty.appCta}
+                    </a>
+                  </div>
+                </div>
               )}
             </>
           )}
         </div>
       </div>
     </section>
-  );
-}
-
-function Alternatives({ filter, now }: { filter: OfferFilter; now: number }) {
-  const lang = useLang();
-  const ui = DEALS_UI[lang];
-  const alt = DEALS_ALT[lang];
-  const place = filter.dest || ui.filter.placeAll;
-  const when =
-    filter.when === 'today' ? ui.filter.whenToday :
-    filter.when === 'tomorrow' ? ui.filter.whenTomorrow :
-    filter.when === 'week' ? ui.filter.whenWeek : ui.filter.whenAll;
-  const links = alternativeLinks(lang, filter.dest, filter.when, now);
-  const cards = [
-    { kind: 'hotels', title: alt.hotelsTitle, body: alt.hotelsBody, href: links.hotels, img: '/images/offer-rovaniemi-hotels.webp' },
-    { kind: 'tours', title: alt.toursTitle, body: alt.toursBody, href: links.tours, img: '/images/offer-package-family-rovaniemi.webp' },
-  ];
-  return (
-    <div className="ld-muut-paikat" data-alternatives>
-      <h3 className="ld-muut-paikat-otsikko">{alt.title}</h3>
-      <ul className="ld-korttirivi ld-korttirivi--vaihtoehdot" data-count={2}>
-        {cards.map((c) => (
-          <li key={c.kind} className="ld-kortti" data-alternative-card={c.kind}>
-            <div className="ld-kortti-kuva">
-              <img src={c.img} alt="" width={800} height={500} loading="eager" decoding="async" />
-            </div>
-            <div className="ld-kortti-runko">
-              <h4 className="ld-kortti-otsikko">{c.title}</h4>
-              <div className="ld-kortti-meta">
-                <span className="ld-kortti-laji">{place}</span>
-                <span>{when}</span>
-              </div>
-              <p className="ld-kortti-ala">{c.body}</p>
-              <div className="ld-kortti-pohja">
-                <p className="ld-muut-hintahuomio">{alt.priceNote}</p>
-                <a
-                  className="ld-varaa-nappi no-underline"
-                  href={c.href}
-                  target="_blank"
-                  rel="sponsored nofollow noopener"
-                  data-umami-event="lastminute_alt_click"
-                  data-umami-event-kind={c.kind}
-                >
-                  {alt.cta}
-                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
 

@@ -8,12 +8,11 @@ import PhotoCredits from '../components/PhotoCredits';
 import { AppPromoHero } from '../components/AppPromo';
 import { Nuoli, OsionOtsikko, taustat } from '../components/evOsat';
 import { useDealsFilter } from '../lib/useDealsFilter';
-import { filterOffers } from '../lib/lastMinute';
 import { useLastMinuteData } from '../lib/useLastMinuteData';
 import { useLang, useLocalePath, LANG_PREFIX } from '../i18n/useLang';
 import { SEO_META } from '../locales/seoMeta';
 import { DEALS_UI } from '../locales/dealsUi';
-import { DEALS_ALT } from '../locales/dealsAlt';
+import { boardCredits } from '../lib/boardCredits';
 import { OFFER_PHOTOS } from '../data/offerPhotos';
 
 export default function Hotels() {
@@ -25,16 +24,9 @@ export default function Hotels() {
 
   const { filter, updateFilter, resetFilter } = useDealsFilter('hotels', 'room');
   const data = useLastMinuteData('room');
-  const filtered = filterOffers(data.offers, filter, data.now);
 
   const credits = [
     { key: 'igloo-saariselka', label: OFFER_PHOTOS['igloo-saariselka'].place },
-    ...(filtered.length < 3
-      ? [
-          { key: 'rovaniemi-hotels', label: DEALS_ALT[lang].hotelsTitle },
-          { key: 'package-family-rovaniemi', label: DEALS_ALT[lang].toursTitle },
-        ]
-      : []),
     ...(data.isDemoMode
       ? [
           { key: 'levi-ski', label: OFFER_PHOTOS['levi-ski'].place },
@@ -106,7 +98,7 @@ export default function Hotels() {
         </div>
       </section>
 
-      <PhotoCredits items={credits} />
+      <PhotoCredits items={credits} extra={boardCredits(lang, [], filter)} />
       <NewsletterSection />
     </>
   );
