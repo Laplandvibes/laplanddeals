@@ -101,7 +101,7 @@ const es: SectionCopy = {
     },
     {
       title: 'Parte de #LaplandVibes',
-      body: 'Más de 27 sitios hermanos. Un ecosistema, una sola fuente de verdad.',
+      body: 'Más de 25 sitios hermanos. Un ecosistema, una sola fuente de verdad.',
     },
   ],
   newsletter: {

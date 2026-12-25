@@ -101,7 +101,7 @@ const ptBR: SectionCopy = {
     },
     {
       title: 'Parte do #LaplandVibes',
-      body: 'Mais de 27 sites parceiros. Um ecossistema, uma única fonte confiável.',
+      body: 'Mais de 25 sites parceiros. Um ecossistema, uma única fonte confiável.',
     },
   ],
   newsletter: {

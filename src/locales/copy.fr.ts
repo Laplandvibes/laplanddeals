@@ -101,7 +101,7 @@ const fr: SectionCopy = {
     },
     {
       title: 'Membre de #LaplandVibes',
-      body: 'Plus de 27 sites du réseau. Un seul écosystème, une seule source.',
+      body: 'Plus de 25 sites du réseau. Un seul écosystème, une seule source.',
     },
   ],
   newsletter: {

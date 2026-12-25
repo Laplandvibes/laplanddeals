@@ -105,7 +105,7 @@ const sv: SectionCopy = {
     },
     {
       title: 'En del av #LaplandVibes',
-      body: '27+ systersajter. Ett ekosystem, en enda källa att lita på.',
+      body: '25+ systersajter. Ett ekosystem, en enda källa att lita på.',
     },
   ],
   newsletter: {

@@ -101,7 +101,7 @@ const ja: SectionCopy = {
     },
     {
       title: '#LaplandVibes ネットワークの一員',
-      body: '27以上の姉妹サイト。一つのエコシステム、一つの信頼できる情報源です。',
+      body: '25以上の姉妹サイト。一つのエコシステム、一つの信頼できる情報源です。',
     },
   ],
   newsletter: {

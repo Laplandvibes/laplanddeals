@@ -101,7 +101,7 @@ const fi: SectionCopy = {
     },
     {
       title: 'Osa #LaplandVibes-verkostoa',
-      body: '27+ sisarsivustoa. Yksi ekosysteemi, yksi luotettava lähde.',
+      body: '25+ sisarsivustoa. Yksi ekosysteemi, yksi luotettava lähde.',
     },
   ],
   newsletter: {

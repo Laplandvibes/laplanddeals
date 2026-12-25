@@ -101,7 +101,7 @@ const nl: SectionCopy = {
     },
     {
       title: 'Onderdeel van #LaplandVibes',
-      body: '27+ zustersites. Eén ecosysteem, één betrouwbare bron.',
+      body: '25+ zustersites. Eén ecosysteem, één betrouwbare bron.',
     },
   ],
   newsletter: {

@@ -101,7 +101,7 @@ const de: SectionCopy = {
     },
     {
       title: 'Teil von #LaplandVibes',
-      body: '27+ Schwesterseiten. Ein Ökosystem, eine verlässliche Quelle.',
+      body: '25+ Schwesterseiten. Ein Ökosystem, eine verlässliche Quelle.',
     },
   ],
   newsletter: {
