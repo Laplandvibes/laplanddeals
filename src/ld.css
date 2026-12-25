@@ -514,6 +514,25 @@ body { background: var(--ev-lumi); color: var(--ev-teksti); }
 }
 
 /* ── Tyhjä lista + sovelluksen ilmoituskortti (Hero #3 & SEO #4) ── */
+/* ── Muut varattavat paikat, kun omia tarjouksia on alle 3 (Hero 25.12.2026) ── */
+.ld-muut-paikat { margin-top: 22px; }
+.ld-muut-paikat-otsikko {
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 750;
+  line-height: 1.18;
+  color: var(--ev-muste);
+}
+.ld-korttirivi--vaihtoehdot { margin-top: 0; }
+.ld-muut-hintahuomio {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ev-sivu);
+}
+.ld-tyhja-kortti--yksin { margin-top: 16px; }
+
 .ld-tyhja-kehys {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

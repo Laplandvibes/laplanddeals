@@ -39,8 +39,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ yö",
     perStay: "yhteensä",
     normally: "Normaalihinta",
-    bookHotel: "Varaa hotellilta",
-    callHotel: "Soita hotelliin",
+    bookHotel: "Varaa majoituspaikasta",
+    callHotel: "Soita majoituspaikkaan",
     showAll: (n) => `Näytä kaikki (${n})`,
     off: "−{n} %",
     roomType: {
@@ -51,7 +51,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Sviitti",
       apartment: "Huoneisto",
       cabin: "Mökki",
-      glass: "Lasi-iglu tai lasikattoinen huone",
+      glass: "Lasi-iglu",
     },
   },
   en: {
@@ -64,8 +64,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ night",
     perStay: "total",
     normally: "Normal price",
-    bookHotel: "Book with the hotel",
-    callHotel: "Call the hotel",
+    bookHotel: "Book with the property",
+    callHotel: "Call the property",
     showAll: (n) => `Show all (${n})`,
     off: "−{n}%",
     roomType: {
@@ -76,7 +76,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suite",
       apartment: "Apartment",
       cabin: "Cabin",
-      glass: "Glass igloo or glass-roofed room",
+      glass: "Glass igloo",
     },
   },
   de: {
@@ -89,8 +89,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ Nacht",
     perStay: "gesamt",
     normally: "Normalpreis",
-    bookHotel: "Beim Hotel buchen",
-    callHotel: "Hotel anrufen",
+    bookHotel: "Bei der Unterkunft buchen",
+    callHotel: "Unterkunft anrufen",
     showAll: (n) => `Alle anzeigen (${n})`,
     off: "−{n} %",
     roomType: {
@@ -101,7 +101,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suite",
       apartment: "Apartment",
       cabin: "Hütte",
-      glass: "Glas-Iglu oder Zimmer mit Glasdach",
+      glass: "Glas-Iglu",
     },
   },
   sv: {
@@ -114,8 +114,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ natt",
     perStay: "totalt",
     normally: "Ordinarie pris",
-    bookHotel: "Boka hos hotellet",
-    callHotel: "Ring hotellet",
+    bookHotel: "Boka hos boendet",
+    callHotel: "Ring boendet",
     showAll: (n) => `Visa alla (${n})`,
     off: "−{n} %",
     roomType: {
@@ -126,7 +126,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Svit",
       apartment: "Lägenhet",
       cabin: "Stuga",
-      glass: "Glasiglo eller rum med glastak",
+      glass: "Glasiglo",
     },
   },
   fr: {
@@ -139,8 +139,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ nuit",
     perStay: "au total",
     normally: "Prix normal",
-    bookHotel: "Réserver auprès de l’hôtel",
-    callHotel: "Appeler l’hôtel",
+    bookHotel: "Réserver auprès de l’hébergement",
+    callHotel: "Appeler l’hébergement",
     showAll: (n) => `Tout afficher (${n})`,
     off: "−{n} %",
     roomType: {
@@ -151,7 +151,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suite",
       apartment: "Appartement",
       cabin: "Chalet",
-      glass: "Igloo de verre ou chambre au toit vitré",
+      glass: "Igloo de verre",
     },
   },
   it: {
@@ -164,8 +164,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ notte",
     perStay: "in totale",
     normally: "Prezzo normale",
-    bookHotel: "Prenota con l’hotel",
-    callHotel: "Chiama l’hotel",
+    bookHotel: "Prenota con la struttura",
+    callHotel: "Chiama la struttura",
     showAll: (n) => `Mostra tutte (${n})`,
     off: "−{n}%",
     roomType: {
@@ -176,7 +176,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suite",
       apartment: "Appartamento",
       cabin: "Baita",
-      glass: "Igloo di vetro o camera con tetto in vetro",
+      glass: "Igloo di vetro",
     },
   },
   es: {
@@ -189,8 +189,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ noche",
     perStay: "en total",
     normally: "Precio normal",
-    bookHotel: "Reservar con el hotel",
-    callHotel: "Llamar al hotel",
+    bookHotel: "Reservar con el alojamiento",
+    callHotel: "Llamar al alojamiento",
     showAll: (n) => `Ver todas (${n})`,
     off: "−{n} %",
     roomType: {
@@ -201,7 +201,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suite",
       apartment: "Apartamento",
       cabin: "Cabaña",
-      glass: "Iglú de cristal o habitación con techo de cristal",
+      glass: "Iglú de cristal",
     },
   },
   nl: {
@@ -214,8 +214,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ nacht",
     perStay: "totaal",
     normally: "Normale prijs",
-    bookHotel: "Boek bij het hotel",
-    callHotel: "Bel het hotel",
+    bookHotel: "Boek bij de accommodatie",
+    callHotel: "Bel de accommodatie",
     showAll: (n) => `Alles tonen (${n})`,
     off: "−{n}%",
     roomType: {
@@ -226,7 +226,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suite",
       apartment: "Appartement",
       cabin: "Hut",
-      glass: "Glazen iglo of kamer met glazen dak",
+      glass: "Glazen iglo",
     },
   },
   "pt-BR": {
@@ -239,8 +239,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ noite",
     perStay: "no total",
     normally: "Preço normal",
-    bookHotel: "Reservar com o hotel",
-    callHotel: "Ligar para o hotel",
+    bookHotel: "Reservar com a hospedagem",
+    callHotel: "Ligar para a hospedagem",
     showAll: (n) => `Ver todos (${n})`,
     off: "−{n}%",
     roomType: {
@@ -251,7 +251,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "Suíte",
       apartment: "Apartamento",
       cabin: "Cabana",
-      glass: "Iglu de vidro ou quarto com teto de vidro",
+      glass: "Iglu de vidro",
     },
   },
   ja: {
@@ -264,8 +264,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "／1泊",
     perStay: "合計",
     normally: "通常料金",
-    bookHotel: "ホテルで予約",
-    callHotel: "ホテルに電話",
+    bookHotel: "宿泊施設で予約",
+    callHotel: "宿泊施設に電話",
     showAll: (n) => `すべて表示（${n}件）`,
     off: "{n}%オフ",
     roomType: {
@@ -276,7 +276,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "スイート",
       apartment: "アパートメント",
       cabin: "コテージ",
-      glass: "グラスイグルーまたはガラス屋根の客室",
+      glass: "グラスイグルー",
     },
   },
   "zh-CN": {
@@ -289,8 +289,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "／晚",
     perStay: "总价",
     normally: "原价",
-    bookHotel: "向酒店预订",
-    callHotel: "致电酒店",
+    bookHotel: "向住宿预订",
+    callHotel: "致电住宿",
     showAll: (n) => `查看全部（${n}）`,
     off: "省{n}%",
     roomType: {
@@ -301,7 +301,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "套房",
       apartment: "公寓",
       cabin: "木屋",
-      glass: "玻璃冰屋或玻璃屋顶客房",
+      glass: "玻璃冰屋",
     },
   },
   ko: {
@@ -314,8 +314,8 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
     perNight: "/ 1박",
     perStay: "총액",
     normally: "정상가",
-    bookHotel: "호텔에서 예약",
-    callHotel: "호텔에 전화",
+    bookHotel: "숙소에서 예약",
+    callHotel: "숙소에 전화",
     showAll: (n) => `모두 보기 (${n})`,
     off: "{n}% 할인",
     roomType: {
@@ -326,7 +326,7 @@ export const LASTMINUTE_ROOMS: Record<Lang, LastMinuteRoomsCopy> = {
       suite: "스위트룸",
       apartment: "아파트먼트",
       cabin: "통나무집",
-      glass: "글래스 이글루 또는 유리 지붕 객실",
+      glass: "글래스 이글루",
     },
   },
 };

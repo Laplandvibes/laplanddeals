@@ -13,6 +13,7 @@ import { filterOffers } from '../lib/lastMinute';
 import { useLang, useLocalePath, LANG_PREFIX, type Lang } from '../i18n/useLang';
 import { COPY } from '../locales/copy';
 import { DEALS_UI } from '../locales/dealsUi';
+import { DEALS_ALT } from '../locales/dealsAlt';
 import { OFFER_PHOTOS, isSummerSeason } from '../data/offerPhotos';
 
 // <title> and description per locale (read by scripts/_prerender_routes.mjs from these const blocks).
@@ -54,7 +55,7 @@ export default function Home() {
     'zh-CN': '/cn', ko: '/kr', fr: '/fr', it: '/it', nl: '/nl', sv: '/sv',
   };
   const path = pathSeg[lang] || '/';
-  const heroKey = isSummerSeason() ? 'home-hero-summer' : 'flight-hel-kao';
+  const heroKey = isSummerSeason() ? 'home-hero-summer' : 'package-aurora-week';
 
   const faqSchema = {
     '@type': 'FAQPage',
@@ -82,7 +83,13 @@ export default function Home() {
   const credits = [
     { key: heroKey, label: OFFER_PHOTOS[heroKey].place },
     { key: 'yllas-cabins', label: ui.browse.hotelsTitle },
-    { key: 'aurora-hunts', label: ui.browse.activitiesTitle },
+    { key: 'ice-fishing', label: ui.browse.activitiesTitle },
+    ...(filtered.length < 3
+      ? [
+          { key: 'rovaniemi-hotels', label: DEALS_ALT[lang].hotelsTitle },
+          { key: 'package-family-rovaniemi', label: DEALS_ALT[lang].toursTitle },
+        ]
+      : []),
     ...(data.isDemoMode
       ? [
           { key: 'levi-ski', label: OFFER_PHOTOS['levi-ski'].place },
@@ -170,7 +177,7 @@ export default function Home() {
 
             <Link to={to('/activities')} className="ev-kortti no-underline">
               <div className="ev-kortti-kuva">
-                <img src="/images/offer-aurora-hunts.webp" alt="" width={800} height={500} loading="lazy" decoding="async" />
+                <img src="/images/offer-ice-fishing.webp" alt="" width={800} height={500} loading="lazy" decoding="async" />
               </div>
               <div className="ev-kortti-teksti">
                 <h3>{ui.browse.activitiesTitle}</h3>

@@ -32,7 +32,8 @@ async function capture(name, urlPath, width, height, opts = {}) {
   page.on('pageerror', (e) => errs.push(String(e)));
 
   await page.goto(`${BASE}${urlPath}`, { waitUntil: 'networkidle', timeout: 45000 });
-  await page.waitForSelector('h1', { timeout: 15000 });
+  await page.waitForSelector('main h1', { timeout: 20000 });
+  await page.waitForFunction(() => { const p = document.getElementById('lv-prerender'); return !p || getComputedStyle(p).display === 'none'; }, null, { timeout: 15000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
@@ -94,6 +95,7 @@ await capture('home-fi-390', '/fi/', 390, 844);
 await capture('home-fi-hero-390', '/fi/', 390, 844, { aboveFold: true });
 await capture('home-fi-1280', '/fi/', 1280, 800);
 await capture('home-fi-hero-1280', '/fi/', 1280, 800, { aboveFold: true });
+await capture('home-fi-hero-1920', '/fi/', 1920, 1000, { aboveFold: true });
 await capture('home-fi-1920', '/fi/', 1920, 1000);
 await capture('home-fi-2560', '/fi/', 2560, 1270);
 await capture('home-fi-hero-2560', '/fi/', 2560, 1270, { aboveFold: true });
@@ -102,6 +104,8 @@ await capture('home-fi-cookie-390', '/fi/', 390, 844, { aboveFold: true, keepCoo
 // Empty state screenshots
 await capture('home-fi-empty-390', '/fi/?empty=1', 390, 844);
 await capture('home-fi-empty-1280', '/fi/?empty=1', 1280, 800);
+await capture('home-fi-empty-1920', '/fi/?empty=1', 1920, 1000);
+await capture('home-fi-empty-2560', '/fi/?empty=1', 2560, 1270);
 
 // Other languages
 await capture('home-en-1280', '/', 1280, 800);
@@ -141,10 +145,15 @@ await capture('summer-fi-1280', '/fi/summer/', 1280, 800);
   await page.getByRole('button', { name: /^(Hylkää|Vain välttämättömät)/ }).first().click({ timeout: 1200 }).catch(() => {});
 
   const initialCards = await page.locator('[data-offer-card]').count();
+  const initialAlt = await page.locator('[data-alternative-card]').count();
   await page.selectOption('select[data-filter="kind"]', 'room');
   const roomCards = await page.locator('[data-offer-card]').count();
+  const roomAlt = await page.locator('[data-alternative-card]').count();
   await page.selectOption('select[data-filter="dest"]', 'Levi');
   const leviRoomCards = await page.locator('[data-offer-card]').count();
+  const altCards = await page.locator('[data-alternative-card]').count();
+  const altHrefs = await page.locator('[data-alternative-card] a').evaluateAll((els) => els.map((e) => e.getAttribute('href') || ''));
+  const altText = await page.locator('[data-alternatives]').innerText().catch(() => '');
 
   // Navigate to /fi/hotels/ and hit browser Back -> selections must persist!
   await page.locator('header a[href="/fi/hotels/"]').first().click();
@@ -162,9 +171,18 @@ await capture('summer-fi-1280', '/fi/summer/', 1280, 800);
   await page.locator('.lvuk button[type="submit"]').click();
   await page.waitForTimeout(400);
 
-  report.checks.push({ initialCards, roomCards, leviRoomCards, kindAfterBack, destAfterBack, interceptedNl });
+  report.checks.push({ initialCards, roomCards, leviRoomCards, initialAlt, roomAlt, altCards, altHrefs, kindAfterBack, destAfterBack, interceptedNl });
   if (!(initialCards === 6 && roomCards === 3 && leviRoomCards === 1)) {
     report.failures.push(`filter counts unexpected: ${initialCards}/${roomCards}/${leviRoomCards}`);
+  }
+  if (!(initialAlt === 0 && roomAlt === 0 && altCards === 2)) {
+    report.failures.push(`alternative cards unexpected: ${initialAlt}/${roomAlt}/${altCards}`);
+  }
+  if (!altText.includes('Muut vapaat paikat samoille päiville') || !altText.includes('Hinta ja vapaat paikat näkyvät varaussivulla.')) {
+    report.failures.push('alternative copy missing');
+  }
+  if (!altHrefs.every((h) => h.startsWith('https://go.laplandvibes.com/go/'))) {
+    report.failures.push(`alternative hrefs unexpected: ${altHrefs.join(', ')}`);
   }
   if (kindAfterBack !== 'room' || destAfterBack !== 'Levi') {
     report.failures.push(`Back button lost filter: kind=${kindAfterBack}, dest=${destAfterBack}`);
@@ -172,6 +190,35 @@ await capture('summer-fi-1280', '/fi/summer/', 1280, 800);
   if (!interceptedNl || interceptedNl.email !== 'testi@esimerkki.fi') {
     report.failures.push('Newsletter form POST was not intercepted');
   }
+  await ctx.close();
+}
+
+// 3. Slow 4G: raw prerender text must not be visible to a JS browser.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fi-FI', timezoneId: 'Europe/Helsinki' });
+  await ctx.addInitScript(() => {
+    window.__rawVisibleMs = null;
+    window.__appMs = null;
+    const check = () => {
+      const el = document.getElementById('lv-prerender');
+      if (el && window.__rawVisibleMs === null) {
+        const cs = getComputedStyle(el);
+        if (cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0') window.__rawVisibleMs = Math.round(performance.now());
+      }
+      if (window.__appMs === null && document.querySelector('main h1')) window.__appMs = Math.round(performance.now());
+    };
+    setInterval(check, 20);
+  });
+  const page = await ctx.newPage();
+  const client = await ctx.newCDPSession(page);
+  await client.send('Network.enable');
+  await client.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8, cacheDisabled: false });
+  await page.goto(`${BASE}/fi/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForSelector('main h1', { timeout: 45000 });
+  await page.waitForTimeout(1200);
+  const slow = await page.evaluate(() => ({ rawVisibleMs: window.__rawVisibleMs, appMs: window.__appMs, loadMs: Math.round(performance.now()) }));
+  report.slow4g = slow;
+  if (slow.rawVisibleMs !== null && slow.rawVisibleMs > 1000) report.failures.push(`slow 4G raw text visible ${slow.rawVisibleMs} ms`);
   await ctx.close();
 }
 

@@ -1119,11 +1119,19 @@ interface SharedFooterProps {
 
 // In-page contact form modal. Replaces the old mailto: links (which opened the
 // OS "choose an app" dialog). Posts to the hub send-contact-email edge function.
+/**
+ * Kesken jäänyt viesti säilyy (25.12.2026). Ikkuna sulkeutuu ohi painamalla, Escillä ja ruksista, ja ennen kirjoitettu
+ * teksti katosi samalla. Nyt se odottaa samassa aiheessa, kun ikkuna avataan uudelleen, myös toisella sivulla.
+ * Vain muistissa, ei evästettä eikä selaimen tallennustilaa: sivun lataus tai välilehden sulkeminen tyhjentää sen, ja
+ * lähetetty viesti poistaa luonnoksensa. `subject` on null, kun lukija ei ole muuttanut valmista aihetta.
+ */
+const contactDrafts: Partial<Record<ContactKind, { name: string; email: string; subject: string | null; message: string }>> = {};
+
 function ContactModal({ kind, title, c, lang, onClose }: { kind: ContactKind; title: string; c: ContactFormCopy; lang: string; onClose: () => void }) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState(c.subj[kind]);
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState(contactDrafts[kind]?.name ?? '');
+  const [email, setEmail] = useState(contactDrafts[kind]?.email ?? '');
+  const [subject, setSubject] = useState(contactDrafts[kind]?.subject ?? c.subj[kind]);
+  const [message, setMessage] = useState(contactDrafts[kind]?.message ?? '');
   const [website, setWebsite] = useState(''); // honeypot, humans leave blank
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [err, setErr] = useState('');
@@ -1133,6 +1141,11 @@ function ContactModal({ kind, title, c, lang, onClose }: { kind: ContactKind; ti
   const funnelData = { kind };
   const startTracked = useRef(false);
   useEffect(() => { track('contact_view', { kind }); }, [kind]);
+  const ownSubject = subject === c.subj[kind] ? null : subject;
+  useEffect(() => {
+    if (status === 'success' || !(name || email || message || ownSubject)) delete contactDrafts[kind];
+    else contactDrafts[kind] = { name, email, subject: ownSubject, message };
+  }, [kind, name, email, ownSubject, message, status]);
   const trackStart = () => {
     verify.start();
     if (startTracked.current) return;
@@ -1205,7 +1218,7 @@ function ContactModal({ kind, title, c, lang, onClose }: { kind: ContactKind; ti
     }
   }
 
-  const inputStyle: React.CSSProperties = { width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid rgba(0,47,108,0.25)', fontSize: 14, color: '#1f2937', background: '#fff', outline: 'none' };
+  const inputStyle: React.CSSProperties = { width: '100%', padding: '10px 12px', borderRadius: 8, border: '1.5px solid rgba(0,47,108,0.25)', fontSize: 16 /* alle 16 px saa iPhonen zoomaamaan sivun */, color: '#1f2937', background: '#fff', outline: 'none' };
   const labelStyle: React.CSSProperties = { fontSize: 12, fontWeight: 600, color: BLUE, marginBottom: 4, display: 'block' };
 
   return (
@@ -1258,7 +1271,7 @@ function ContactModal({ kind, title, c, lang, onClose }: { kind: ContactKind; ti
               />
               <div ref={verify.ref} />
               {verify.failed && <TurnstileFallback lang={lang} form="contact" subject={subject.trim()} body={message.trim()} />}
-              {status === 'error' && <p style={{ color: '#dc2626', fontSize: 13, marginBottom: 12 }}>{err}</p>}
+              {status === 'error' && <p role="alert" style={{ color: '#B91C1C', fontSize: 15, lineHeight: 1.45, marginBottom: 12 }}>{err}</p>}
               <button
                 type="submit" disabled={status === 'sending'}
                 style={{ width: '100%', background: status === 'sending' ? PINK_FILL_HOVER : PINK_FILL, color: '#fff', border: 'none', borderRadius: 999, padding: '13px', fontSize: 14, fontWeight: 700, cursor: status === 'sending' ? 'wait' : 'pointer', minHeight: 48 }}

@@ -153,14 +153,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Näin viime hetken paikat toimivat',
-      lead: 'Sivu toimii suorana linjana Lapin yrittäjiltä matkailijalle. Tarjoukset tulevat suoraan majoittajilta ja retkijärjestäjiltä.',
+      lead: 'Yrittäjä ilmoittaa vapaan paikan itse, ja sinä varaat sen suoraan häneltä.',
       steps: [
         {
           title: 'Yrittäjä ilmoittaa vapaan paikan',
           body: 'Kun hotellihuone vapautuu peruutuksen takia tai retkelle jää muutama tyhjä paikka, yrittäjä julkaisee sen tänne omalla alennetulla hinnallaan.',
         },
         {
-          title: 'Rehellinen vertailuhinta ja voimassaolo',
+          title: 'Normaalihinta näkyy aina vieressä',
           body: 'Yliviivattu hinta on aina yrittäjän oma normaalihinta. Jäljellä oleva paikkamäärä näytetään vain, kun luku tulee suoraan varauskalenterista, ja päättynyt tarjous poistuu itsestään.',
         },
         {
@@ -170,7 +170,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Selaa lajin mukaan',
+      title: 'Katso huoneet tai retket erikseen',
       lead: 'Voit avata pelkät majoitukset tai pelkät retkipaikat omilta sivuiltaan.',
       hotelsTitle: 'Huoneet ja mökit alennuksella',
       hotelsBody: 'Hotellit ja mökinomistajat ilmoittavat vapaat yöt suoraan tänne. Varaat huoneen tai mökin suoraan majoituspaikasta.',
@@ -189,7 +189,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Jokainen huone- tai mökkitarjous vie majoittajan omaan varaukseen tai puhelinnumeroon. Sopimus, maksu ja peruutusehdot sovitaan suoraan majoituspaikan kanssa.',
         },
         {
-          title: 'Hinnat näkyvät aina rehellisesti',
+          title: 'Normaalihinta ja tarjoushinta rinnakkain',
           body: 'Kortissa näkyy yrittäjän oma normaalihinta ja viime hetken hinta joko yötä kohden tai koko majoitusjaksolle. Päättynyt tarjous katoaa listalta automaattisesti.',
         },
         {
@@ -227,7 +227,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'Milloin Lappiin matkustaminen on edullisinta?',
-          a: 'Edullisimmat jaksot ovat yleensä tammikuun puoliväli, huhtikuun loppupuoli sekä kesä ja alkusyksy. Joulukuu ja helmikuun lopun hiihtolomaviikot ovat vilkkaimpia. Lisää kausien hintaeroista löydät LaplandStaysin majoitusoppaasta.',
+          a: 'Hotellihuoneet ovat Lapissa halvimmillaan toukokuusta elokuuhun, keskimäärin noin 100 euroa yöltä. Talven edullisin kuukausi on huhtikuu, keskimäärin 145 euroa. Joulukuu on kallein. Luvut ovat Tilastokeskuksen.',
           links: ['stays', 'hotels'],
         },
         {
@@ -309,14 +309,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'How last-minute places work',
-      lead: 'A direct line from Lapland’s hotels, cabin owners and tour operators to travellers.',
+      lead: 'The operator posts the free place themselves, and you book it directly with them.',
       steps: [
         {
           title: 'Operators post open places directly',
           body: 'When a hotel room opens after a cancellation or a safari leaves with empty seats, the company posts it here at its own reduced price.',
         },
         {
-          title: 'Honest comparison prices and live expiry',
+          title: 'The normal price is always shown alongside',
           body: 'The struck-through price is always the company’s real normal price. Remaining seats appear only when read from the booking calendar, and expired offers vanish automatically.',
         },
         {
@@ -326,7 +326,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Browse by type',
+      title: 'See rooms and tours separately',
       lead: 'Open rooms and cabins or tour places on their own dedicated pages.',
       hotelsTitle: 'Last-minute rooms and cabins',
       hotelsBody: 'Hotels and cabin owners list their unsold nights directly here. You book straight with the place where you stay.',
@@ -345,7 +345,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Every room or cabin card links to the property’s own booking page or phone number. Payment and cancellation terms are handled directly with the host.',
         },
         {
-          title: 'Clear normal and reduced prices',
+          title: 'Normal price and offer price side by side',
           body: 'Each card displays the host’s own normal price alongside the last-minute rate per night or per stay. Once the check-in day or expiry passes, the offer disappears.',
         },
         {
@@ -383,7 +383,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'What is the cheapest time to go to Lapland?',
-          a: 'The lowest prices are usually in mid-January, late April, summer and early autumn. December and late February are peak weeks. You can compare regions and seasonal rates in our LaplandStays guide.',
+          a: 'Hotel rooms in Lapland are cheapest from May to August, about 100 euros a night on average. April is the cheapest winter month, at 145 euros on average. December is the most expensive. The figures come from Statistics Finland.',
           links: ['stays', 'hotels'],
         },
         {
@@ -465,14 +465,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Så fungerar sista minuten-platser',
-      lead: 'En direkt väg från Lapplands hotell, stugägare och turarrangörer till dig som reser.',
+      lead: 'Företaget lägger självt ut den lediga platsen, och du bokar den direkt hos dem.',
       steps: [
         {
           title: 'Företagen lägger ut lediga platser direkt',
           body: 'När ett hotellrum blir ledigt efter en avbokning eller en tur har tomma platser läggs erbjudandet ut här till nedsatt pris.',
         },
         {
-          title: 'Ärligt jämförpris och automatisk utgång',
+          title: 'Normalpriset visas alltid bredvid',
           body: 'Det överstrukna priset är alltid företagets eget ordinarie pris. Antalet platser kvar visas bara när siffran kommer från bokningskalendern.',
         },
         {
@@ -482,7 +482,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Bläddra efter typ',
+      title: 'Se rum och turer var för sig',
       lead: 'Öppna enbart boenden eller enbart turer på sina egna sidor.',
       hotelsTitle: 'Rum och stugor till nedsatt pris',
       hotelsBody: 'Hotell och stugägare lägger ut lediga nätter här. Du bokar direkt hos boendet.',
@@ -501,7 +501,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Varje rumskort leder till boendets egen bokningssida eller telefon. Betalning och avbokningsvillkor sköts direkt med värden.',
         },
         {
-          title: 'Tydligt normalpris och nedsatt pris',
+          title: 'Normalpris och erbjudandepris sida vid sida',
           body: 'Kortet visar boendets eget normalpris och sista minuten-priset per natt eller per vistelse. Utgångna erbjudanden försvinner automatiskt.',
         },
         {
@@ -539,7 +539,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'När är det billigast att resa till Lappland?',
-          a: 'De lägsta priserna brukar ligga i mitten av januari, slutet av april samt sommar och tidig höst. December och slutet av februari är högsäsong. Läs mer om säsongs priser på LaplandStays.',
+          a: 'Hotellrum i Lappland är billigast från maj till augusti, i snitt omkring 100 euro per natt. Den billigaste vintermånaden är april, i snitt 145 euro. December är dyrast. Siffrorna kommer från Statistikcentralen i Finland.',
           links: ['stays', 'hotels'],
         },
         {
@@ -621,14 +621,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'So funktionieren Last-Minute-Plätze',
-      lead: 'Der direkte Weg von Hotels, Hüttenvermietern und Veranstaltern in Lappland zu Ihnen.',
+      lead: 'Der Anbieter stellt den freien Platz selbst ein, und Sie buchen ihn direkt bei ihm.',
       steps: [
         {
           title: 'Anbieter melden freie Plätze selbst',
           body: 'Wird ein Zimmer nach einer Stornierung frei oder hat eine Safari noch Plätze, stellt der Anbieter das Angebot hier direkt mit Rabatt ein.',
         },
         {
-          title: 'Echter Vergleichspreis und automatischer Ablauf',
+          title: 'Der Normalpreis steht immer daneben',
           body: 'Der durchgestrichene Preis ist immer der reguläre Preis des Anbieters. Restplätze werden nur angezeigt, wenn die Zahl direkt aus dem Buchungskalender kommt.',
         },
         {
@@ -638,7 +638,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Nach Art filtern',
+      title: 'Zimmer und Touren getrennt ansehen',
       lead: 'Öffnen Sie nur Unterkünfte oder nur Touren auf der jeweiligen Seite.',
       hotelsTitle: 'Zimmer und Hütten mit Rabatt',
       hotelsBody: 'Hotels und Hüttenvermieter stellen freie Nächte selbst ein. Sie buchen direkt bei der Unterkunft.',
@@ -657,7 +657,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Jede Karte führt zur eigenen Buchungsseite oder Telefonnummer der Unterkunft. Zahlung und Stornobedingungen laufen direkt über den Gastgeber.',
         },
         {
-          title: 'Transparenter Normal- und Aktionspreis',
+          title: 'Normalpreis und Angebotspreis nebeneinander',
           body: 'Sie sehen den regulären Preis neben dem Last-Minute-Preis pro Nacht oder Aufenthalt. Abgelaufene Angebote verschwinden automatisch.',
         },
         {
@@ -695,7 +695,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'Wann ist eine Reise nach Lappland am günstigsten?',
-          a: 'Die niedrigsten Preise finden sich meist Mitte Januar, Ende April sowie im Sommer und Frühherbst. Dezember und Ende Februar sind Hochsaison. Einen Überblick zu Regionen und Saisonpreisen finden Sie bei LaplandStays.',
+          a: 'Hotelzimmer in Lappland sind von Mai bis August am günstigsten, im Schnitt rund 100 Euro pro Nacht. Der günstigste Wintermonat ist der April mit durchschnittlich 145 Euro. Am teuersten ist der Dezember. Die Zahlen stammen vom finnischen Statistikamt.',
           links: ['stays', 'hotels'],
         },
         {
@@ -777,14 +777,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Comment fonctionnent les places de dernière minute',
-      lead: 'Un lien direct entre les professionnels de Laponie et les voyageurs.',
+      lead: 'Le prestataire publie lui-même la place libre, et vous la réservez directement auprès de lui.',
       steps: [
         {
           title: 'Les professionnels publient leurs places libres',
           body: 'Lorsqu’une chambre se libère après une annulation ou qu’un départ compte encore des sièges vides, l’entreprise publie son tarif réduit ici.',
         },
         {
-          title: 'Prix de référence réel et retrait automatique',
+          title: 'Le prix normal est toujours affiché à côté',
           body: 'Le prix barré correspond toujours au tarif normal du prestataire. Le nombre de places restantes n’apparaît que lorsqu’il provient du calendrier.',
         },
         {
@@ -794,7 +794,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Parcourir par catégorie',
+      title: 'Voir les chambres et les excursions séparément',
       lead: 'Accédez uniquement aux hébergements ou uniquement aux excursions.',
       hotelsTitle: 'Chambres et chalets en promotion',
       hotelsBody: 'Les hébergements publient leurs nuits libres ici. Vous réservez directement auprès de l’établissement.',
@@ -813,7 +813,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Chaque carte renvoie vers le site ou le téléphone de l’établissement. Le paiement et les conditions sont convenus directement avec l’hôte.',
         },
         {
-          title: 'Tarif normal et prix réduit clairement affichés',
+          title: 'Prix normal et prix de l’offre côte à côte',
           body: 'Le tarif normal du propriétaire figure à côté du prix réduit par nuit ou par séjour. Les offres expirées disparaissent automatiquement.',
         },
         {
@@ -851,7 +851,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'Quelle est la période la moins chère pour aller en Laponie ?',
-          a: 'Les tarifs les plus doux se trouvent généralement mi-janvier, fin avril, en été et au début de l’automne. Décembre et fin février sont les périodes les plus demandées. Consultez LaplandStays pour comparer les régions.',
+          a: 'Les chambres d’hôtel en Laponie sont les moins chères de mai à août, environ 100 euros la nuit en moyenne. Le mois d’hiver le plus avantageux est avril, avec 145 euros en moyenne. Décembre est le plus cher. Les chiffres viennent de l’institut finlandais de statistique.',
           links: ['stays', 'hotels'],
         },
         {
@@ -933,14 +933,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Cómo funcionan las plazas de última hora',
-      lead: 'Contacto directo entre los negocios locales de Laponia y el viajero.',
+      lead: 'El negocio publica la plaza libre y usted la reserva directamente con él.',
       steps: [
         {
           title: 'Los negocios publican sus huecos libres',
           body: 'Cuando se cancela una noche o quedan plazas sin ocupar en una excursión, el proveedor la publica aquí con descuento.',
         },
         {
-          title: 'Precio normal real y cierre automático',
+          title: 'El precio normal aparece siempre al lado',
           body: 'El precio tachado es siempre la tarifa habitual del negocio. El número de plazas restantes solo aparece si procede del calendario.',
         },
         {
@@ -950,7 +950,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Explorar por tipo',
+      title: 'Ver habitaciones y excursiones por separado',
       lead: 'Consulte solo alojamientos o solo excursiones en su propia página.',
       hotelsTitle: 'Habitaciones y cabañas con descuento',
       hotelsBody: 'Hoteles y cabañas publican aquí sus noches disponibles. Reserva directa con el alojamiento.',
@@ -969,7 +969,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Cada tarjeta lleva a la web o al teléfono del hotel o cabaña. Pago y condiciones se tratan directamente con el anfitrión.',
         },
         {
-          title: 'Precio normal y tarifa reducida claros',
+          title: 'Precio normal y precio de la oferta uno al lado del otro',
           body: 'Verá el precio habitual junto a la oferta por noche o estancia. Las fechas pasadas se retiran solas.',
         },
         {
@@ -1007,7 +1007,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: '¿Cuál es la época más barata para viajar a Laponia?',
-          a: 'Los precios más bajos suelen darse a mediados de enero, finales de abril, en verano y a principios de otoño. Diciembre y finales de febrero son temporada alta. En LaplandStays puede comparar zonas y temporadas.',
+          a: 'Las habitaciones de hotel en Laponia son más baratas de mayo a agosto, unos 100 euros por noche de media. El mes de invierno más barato es abril, con 145 euros de media. Diciembre es el más caro. Los datos son del instituto de estadística de Finlandia.',
           links: ['stays', 'hotels'],
         },
         {
@@ -1089,14 +1089,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Come funzionano i posti last minute',
-      lead: 'Un collegamento diretto tra gli operatori della Lapponia e chi viaggia.',
+      lead: 'L’operatore pubblica il posto libero e Lei lo prenota direttamente da lui.',
       steps: [
         {
           title: 'Gli operatori pubblicano i posti liberi',
           body: 'Quando una camera si libera per una disdetta o un’escursione ha ancora posti, la struttura la inserisce qui a prezzo ridotto.',
         },
         {
-          title: 'Prezzo normale reale e rimozione automatica',
+          title: 'Il prezzo normale è sempre indicato accanto',
           body: 'Il prezzo barrato è sempre la tariffa normale dell’operatore. I posti rimasti compaiono solo se provengono dal calendario.',
         },
         {
@@ -1106,7 +1106,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Sfoglia per categoria',
+      title: 'Vedi camere ed escursioni separatamente',
       lead: 'Consulti solo gli alloggi o solo le escursioni nelle rispettive pagine.',
       hotelsTitle: 'Camere e baite a prezzo ridotto',
       hotelsBody: 'Hotel e baite pubblicano qui le loro notti libere. Prenotazione diretta con la struttura.',
@@ -1125,7 +1125,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Ogni scheda rimanda al sito o al telefono della struttura. Pagamento e condizioni sono gestiti direttamente con l’ospitante.',
         },
         {
-          title: 'Prezzo normale e offerta ben visibili',
+          title: 'Prezzo normale e prezzo dell’offerta affiancati',
           body: 'Accanto al prezzo scontato per notte o soggiorno compare sempre la tariffa normale. Le offerte scadute scompaiono automaticamente.',
         },
         {
@@ -1163,7 +1163,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'Qual è il periodo più economico per andare in Lapponia?',
-          a: 'Le tariffe più convenienti si trovano di solito a metà gennaio, fine aprile, in estate e inizio autunno. Dicembre e fine febbraio sono alta stagione. Su LaplandStays trova il confronto tra regioni.',
+          a: 'In Lapponia le camere d’hotel costano meno da maggio ad agosto, in media circa 100 euro a notte. Il mese invernale più conveniente è aprile, con 145 euro in media. Dicembre è il più caro. I dati sono dell’istituto di statistica finlandese.',
           links: ['stays', 'hotels'],
         },
         {
@@ -1245,14 +1245,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Zo werken lastminute-plekken',
-      lead: 'Rechtstreeks van hotels, huisjesverhuurders en aanbieders in Lapland naar u.',
+      lead: 'De aanbieder plaatst de vrije plek zelf en u boekt die rechtstreeks bij hem.',
       steps: [
         {
           title: 'Aanbieders plaatsen vrije plekken zelf',
           body: 'Komt er een kamer vrij door een annulering of blijven er plaatsen over op een tocht, dan zet de aanbieder die hier met korting neer.',
         },
         {
-          title: 'Eerlijke vergelijkingsprijs en automatische verwijdering',
+          title: 'De normale prijs staat altijd ernaast',
           body: 'De doorgestreepte prijs is altijd het eigen normale tarief van de aanbieder. Resterende plaatsen verschijnen alleen wanneer het aantal uit de boekingskalender komt.',
         },
         {
@@ -1262,7 +1262,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Blader op categorie',
+      title: 'Bekijk kamers en excursies apart',
       lead: 'Open alleen accommodaties of alleen excursies op hun eigen pagina.',
       hotelsTitle: 'Kamers en huisjes met korting',
       hotelsBody: 'Hotels en verhuurders plaatsen hier zelf vrije nachten. U boekt rechtstreeks bij de accommodatie.',
@@ -1281,7 +1281,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Elke kaart verwijst naar de eigen boekingspagina of het telefoonnummer van de accommodatie. Betaling en voorwaarden regelt u direct met de verhuurder.',
         },
         {
-          title: 'Normale prijs en korting duidelijk zichtbaar',
+          title: 'Normale prijs en actieprijs naast elkaar',
           body: 'U ziet de reguliere prijs naast het lastminute-tarief per nacht of verblijf. Verlopen aanbiedingen verdwijnen vanzelf.',
         },
         {
@@ -1319,7 +1319,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'Wanneer is Lapland het goedkoopst?',
-          a: 'De laagste prijzen liggen meestal half januari, eind april, in de zomer en het vroege najaar. December en eind februari zijn hoogseizoen. Op LaplandStays vergelijkt u regio’s en seizoenen.',
+          a: 'Hotelkamers in Lapland zijn van mei tot en met augustus het goedkoopst, gemiddeld ongeveer 100 euro per nacht. De voordeligste wintermaand is april, met gemiddeld 145 euro. December is het duurst. De cijfers komen van het Finse bureau voor de statistiek.',
           links: ['stays', 'hotels'],
         },
         {
@@ -1401,14 +1401,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: 'Como funcionam as vagas de última hora',
-      lead: 'Canal direto dos empreendedores da Lapônia para quem viaja.',
+      lead: 'O operador publica a vaga livre e você reserva diretamente com ele.',
       steps: [
         {
           title: 'Empresas anunciam vagas livres diretamente',
           body: 'Quando um quarto libera por cancelamento ou um passeio tem assentos vagos, o operador publica aqui com desconto.',
         },
         {
-          title: 'Preço normal real e validade automática',
+          title: 'O preço normal aparece sempre ao lado',
           body: 'O preço riscado é sempre a tarifa normal da empresa. Vagas restantes só aparecem quando vêm direto do calendário.',
         },
         {
@@ -1418,7 +1418,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'Navegar por categoria',
+      title: 'Ver quartos e passeios separadamente',
       lead: 'Acesse somente hospedagens ou somente passeios em páginas dedicadas.',
       hotelsTitle: 'Quartos e cabanas com desconto',
       hotelsBody: 'Hotéis e cabanas anunciam aqui noites livres. Você reserva diretamente com a hospedagem.',
@@ -1437,7 +1437,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: 'Cada cartão leva ao site ou telefone do local. Pagamento e regras de cancelamento são tratados direto com o anfitrião.',
         },
         {
-          title: 'Preço normal e desconto bem claros',
+          title: 'Preço normal e preço da oferta lado a lado',
           body: 'Você vê o valor normal ao lado da tarifa de última hora por noite ou estadia. Ofertas vencidas saem automaticamente.',
         },
         {
@@ -1475,7 +1475,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'Qual é a época mais barata para viajar para a Lapônia?',
-          a: 'Os preços mais baixos costumam aparecer em meados de janeiro, fim de abril, no verão e no início do outono. Dezembro e fim de fevereiro são alta temporada. No LaplandStays você compara regiões e épocas.',
+          a: 'Os quartos de hotel na Lapônia são mais baratos de maio a agosto, em média cerca de 100 euros por noite. O mês de inverno mais em conta é abril, com 145 euros em média. Dezembro é o mais caro. Os números são do instituto de estatística da Finlândia.',
           links: ['stays', 'hotels'],
         },
         {
@@ -1557,14 +1557,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: '直前割引の仕組み',
-      lead: 'ラップランド現地の宿泊施設とツアー会社から旅行者へ直接届きます。',
+      lead: '事業者が空き枠を自分で掲載し、あなたは直接その事業者に予約します。',
       steps: [
         {
           title: '現地事業者が直接掲載',
           body: 'キャンセルで空いた客室や出発前に残ったツアー枠を、事業者が割引価格で直接掲載します。',
         },
         {
-          title: '正規料金との比較と自動終了',
+          title: '通常料金を常に並べて表示',
           body: '取り消し線の価格は事業者の通常料金のみを表示します。残席数はカレンダー連動時のみ表示し、期限切れは自動で削除されます。',
         },
         {
@@ -1574,7 +1574,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: 'カテゴリ別に探す',
+      title: '宿とツアーを別々に見る',
       lead: '宿泊のみ、または現地ツアーのみの専用ページから確認できます。',
       hotelsTitle: '空室とコテージの直前割引',
       hotelsBody: 'ホテルやコテージが空室日を直接掲載しています。宿泊施設へ直接予約できます。',
@@ -1593,7 +1593,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '各カードから施設の予約ページや電話へ直接進めます。お支払いとキャンセル条件は施設との直接契約です。',
         },
         {
-          title: '通常料金と割引価格を明示',
+          title: '通常料金と割引価格を並べて表示',
           body: '1泊または滞在合計の割引料金と通常料金を並べて表示します。対象日を過ぎた割引は自動で消えます。',
         },
         {
@@ -1631,7 +1631,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: 'ラップランド旅行が安い時期はいつですか',
-          a: '一般的に1月中旬、4月下旬、夏、初秋は料金が落ち着きます。12月と2月下旬は繁忙期です。地域ごとの宿泊相場はLaplandStaysで比較できます。',
+          a: 'ラップランドのホテルが最も安いのは5月から8月で、平均は1泊約100ユーロです。冬の間で最も安いのは4月で、平均145ユーロです。最も高いのは12月です。数字はフィンランド統計局によるものです。',
           links: ['stays', 'hotels'],
         },
         {
@@ -1713,14 +1713,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: '막판 특가 이용 방법',
-      lead: '라플란드 현지 숙소와 투어 업체에서 여행자에게 바로 연결됩니다.',
+      lead: '업체가 빈 자리를 직접 올리고, 고객은 그 업체에 바로 예약합니다.',
       steps: [
         {
           title: '업체가 빈 자리를 직접 등록',
           body: '취소로 빈 객실이 생기거나 투어에 남은 자리가 있으면 업체가 할인가로 이곳에 바로 올립니다.',
         },
         {
-          title: '정직한 정상가 비교와 자동 종료',
+          title: '정상가는 항상 옆에 표시됩니다',
           body: '취소선 가격은 업체의 실제 정상가만 표시합니다. 남은 자리 수는 캘린더와 연동된 경우에만 보여주며 기한이 지나면 자동으로 사라집니다.',
         },
         {
@@ -1730,7 +1730,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: '유형별 보기',
+      title: '숙소와 투어를 따로 보기',
       lead: '숙소만 보거나 투어만 모아 전용 페이지에서 확인하세요.',
       hotelsTitle: '빈 객실과 통나무집 특가',
       hotelsBody: '호텔과 통나무집 주인이 빈 날짜를 직접 올립니다. 숙소에 직접 예약합니다.',
@@ -1749,7 +1749,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '각 카드는 숙소의 예약 페이지나 전화로 바로 연결됩니다. 결제와 취소 규정은 숙소와 직접 진행합니다.',
         },
         {
-          title: '정상가와 할인가를 투명하게 표시',
+          title: '정상가와 할인가를 나란히 표시',
           body: '1박 또는 전체 숙박 기준 할인가와 정상가를 함께 보여줍니다. 날짜가 지나면 목록에서 사라집니다.',
         },
         {
@@ -1787,7 +1787,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: '라플란드 여행이 가장 저렴한 시기는 언제인가요',
-          a: '보통 1월 중순, 4월 하순, 여름과 초가을에 요금이 낮습니다. 12월과 2월 하순이 성수기입니다. 지역별 숙소 비교는 LaplandStays에서 확인할 수 있습니다.',
+          a: '라플란드의 호텔 객실은 5월부터 8월까지가 가장 저렴하며 평균 1박 약 100유로입니다. 겨울철에 가장 저렴한 달은 4월로 평균 145유로입니다. 12월이 가장 비쌉니다. 수치는 핀란드 통계청 자료입니다.',
           links: ['stays', 'hotels'],
         },
         {
@@ -1869,14 +1869,14 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
     },
     how: {
       title: '尾单特价如何运作',
-      lead: '拉普兰当地酒店、木屋主人与活动商家直连旅行者。',
+      lead: '商家自行发布空位，您直接向商家预订。',
       steps: [
         {
           title: '商家直接发布空房与余位',
           body: '当房间因取消而空出或活动出发前仍有空位时，商家会以折扣价直接发布在这里。',
         },
         {
-          title: '真实原价对比与自动过期',
+          title: '原价始终显示在旁边',
           body: '划线价始终是商家的正常价格。剩余名额仅在来自预订日历时才显示，过期后自动移除。',
         },
         {
@@ -1886,7 +1886,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
       ],
     },
     browse: {
-      title: '按类别浏览',
+      title: '分别查看住宿和活动',
       lead: '您也可以单独进入住宿特价页或活动特价页查看。',
       hotelsTitle: '空房与木屋特价',
       hotelsBody: '酒店和木屋主人直接发布空房日期，直接向住宿方预订。',
@@ -1905,7 +1905,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
           body: '每张卡片均链接至酒店或木屋的预订页面或电话，付款与取消规则直接与住宿方确认。',
         },
         {
-          title: '原价与折扣价清晰标注',
+          title: '原价与优惠价并列显示',
           body: '卡片展示商家原价以及按晚或按整段入住的折扣价，过期后自动从列表移除。',
         },
         {
@@ -1943,7 +1943,7 @@ export const DEALS_UI: Record<Lang, DealsUiCopy> = {
         },
         {
           q: '什么时候去拉普兰最划算？',
-          a: '通常一月中旬、四月下旬以及夏季和初秋价格更低。十二月和二月下旬为旺季。您可以在 LaplandStays 对比不同地区的季节价格。',
+          a: '拉普兰的酒店客房5月至8月最便宜，平均每晚约100欧元。冬季最便宜的是4月，平均145欧元。12月最贵。数据来自芬兰统计局。',
           links: ['stays', 'hotels'],
         },
         {

@@ -205,10 +205,10 @@ export const OFFER_PHOTOS: Record<string, OfferPhoto> = {
 export type HeroKey = 'hotels' | 'activities' | 'flights' | 'cars' | 'packages' | 'summer';
 export const HEROES: Record<HeroKey, { photo: string; widths: number[]; /** object-position of the cover crop */ pos?: string; /** Tailwind classes: a display zoom that moves the subject out from behind the text column (BY-SA frames are never cropped in the file) */ zoom?: string; /** extra black layer under the scrim (0–1) for a bright frame, measured by gate heroteksti */ dim?: number }> = {
   hotels: { photo: 'igloo-saariselka', widths: [1280, 1920, 2000], pos: '50% 50%' },
-  activities: { photo: 'aurora-hunts', widths: [1280, 1920, 2560], pos: '50% 42%' },
+  activities: { photo: 'ice-fishing', widths: [1280, 1920, 2560], pos: '50% 50%' },
   flights: { photo: 'flight-hel-kao', widths: [1280, 1920, 2560], pos: '50% 42%' },
   cars: { photo: 'car-ktt', widths: [1280, 1920, 2560], pos: '50% 62%' },
-  packages: { photo: 'package-aurora-week', widths: [1280, 1920, 2560], pos: '50% 82%' },
+  packages: { photo: 'day-trips', widths: [1280, 1920, 2560], pos: '50% 55%' },
   summer: { photo: 'summer-midnight-sun', widths: [1280, 1920, 2560], pos: '50% 45%' },
 };
 
@@ -218,7 +218,7 @@ export const HOME_HERO_WIDTHS = [1280, 1920, 2560];
 /** The six category tiles on the front page, in COPY[lang].tiles order; the file is /images/offer-<photo>.avif|webp. */
 export const TILE_PHOTOS = [
   { to: '/hotels', photo: 'yllas-cabins' },
-  { to: '/activities', photo: 'aurora-hunts' },
+  { to: '/activities', photo: 'ice-fishing' },
   { to: '/flights', photo: 'flight-hel-ivl' },
   { to: '/cars', photo: 'car-ktt' },
   { to: '/packages', photo: 'package-family-rovaniemi' },

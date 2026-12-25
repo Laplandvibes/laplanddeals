@@ -2,7 +2,7 @@ import PageSeo, { pillarBreadcrumb } from '../components/PageSeo';
 import OffersGrid from '../components/OffersGrid';
 import NewsletterSection from '../components/NewsletterSection';
 import PhotoCredits from '../components/PhotoCredits';
-import { creditItems } from '../data/offerPhotos';
+import { OFFER_PHOTOS, creditItems } from '../data/offerPhotos';
 import PillarHeader from '../components/PillarHeader';
 import PartnerAd from '../components/PartnerAd';
 import { offers, getOffers } from '../data/offers';
@@ -67,7 +67,7 @@ export default function Packages() {
         </div>
       </section>
 
-      <PhotoCredits items={creditItems([...packageItems, ...pairsWith])} />
+      <PhotoCredits items={[...creditItems([...packageItems, ...pairsWith]), { key: 'day-trips', label: OFFER_PHOTOS['day-trips'].title }]} />
 
       <NewsletterSection />
     </>

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Phone } from 'lucide-react';
+import { ExternalLink, Phone } from 'lucide-react';
 import { useLang } from '../i18n/useLang';
 import { DEALS_UI } from '../locales/dealsUi';
+import { DEALS_ALT } from '../locales/dealsAlt';
+import { alternativeLinks } from '../lib/alternatives';
 import { LASTMINUTE_TOURS } from '../locales/lastMinuteTours';
 import { LASTMINUTE_ROOMS } from '../locales/lastMinuteRooms';
 import { OsionOtsikko, taustat } from './evOsat';
@@ -165,70 +167,132 @@ export default function LastMinuteBoard({
             </div>
           )}
 
-          {loading ? null : filtered.length > 0 ? (
+          {loading ? null : (
             <>
-              <div className="ld-lista-meta">
-                <span className="ld-lista-maara">{ui.board.countLabel(filtered.length)}</span>
-                {hasActiveFilter && (
-                  <button type="button" onClick={onResetFilter} className="ld-nollaa">
-                    {ui.filter.reset}
-                  </button>
-                )}
-              </div>
+              {filtered.length > 0 && (
+                <>
+                  <div className="ld-lista-meta">
+                    <span className="ld-lista-maara">{ui.board.countLabel(filtered.length)}</span>
+                    {hasActiveFilter && (
+                      <button type="button" onClick={onResetFilter} className="ld-nollaa">
+                        {ui.filter.reset}
+                      </button>
+                    )}
+                  </div>
 
-              <ul className="ld-korttirivi" data-count={shown.length}>
-                {shown.map((offer, i) =>
-                  offer.kind === 'room' ? (
-                    <RoomDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
-                  ) : (
-                    <TourDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
-                  ),
-                )}
-              </ul>
+                  <ul className="ld-korttirivi" data-count={shown.length}>
+                    {shown.map((offer, i) =>
+                      offer.kind === 'room' ? (
+                        <RoomDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
+                      ) : (
+                        <TourDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
+                      ),
+                    )}
+                  </ul>
 
-              {!expanded && filtered.length > LIMIT && (
-                <div className="mt-6 text-center">
-                  <button type="button" onClick={() => setExpanded(true)} className="ev-nappi ev-nappi--toinen">
-                    {ui.board.showAll(filtered.length)}
-                  </button>
-                </div>
+                  {!expanded && filtered.length > LIMIT && (
+                    <div className="mt-6 text-center">
+                      <button type="button" onClick={() => setExpanded(true)} className="ev-nappi ev-nappi--toinen">
+                        {ui.board.showAll(filtered.length)}
+                      </button>
+                    </div>
+                  )}
+
+                  <p className="ld-lista-huomautus">{ui.board.note}</p>
+                </>
               )}
 
-              <p className="ld-lista-huomautus">{ui.board.note}</p>
-            </>
-          ) : (
-            <div className="ld-tyhja-kehys" data-empty-state>
-              <div className="ld-tyhja-kortti">
-                <h3>{offers.length > 0 && hasActiveFilter ? ui.empty.filteredTitle : ui.empty.title}</h3>
-                <p>{offers.length > 0 && hasActiveFilter ? ui.empty.filteredLead : ui.empty.lead}</p>
-                {offers.length > 0 && hasActiveFilter && (
-                  <div className="ld-tyhja-toiminnot">
-                    <button type="button" onClick={onResetFilter} className="ev-nappi ev-nappi--teko">
-                      {ui.empty.filteredCta}
-                    </button>
-                  </div>
-                )}
-              </div>
+              {filtered.length < 3 && (
+                <>
+                  {filtered.length === 0 && (
+                    <div className="ld-tyhja-kortti ld-tyhja-kortti--yksin" data-empty-state>
+                      <h3>{offers.length > 0 && hasActiveFilter ? ui.empty.filteredTitle : ui.empty.title}</h3>
+                      <p>{offers.length > 0 && hasActiveFilter ? ui.empty.filteredLead : ui.empty.lead}</p>
+                      {offers.length > 0 && hasActiveFilter && (
+                        <div className="ld-tyhja-toiminnot">
+                          <button type="button" onClick={onResetFilter} className="ev-nappi ev-nappi--teko">
+                            {ui.empty.filteredCta}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
-              <div className="ld-tyhja-kortti ld-tyhja-kortti--appi">
-                <h3>{ui.empty.appTitle}</h3>
-                <p>{ui.empty.appLead}</p>
-                <div className="ld-tyhja-toiminnot">
-                  <a
-                    href="https://app.laplandvibes.com/"
-                    target="_blank"
-                    rel="noopener"
-                    className="ev-nappi ev-nappi--yolla no-underline"
-                  >
-                    {ui.empty.appCta}
-                  </a>
-                </div>
-              </div>
-            </div>
+                  <Alternatives filter={filter} now={now} />
+
+                  <div className="ld-tyhja-kortti ld-tyhja-kortti--appi ld-tyhja-kortti--yksin" data-app-notice>
+                    <h3>{ui.empty.appTitle}</h3>
+                    <p>{ui.empty.appLead}</p>
+                    <div className="ld-tyhja-toiminnot">
+                      <a
+                        href="https://app.laplandvibes.com/"
+                        target="_blank"
+                        rel="noopener"
+                        className="ev-nappi ev-nappi--yolla no-underline"
+                      >
+                        {ui.empty.appCta}
+                      </a>
+                    </div>
+                  </div>
+                </>
+              )}
+            </>
           )}
         </div>
       </div>
     </section>
+  );
+}
+
+function Alternatives({ filter, now }: { filter: OfferFilter; now: number }) {
+  const lang = useLang();
+  const ui = DEALS_UI[lang];
+  const alt = DEALS_ALT[lang];
+  const place = filter.dest || ui.filter.placeAll;
+  const when =
+    filter.when === 'today' ? ui.filter.whenToday :
+    filter.when === 'tomorrow' ? ui.filter.whenTomorrow :
+    filter.when === 'week' ? ui.filter.whenWeek : ui.filter.whenAll;
+  const links = alternativeLinks(lang, filter.dest, filter.when, now);
+  const cards = [
+    { kind: 'hotels', title: alt.hotelsTitle, body: alt.hotelsBody, href: links.hotels, img: '/images/offer-rovaniemi-hotels.webp' },
+    { kind: 'tours', title: alt.toursTitle, body: alt.toursBody, href: links.tours, img: '/images/offer-package-family-rovaniemi.webp' },
+  ];
+  return (
+    <div className="ld-muut-paikat" data-alternatives>
+      <h3 className="ld-muut-paikat-otsikko">{alt.title}</h3>
+      <ul className="ld-korttirivi ld-korttirivi--vaihtoehdot">
+        {cards.map((c) => (
+          <li key={c.kind} className="ld-kortti" data-alternative-card={c.kind}>
+            <div className="ld-kortti-kuva">
+              <img src={c.img} alt="" width={800} height={500} loading="eager" decoding="async" />
+            </div>
+            <div className="ld-kortti-runko">
+              <h4 className="ld-kortti-otsikko">{c.title}</h4>
+              <div className="ld-kortti-meta">
+                <span className="ld-kortti-laji">{place}</span>
+                <span>{when}</span>
+              </div>
+              <p className="ld-kortti-ala">{c.body}</p>
+              <div className="ld-kortti-pohja">
+                <p className="ld-muut-hintahuomio">{alt.priceNote}</p>
+                <a
+                  className="ld-varaa-nappi no-underline"
+                  href={c.href}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
+                  data-umami-event="lastminute_alt_click"
+                  data-umami-event-kind={c.kind}
+                >
+                  {alt.cta}
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -281,7 +345,7 @@ function RoomDealCard({
       <div className="ld-kortti-runko">
         <h3 className="ld-kortti-otsikko">{o.company.name}</h3>
         <div className="ld-kortti-meta">
-          <span className="ld-kortti-laji">{ui.board.roomTag}</span>
+          <span className="ld-kortti-laji">{o.roomType === 'cabin' ? r.roomType.cabin : o.roomType === 'glass' ? r.roomType.glass : ui.board.roomTag}</span>
           <span>{o.dest}</span>
         </div>
         <p className="ld-kortti-ala">
