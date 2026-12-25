@@ -51,6 +51,8 @@ interface BoardProps {
   onImageError: (id: string) => void;
   showInlineFilter?: boolean;
   previewAllowed: boolean;
+  fixedDestination?: string;
+  boardCopy?: { title: string; lead: string; emptyTitle: string; emptyLead: string };
   isDemoMode: boolean;
   forceEmptyPreview: boolean;
   onToggleEmptyPreview: (empty: boolean) => void;
@@ -68,6 +70,8 @@ export default function LastMinuteBoard({
   onImageError,
   showInlineFilter = false,
   previewAllowed,
+  fixedDestination,
+  boardCopy,
   isDemoMode,
   forceEmptyPreview,
   onToggleEmptyPreview,
@@ -80,10 +84,10 @@ export default function LastMinuteBoard({
 
   const filtered = filterOffers(offers, filter, now);
   const shown = expanded ? filtered : filtered.slice(0, LIMIT);
-  const hasActiveFilter = filter.when !== 'all' || filter.dest !== '' || (mode === 'all' && filter.kind !== 'all');
+  const hasActiveFilter = filter.when !== 'all' || (filter.dest !== '' && filter.dest !== fixedDestination) || (mode === 'all' && filter.kind !== 'all');
 
-  const heading = mode === 'room' ? ui.board.hotelsTitle : mode === 'tour' ? ui.board.activitiesTitle : ui.board.title;
-  const lead = mode === 'room' ? ui.board.hotelsLead : mode === 'tour' ? ui.board.activitiesLead : ui.board.lead;
+  const heading = boardCopy?.title ?? (mode === 'room' ? ui.board.hotelsTitle : mode === 'tour' ? ui.board.activitiesTitle : ui.board.title);
+  const lead = boardCopy?.lead ?? (mode === 'room' ? ui.board.hotelsLead : mode === 'tour' ? ui.board.activitiesLead : ui.board.lead);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -129,19 +133,28 @@ export default function LastMinuteBoard({
                 <option value="week">{ui.filter.whenWeek}</option>
               </select>
             </label>
-            <label className="ld-kentta">
-              {ui.filter.placeLabel}
-              <select
-                value={filter.dest}
-                onChange={(e) => onChangeFilter({ dest: e.target.value })}
-                data-filter="dest"
-              >
-                <option value="">{ui.filter.placeAll}</option>
-                {places.map((p) => (
-                  <option key={p} value={p}>{p}</option>
-                ))}
-              </select>
-            </label>
+            {fixedDestination ? (
+              <label className="ld-kentta">
+                {ui.filter.placeLabel}
+                <select value={fixedDestination} disabled data-filter="dest">
+                  <option value={fixedDestination}>{fixedDestination}</option>
+                </select>
+              </label>
+            ) : (
+              <label className="ld-kentta">
+                {ui.filter.placeLabel}
+                <select
+                  value={filter.dest}
+                  onChange={(e) => onChangeFilter({ dest: e.target.value })}
+                  data-filter="dest"
+                >
+                  <option value="">{ui.filter.placeAll}</option>
+                  {places.map((p) => (
+                    <option key={p} value={p}>{p}</option>
+                  ))}
+                </select>
+              </label>
+            )}
             {hasActiveFilter && (
               <button type="button" onClick={onResetFilter} className="ld-nollaa">
                 {ui.filter.reset}
@@ -206,8 +219,8 @@ export default function LastMinuteBoard({
                 <>
                   {filtered.length === 0 && (
                     <div className="ld-tyhja-kortti ld-tyhja-kortti--yksin" data-empty-state>
-                      <h3>{offers.length > 0 && hasActiveFilter ? ui.empty.filteredTitle : ui.empty.title}</h3>
-                      <p>{offers.length > 0 && hasActiveFilter ? ui.empty.filteredLead : ui.empty.lead}</p>
+                      <h3>{boardCopy?.emptyTitle ?? (offers.length > 0 && hasActiveFilter ? ui.empty.filteredTitle : ui.empty.title)}</h3>
+                      <p>{boardCopy?.emptyLead ?? (offers.length > 0 && hasActiveFilter ? ui.empty.filteredLead : ui.empty.lead)}</p>
                       {offers.length > 0 && hasActiveFilter && (
                         <div className="ld-tyhja-toiminnot">
                           <button type="button" onClick={onResetFilter} className="ev-nappi ev-nappi--teko">
@@ -261,7 +274,7 @@ function Alternatives({ filter, now }: { filter: OfferFilter; now: number }) {
   return (
     <div className="ld-muut-paikat" data-alternatives>
       <h3 className="ld-muut-paikat-otsikko">{alt.title}</h3>
-      <ul className="ld-korttirivi ld-korttirivi--vaihtoehdot">
+      <ul className="ld-korttirivi ld-korttirivi--vaihtoehdot" data-count={2}>
         {cards.map((c) => (
           <li key={c.kind} className="ld-kortti" data-alternative-card={c.kind}>
             <div className="ld-kortti-kuva">

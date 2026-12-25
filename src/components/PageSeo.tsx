@@ -11,6 +11,7 @@ interface PageSeoProps {
    *  prerenderoidyn RINNALLE, eli sivulla oli JS:n jalkeen kaksi og:imagea.
    *  Prop jaa, jotta kutsujat kaantyvat. */
   ogImage?: string;
+  noindex?: boolean;
   jsonLd?: object | object[];
 }
 
@@ -70,7 +71,7 @@ function localizeUrls(node: unknown, lang: Lang, key = ''): unknown {
   return node;
 }
 
-export default function PageSeo({ title, description, path, jsonLd }: PageSeoProps) {
+export default function PageSeo({ title, description, path, noindex, jsonLd }: PageSeoProps) {
   const lang = useLang();
   const cleanPath = stripLocale(path);
   // Trailing-slash form matches the prerendered static HTML (_prerender_routes.mjs)
@@ -103,7 +104,7 @@ export default function PageSeo({ title, description, path, jsonLd }: PageSeoPro
         <link key={l} rel="alternate" hrefLang={l} href={`${ORIGIN}${localised(cleanPath, l)}`.replace(/\/?$/, '/')} />
       ))}
       <link rel="alternate" hrefLang="x-default" href={enUrl} />
-      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />

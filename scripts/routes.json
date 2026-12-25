@@ -156,5 +156,107 @@
     "harvestFiles": [
       "src/shared/Legal/CookieContent.tsx"
     ]
+  },
+  {
+    "path": "/ruka",
+    "noindex": true,
+    "fallbackTitle": "Last Minute Ruka Deals on Rooms, Cabins and Tours",
+    "fallbackDescription": "Hotels, cabin owners and tour operators in Ruka and Kuusamo list their unsold rooms and tour places here at a reduced price. Flights are not included.",
+    "fallbackTitleByLang": {
+      "en": "Last Minute Ruka Deals on Rooms, Cabins and Tours",
+      "fi": "Rukan majoitustarjoukset ja äkkilähdöt. Huoneet ja retket",
+      "de": "Ruka Last Minute. Hotels, Hütten und Touren mit Rabatt",
+      "ja": "ルカの直前割引｜空室と現地ツアー",
+      "es": "Ofertas de última hora en Ruka. Alojamiento y tours",
+      "pt-BR": "Ofertas de última hora em Ruka. Quartos e passeios",
+      "zh-CN": "鲁卡尾单特价｜空房与当地活动",
+      "ko": "루카 막판 특가, 빈 객실과 현지 투어",
+      "fr": "Ruka last minute. Chambres et excursions en promotion",
+      "it": "Offerte Ruka last minute. Camere ed escursioni",
+      "nl": "Last minute Ruka. Aanbiedingen voor kamers en excursies",
+      "sv": "Sista minuten-erbjudanden i Ruka. Rum och turer"
+    },
+    "fallbackDescriptionByLang": {
+      "en": "Hotels, cabin owners and tour operators in Ruka and Kuusamo list their unsold rooms and tour places here at a reduced price. Flights are not included.",
+      "fi": "Rukan ja Kuusamon hotellit, mökinomistajat ja retkien järjestäjät ilmoittavat tänne vapaat paikkansa alennuksella. Lennot eivät kuulu tarjouksiin.",
+      "de": "Hotels, Hüttenvermieter und Tourenanbieter in Ruka und Kuusamo bieten hier freie Zimmer und Plätze zum reduzierten Preis an. Flüge sind nicht enthalten.",
+      "ja": "ルカとクーサモのホテル、コテージ、現地ツアー会社が、空室やツアーの空き枠を割引価格で掲載します。航空券は含まれません。",
+      "es": "Hoteles, propietarios de cabañas y organizadores de excursiones de Ruka y Kuusamo publican aquí sus plazas libres con descuento. Vuelos no incluidos.",
+      "pt-BR": "Hotéis, donos de cabanas e operadores de passeios de Ruka e Kuusamo publicam aqui quartos e vagas livres com desconto. Voos não incluídos.",
+      "zh-CN": "鲁卡和库萨莫的酒店、木屋和活动商家在这里直接发布空房和活动余位，价格有折扣。不含机票。",
+      "ko": "루카와 쿠사모의 호텔, 통나무집, 투어 업체가 빈 객실과 남은 투어 자리를 할인가로 직접 올립니다. 항공권은 포함되지 않습니다.",
+      "fr": "Hôtels, propriétaires de chalets et organisateurs d’excursions de Ruka et Kuusamo publient ici leurs disponibilités à prix réduit. Vols non compris.",
+      "it": "Hotel, proprietari di baite e organizzatori di escursioni di Ruka e Kuusamo pubblicano qui camere e posti liberi a prezzo ridotto. Voli non inclusi.",
+      "nl": "Hotels, verhuurders van huisjes en organisatoren van excursies in Ruka en Kuusamo plaatsen hier vrije kamers en plekken met korting. Zonder vlucht.",
+      "sv": "Hotell, stugägare och arrangörer i Ruka och Kuusamo lägger ut lediga rum och platser på turer här till nedsatt pris. Flyg ingår inte."
+    },
+    "fallbackH1ByLang": {
+      "en": "Last Minute Ruka Deals",
+      "fi": "Rukan majoitustarjoukset ja äkkilähdöt",
+      "de": "Ruka Last Minute",
+      "ja": "ルカの直前割引",
+      "es": "Ofertas de última hora en Ruka",
+      "pt-BR": "Ofertas de última hora em Ruka",
+      "zh-CN": "鲁卡尾单特价",
+      "ko": "루카 막판 특가",
+      "fr": "Ruka last minute",
+      "it": "Offerte Ruka last minute",
+      "nl": "Last minute Ruka",
+      "sv": "Sista minuten-erbjudanden i Ruka"
+    },
+    "harvestFiles": [
+      "src/locales/rukaLevi.ts"
+    ]
+  },
+  {
+    "path": "/levi",
+    "noindex": true,
+    "fallbackTitle": "Last Minute Levi Deals on Hotels, Cabins and Tours",
+    "fallbackDescription": "Hotels, cabin owners and tour operators in Levi list their unsold rooms and tour places here at a reduced price. You book direct. Flights are not included.",
+    "fallbackTitleByLang": {
+      "en": "Last Minute Levi Deals on Hotels, Cabins and Tours",
+      "fi": "Levin hotelli- ja majoitustarjoukset. Vapaat huoneet",
+      "de": "Levi Last Minute. Hotels, Hütten und Touren in Lappland",
+      "ja": "レヴィの直前割引｜ホテルの空室と現地ツアー",
+      "es": "Ofertas de última hora en Levi. Hoteles y excursiones",
+      "pt-BR": "Ofertas de última hora em Levi. Hotéis e passeios",
+      "zh-CN": "莱维尾单特价｜酒店空房与当地活动",
+      "ko": "레비 막판 특가, 호텔 빈 객실과 현지 투어",
+      "fr": "Levi last minute. Hôtels et excursions en Laponie",
+      "it": "Offerte Levi last minute. Hotel ed escursioni",
+      "nl": "Last minute Levi. Hotels, huisjes en excursies in Lapland",
+      "sv": "Sista minuten-erbjudanden i Levi. Hotell och turer"
+    },
+    "fallbackDescriptionByLang": {
+      "en": "Hotels, cabin owners and tour operators in Levi list their unsold rooms and tour places here at a reduced price. You book direct. Flights are not included.",
+      "fi": "Levin hotellit, mökinomistajat ja retkien järjestäjät ilmoittavat tänne vapaat paikkansa alennuksella. Varaat suoraan yrittäjältä. Lennot eivät kuulu mukaan.",
+      "de": "Hotels, Hüttenvermieter und Tourenanbieter in Levi bieten hier freie Zimmer und Plätze zum reduzierten Preis an. Sie buchen direkt beim Anbieter. Ohne Flug.",
+      "ja": "レヴィのホテル、コテージ、現地ツアー会社が、空室やツアーの空き枠を割引価格で掲載します。予約は事業者に直接行います。航空券は含まれません。",
+      "es": "Hoteles, propietarios de cabañas y organizadores de excursiones de Levi publican aquí sus plazas libres con descuento. Reserva directa. Vuelos no incluidos.",
+      "pt-BR": "Hotéis, donos de cabanas e operadores de passeios de Levi publicam aqui quartos e vagas livres com desconto. Você reserva direto. Voos não incluídos.",
+      "zh-CN": "莱维的酒店、木屋和活动商家在这里直接发布空房和活动余位，价格有折扣。您直接向商家预订，不含机票。",
+      "ko": "레비의 호텔, 통나무집, 투어 업체가 빈 객실과 남은 투어 자리를 할인가로 올립니다. 예약은 업체에 직접 합니다. 항공권은 포함되지 않습니다.",
+      "fr": "Hôtels, propriétaires de chalets et organisateurs d’excursions de Levi publient ici leurs disponibilités à prix réduit. Réservation directe. Vols non compris.",
+      "it": "Hotel, proprietari di baite e organizzatori di escursioni di Levi pubblicano qui camere e posti liberi a prezzo ridotto. Prenotazione diretta. Voli non inclusi.",
+      "nl": "Hotels, verhuurders van huisjes en organisatoren van excursies in Levi plaatsen hier vrije kamers en plekken met korting. U boekt rechtstreeks. Zonder vlucht.",
+      "sv": "Hotell, stugägare och arrangörer i Levi lägger ut lediga rum och platser på turer här till nedsatt pris. Du bokar direkt hos företaget. Flyg ingår inte."
+    },
+    "fallbackH1ByLang": {
+      "en": "Last Minute Levi Deals",
+      "fi": "Levin hotelli- ja majoitustarjoukset",
+      "de": "Levi Last Minute",
+      "ja": "レヴィの直前割引",
+      "es": "Ofertas de última hora en Levi",
+      "pt-BR": "Ofertas de última hora em Levi",
+      "zh-CN": "莱维尾单特价",
+      "ko": "레비 막판 특가",
+      "fr": "Levi last minute",
+      "it": "Offerte Levi last minute",
+      "nl": "Last minute Levi",
+      "sv": "Sista minuten-erbjudanden i Levi"
+    },
+    "harvestFiles": [
+      "src/locales/rukaLevi.ts"
+    ]
   }
 ]

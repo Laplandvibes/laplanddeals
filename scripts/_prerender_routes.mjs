@@ -1722,7 +1722,7 @@ function crumbPageName(lang, logicalPath) {
   return CRUMB_PAGES.get(`${lang} ${logicalPath}`) || null;
 }
 
-function injectShell({ shell, bcp47, og, canonical, title, description, hreflangs, ogImage, faq, article, lang, internalLinks, paragraphs }) {
+function injectShell({ shell, bcp47, og, canonical, title, description, hreflangs, ogImage, faq, article, lang, internalLinks, paragraphs, noindex }) {
   description = clampDescription(description);
   let html = shell;
   title = shortenTitle(title);
@@ -1733,6 +1733,11 @@ function injectShell({ shell, bcp47, og, canonical, title, description, hreflang
     html = html.replace(/<title>[^<]*<\/title>/i, `<title>${htmlEscape(title)}</title>`);
   } else {
     html = html.replace(/<\/head>/i, `    <title>${htmlEscape(title)}</title>\n  </head>`);
+  }
+
+  if (noindex) {
+    if (/<meta\s+name="robots"[^>]*>/i.test(html)) html = html.replace(/<meta\s+name="robots"[^>]*>/i, '<meta name="robots" content="noindex, follow" />');
+    else html = html.replace(/<\/head>/i, '    <meta name="robots" content="noindex, follow" />\n  </head>');
   }
 
   if (hasTagOutsideComments(html, /<meta\s+name="description"[^>]*>/i)) {
@@ -2120,6 +2125,7 @@ for (const route of routes) {
       article: route.article || null,
       internalLinks: INTERNAL_BY_LANG[loc.lang],
       paragraphs,
+      noindex: route.noindex === true,
     });
 
     mkdirSync(dirname(outPath), { recursive: true });

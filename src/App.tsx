@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useReducer, lazy, Suspense, type ReactNode } from 'react';
 import Nav from './components/Nav';
 import ScrollToTop from './components/ScrollToTop';
+import OsioonVieritys from './components/OsioonVieritys';
 import SharedFooter from './components/Footer';
 import Evastelippu from './shared/evasteet/Evastelippu';
 import { EVASTEET } from './evasteasetukset';
@@ -11,6 +12,7 @@ import { useHtmlLang, useLang, stripLocale } from './i18n/useLang';
 import { COPY, loadCopy } from './locales/copy';
 import { footerDict } from './locales/footerDict';
 import { AppPromoNudge } from './components/AppPromo';
+import DestinationDeals from './pages/DestinationDeals';
 
 /**
  * Non-EN copy lives in per-language lazy chunks (see locales/copy.ts).
@@ -100,6 +102,7 @@ function AppLayout() {
   return (
     <div className="min-h-screen bg-cream text-ink">
       <ScrollToTop />
+      <OsioonVieritys />
       <LocaleAutoRedirect />
       <LocaleSync />
       <CopyGate>
@@ -135,6 +138,30 @@ function AppLayout() {
           <Route path="/fi/summer" element={<Summer />} />
           <Route path="/de/summer" element={<Summer />} />
 
+          <Route path="/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/fi/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/fi/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/de/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/de/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/ja/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/ja/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/es/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/es/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/br/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/br/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/cn/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/cn/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/kr/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/kr/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/fr/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/fr/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/it/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/it/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/nl/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/nl/levi" element={<DestinationDeals place="levi" />} />
+          <Route path="/sv/ruka" element={<DestinationDeals place="ruka" />} />
+          <Route path="/sv/levi" element={<DestinationDeals place="levi" />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/fi/privacy" element={<PrivacyPolicy />} />
           <Route path="/de/privacy" element={<PrivacyPolicy />} />

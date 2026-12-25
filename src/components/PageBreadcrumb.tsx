@@ -13,6 +13,8 @@ export default function PageBreadcrumb() {
     '/cars': c.nav.cars,
     '/packages': c.nav.packages,
     '/summer': c.nav.summer,
+    '/ruka': 'Ruka',
+    '/levi': 'Levi',
   };
   return (
     <div className="ld-muru-nauha">
