@@ -8,7 +8,7 @@ function addDaysYmd(ymd: string, days: number): string {
   return new Date(Date.UTC(y, m - 1, d + days, 12)).toISOString().slice(0, 10);
 }
 
-export type PreviewOffer = LastMinuteOffer & { demo?: boolean };
+export type PreviewOffer = LastMinuteOffer & { demo?: boolean; sample?: boolean };
 
 /**
  * Preview-only demo offers (Hero 25.12.2026: "Koetarjoukset vain esikatseluun ja selvästi merkittyinä").

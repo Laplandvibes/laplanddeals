@@ -19,6 +19,9 @@ export type OfferKind = 'tour' | 'room';
 
 export const PORTAL_ORIGIN = 'https://yrittaja.laplandvibes.com';
 export const LASTMINUTE_API = `${PORTAL_ORIGIN}/api/public/lastminute`;
+/** Preview of the entrepreneur portal (sample offers only; never used on laplanddeals.com). */
+export const PREVIEW_PORTAL_ORIGIN = 'https://viime-tinka-esikatselu.laplandvibes.pages.dev';
+const PORTAL_HOSTS = new Set([new URL(PORTAL_ORIGIN).host, new URL(PREVIEW_PORTAL_ORIGIN).host]);
 /** The site whose booking page embeds the booking engine of a company that sells in its own system (Bókun). */
 export const ACTIVITIES_ORIGIN = 'https://laplandactivities.fi';
 
@@ -113,6 +116,13 @@ export function httpsUrl(v: unknown, host?: string): string | null {
   }
 }
 
+/** A booking-window link: https and on the portal's production or preview host, nothing else. */
+export function portalBookUrl(v: unknown): string | null {
+  const u = httpsUrl(v);
+  if (!u) return null;
+  return PORTAL_HOSTS.has(new URL(u).host) ? u : null;
+}
+
 /** A phone number for a `tel:` link: digits and one leading plus, at least six digits. */
 export function telHref(v: unknown): string | null {
   if (!isStr(v)) return null;
@@ -145,8 +155,8 @@ function readTour(o: Record<string, unknown>): TourOffer | null {
   // Sold out is not an offer (the portal should not list one; if it does, it does not show).
   const seatsLeft = o.seatsLeft === null || o.seatsLeft === undefined ? null : isInt(o.seatsLeft) ? o.seatsLeft : NaN;
   if (Number.isNaN(seatsLeft) || seatsLeft === 0) return null;
-  // The own calendar books in the portal's window and nowhere else.
-  const bookUrl = booking === 'external' ? null : httpsUrl(o.bookUrl, new URL(PORTAL_ORIGIN).host);
+  // The own calendar books in the portal's window and nowhere else (or its preview window on preview hosts).
+  const bookUrl = booking === 'external' ? null : portalBookUrl(o.bookUrl);
   if (booking !== 'external' && !bookUrl) return null;
   const prices = Array.isArray(o.prices)
     ? o.prices.filter((p): p is TourPrice => isObj(p) && isStr(p.label) && isInt(p.cents) && isInt(p.normalCents))
@@ -260,11 +270,16 @@ export function nextChange(list: readonly LastMinuteOffer[], now: number): numbe
 
 // ─── Fetching ────────────────────────────────────────────────────────────────
 
+/** On preview hosts the list comes from the entrepreneur portal's preview API; production uses the live portal. */
+export function lastMinuteApiBase(): string {
+  return isPreviewHost() ? `${PREVIEW_PORTAL_ORIGIN}/api/public/lastminute` : LASTMINUTE_API;
+}
+
 /** The list's address. `dest` is a place name from the portal's list (Levi, Ylläs, …). */
 export function lastMinuteUrl(kind: OfferKind, dest?: string): string {
   const q = [`kind=${kind}`];
   if (dest) q.push(`dest=${encodeURIComponent(dest)}`);
-  return `${LASTMINUTE_API}?${q.join('&')}`;
+  return `${lastMinuteApiBase()}?${q.join('&')}`;
 }
 
 /** The server caches for 30 s; the page keeps an answer as long, so moving between pages does not refetch. */
@@ -435,11 +450,11 @@ export function matchesWhen(o: LastMinuteOffer, when: WhenFilter, now: number): 
 }
 
 /** Filter a combined list of visible rooms and tours by day, place and kind. */
-export function filterOffers(
-  list: readonly LastMinuteOffer[],
+export function filterOffers<T extends LastMinuteOffer>(
+  list: readonly T[],
   filter: OfferFilter,
   now: number,
-): LastMinuteOffer[] {
+): T[] {
   const destNorm = filter.dest.trim().toLowerCase();
   return list.filter((o) => {
     if (filter.kind !== 'all' && o.kind !== filter.kind) return false;

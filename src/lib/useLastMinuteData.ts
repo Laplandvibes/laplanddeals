@@ -15,8 +15,10 @@ export function useLastMinuteData(mode: 'all' | 'room' | 'tour') {
   const [liveOffers, setLiveOffers] = useState<PreviewOffer[] | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set());
-  // Koetarjoukset näkyvät vain esikatselussa osoitteella ?demo=1. Muuten esikatselu näyttää saman kuin oikea sivu.
-  const previewAllowed = useMemo(() => isPreviewHost() && new URLSearchParams(window.location.search).get('demo') === '1', []);
+  const previewHost = useMemo(() => isPreviewHost(), []);
+  // Esikatselussa näkyy yrittäjäsivun koetarjousrajapinnan sisältö (merkitty Esimerkki). Ilman rajapintaa
+  // osoite ?demo=1 näyttää paikalliset koetarjoukset. Tuotannossa näitä ei näytetä koskaan.
+  const demoRequested = useMemo(() => previewHost && new URLSearchParams(window.location.search).get('demo') === '1', [previewHost]);
   const [forceEmptyPreview, setForceEmptyPreview] = useState(() => {
     if (typeof window === 'undefined') return false;
     return new URLSearchParams(window.location.search).get('empty') === '1';
@@ -32,29 +34,34 @@ export function useLastMinuteData(mode: 'all' | 'room' | 'tour') {
       if (ctrl.signal.aborted) return;
       const merged: PreviewOffer[] = [];
       for (const r of results) {
-        if (r.status === 'fulfilled') merged.push(...r.value);
+        if (r.status === 'fulfilled') {
+          // On a preview host the public lastminute API returns sample offers; mark them so nobody mistakes them for live sales.
+          const list = r.value.map((o) => (previewHost ? { ...o, sample: true } : o));
+          merged.push(...list);
+        }
       }
       setNow(Date.now());
       setLiveOffers(merged);
     });
 
     return () => ctrl.abort();
-  }, [mode]);
+  }, [mode, previewHost]);
 
   const visibleLive = useMemo(
     () => (liveOffers ? sortMixedOffers(visibleOffers(liveOffers, now).filter((o) => !broken.has(o.id))) : []),
     [liveOffers, now, broken],
   );
 
-  // Preview-only clearly marked sample offers when live API has 0 offers on a preview host
-  const isDemoMode = previewAllowed && liveOffers !== null && visibleLive.length === 0 && !forceEmptyPreview;
+  // Preview-only sample offers: the preview API's own sample rows, or the local demo set with ?demo=1 when it is empty.
+  const previewAllowed = previewHost && liveOffers !== null;
+  const isDemoMode = demoRequested && liveOffers !== null && visibleLive.length === 0 && !forceEmptyPreview;
 
   const offers: PreviewOffer[] = useMemo(() => {
-    if (visibleLive.length > 0) return visibleLive;
+    if (!forceEmptyPreview && visibleLive.length > 0) return visibleLive;
     if (!isDemoMode) return [];
     const samples = buildPreviewDemoOffers(now).filter((o) => (mode === 'all' ? true : o.kind === mode));
     return sortMixedOffers(visibleOffers(samples, now).filter((o) => !broken.has(o.id)));
-  }, [visibleLive, isDemoMode, now, mode, broken]);
+  }, [visibleLive, isDemoMode, now, mode, broken, forceEmptyPreview]);
 
   // Auto-hide expired offers while page stays open
   useEffect(() => {

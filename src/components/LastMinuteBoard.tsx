@@ -226,9 +226,9 @@ export default function LastMinuteBoard({
                   <ul className="ld-korttirivi" data-count={shown.length + shownCards.length}>
                     {shown.map((offer, i) =>
                       offer.kind === 'room' ? (
-                        <RoomDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
+                        <RoomDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} sample={!!offer.sample} onImageError={onImageError} />
                       ) : (
-                        <TourDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} onImageError={onImageError} />
+                        <TourDealCard key={offer.id} offer={offer} index={i} demo={!!offer.demo} sample={!!offer.sample} onImageError={onImageError} />
                       ),
                     )}
                     {shownCards.map((card, i) => <DepartureCard key={card.retki.sama ?? card.retki.id} card={card} index={shown.length + i} now={now} />)}
@@ -292,11 +292,13 @@ function RoomDealCard({
   offer: o,
   index,
   demo,
+  sample,
   onImageError,
 }: {
   offer: RoomOffer;
   index: number;
   demo: boolean;
+  sample: boolean;
   onImageError: (id: string) => void;
 }) {
   const lang = useLang();
@@ -331,7 +333,7 @@ function RoomDealCard({
           onError={() => onImageError(o.id)}
         />
         {pct !== null && <span className="ld-kortti-ale">{r.off.replace('{n}', String(pct))}</span>}
-        {demo && <span className="ld-kortti-koe">{ui.demo.badge}</span>}
+        {(demo || sample) && <span className="ld-kortti-koe">{ui.demo.badge}</span>}
       </div>
 
       <div className="ld-kortti-runko">
@@ -397,11 +399,13 @@ function TourDealCard({
   offer: o,
   index,
   demo,
+  sample,
   onImageError,
 }: {
   offer: TourOffer;
   index: number;
   demo: boolean;
+  sample: boolean;
   onImageError: (id: string) => void;
 }) {
   const lang = useLang();
@@ -431,7 +435,7 @@ function TourDealCard({
           onError={() => onImageError(o.id)}
         />
         {pct !== null && <span className="ld-kortti-ale">{t.off.replace('{n}', String(pct))}</span>}
-        {demo && <span className="ld-kortti-koe">{ui.demo.badge}</span>}
+        {(demo || sample) && <span className="ld-kortti-koe">{ui.demo.badge}</span>}
       </div>
 
       <div className="ld-kortti-runko">
