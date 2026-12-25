@@ -8,6 +8,8 @@ export interface DeparturesCopy {
   leadNoOffers: string;
   /** Listan johdanto, kun niitä on. */
   leadWithOffers: string;
+  /** Listan johdanto, kun kävijä hakee vain majoitusta eikä alennettuja huoneita ole. */
+  leadRooms: string;
   count: (total: number, discounted: number) => string;
   seats: (n: number) => string;
   seatsOpen: string;
@@ -44,11 +46,12 @@ const fi: DeparturesCopy = {
   heroLead: 'Retket, joihin mahtuu vielä tänään ja lähipäivinä, sekä hotellien ja järjestäjien alennetut paikat.',
   leadNoOffers: 'Retkien vapaat lähdöt seitsemän päivän ajalta. Alennetut paikat tulevat listan alkuun heti, kun yrittäjät ilmoittavat niitä.',
   leadWithOffers: 'Listan alussa ovat alennetut paikat ja niiden perässä retkien vapaat lähdöt normaalihintaan.',
+  leadRooms: 'Alennetut huoneet tulevat tähän heti, kun majoittajat ilmoittavat niitä. Muut vapaat huoneet löydät varaussivulta paikkakunnan mukaan.',
   count: (n, d) => `${n === 1 ? '1 vaihtoehto' : `${n} vaihtoehtoa`}${d > 0 ? `, joista ${d} alennettu${d === 1 ? '' : 'a'}` : ''}`,
   seats: (n) => (n === 1 ? '1 paikka vapaana' : `${n} paikkaa vapaana`),
   seatsOpen: 'Tilaa on',
   others: 'Muut lähdöt',
-  othersValue: (next, more) => (more > 0 ? `${next} ja ${more} muuta` : next),
+  othersValue: (next, more) => (more > 0 ? `${next} ja\u00a0${more}\u00a0muuta` : next),
   adult: 'aikuinen',
   priceAtBooking: 'Hinta näkyy varaussivulla',
   minGroup: 'Varaus vähintään {n} hengelle',
@@ -84,11 +87,12 @@ const en: DeparturesCopy = {
   heroLead: 'Tours with places left today and in the next few days, plus reduced rooms and tour places from hotels and operators.',
   leadNoOffers: 'Tour departures with free places over the next seven days. Reduced places go to the top of the list as soon as operators post them.',
   leadWithOffers: 'Reduced places come first, followed by tour departures with free places at the normal price.',
+  leadRooms: 'Reduced rooms appear here as soon as hosts post them. You can find other free rooms on the booking page by place.',
   count: (n, d) => `${n === 1 ? '1 option' : `${n} options`}${d > 0 ? `, ${d} at a reduced price` : ''}`,
   seats: (n) => (n === 1 ? '1 place left' : `${n} places left`),
   seatsOpen: 'Places available',
   others: 'Other times',
-  othersValue: (next, more) => (more > 0 ? `${next} and ${more} more` : next),
+  othersValue: (next, more) => (more > 0 ? `${next} and\u00a0${more}\u00a0more` : next),
   adult: 'adult',
   priceAtBooking: 'Price is shown on the booking page',
   minGroup: 'Minimum booking {n} people',

@@ -108,7 +108,7 @@ export default function LastMinuteBoard({
   const hasActiveFilter = filter.when !== 'all' || (filter.dest !== '' && filter.dest !== fixedDestination) || (mode === 'all' && filter.kind !== 'all');
 
   const heading = boardCopy?.title ?? (mode === 'room' ? ui.board.hotelsTitle : mode === 'tour' ? ui.board.activitiesTitle : ui.board.title);
-  const lead = boardCopy?.lead ?? (mode === 'room' ? ui.board.hotelsLead : departures ? (filtered.length > 0 ? t.leadWithOffers : t.leadNoOffers) : ui.board.lead);
+  const lead = boardCopy?.lead ?? (mode === 'room' ? ui.board.hotelsLead : departures ? (filter.kind === 'room' ? (filtered.length > 0 ? ui.board.hotelsLead : t.leadRooms) : filtered.length > 0 ? t.leadWithOffers : t.leadNoOffers) : ui.board.lead);
 
   useEffect(() => {
     const el = sectionRef.current;
