@@ -1,11 +1,13 @@
 // Post-prerender SEO sync (25.12.2026):
-// 1. Sets exact short H1 from src/locales/seoMeta.ts in static prerendered HTML on /, /hotels/, /activities/ (12 languages).
-// 2. Replaces stale #lv-prerender text on /, /hotels/, /activities/ with localized DEALS_UI permanent content (no partner price lists, >= 300 words).
-// 3. Removes closed domains (laplandhoteldeals.com, laplandtours.online) from static prerender links.
+// 1. Sets the exact short H1 and description from src/locales/seoMeta.ts in the static prerendered
+//    crawlable block (#lv-prerender) on /, /hotels/, /activities/ in all 12 languages, without
+//    touching the attributes or the rest of the harvested crawlable body.
+// 2. Removes closed sibling domains (laplandhoteldeals.com, laplandtours.online) from static links.
+// Fails the build if the count of updated H1s does not match 3 routes x 12 languages, so a silent
+// selector miss can never ship stale H1s in the server HTML again.
 import fs from 'node:fs';
 import path from 'node:path';
 import { SEO_META } from '../src/locales/seoMeta.ts';
-import { DEALS_UI } from '../src/locales/dealsUi.ts';
 
 const DIST = path.resolve('dist');
 const LANG_MAP = {
@@ -13,35 +15,6 @@ const LANG_MAP = {
   cn: 'zh-CN', kr: 'ko', fr: 'fr', it: 'it', nl: 'nl', sv: 'sv',
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-function buildBodyParagraphs(route, lang) {
-  const ui = DEALS_UI[lang];
-  const parts = [];
-  if (route === '/') {
-    parts.push(ui.board.title, ui.board.lead, ui.empty.lead, ui.empty.appTitle, ui.empty.appLead);
-    parts.push(ui.how.title, ui.how.lead);
-    for (const s of ui.how.steps) parts.push(s.title, s.body);
-    parts.push(ui.browse.title, ui.browse.lead, ui.browse.hotelsTitle, ui.browse.hotelsBody, ui.browse.activitiesTitle, ui.browse.activitiesBody);
-    parts.push(ui.faq.title, ui.faq.lead);
-    for (const f of ui.faq.items) parts.push(f.q, f.a);
-    parts.push(ui.related.title, ui.related.lead, ui.related.stays.body, ui.related.activities.body, ui.related.hub.body);
-  } else if (route === '/hotels/') {
-    parts.push(ui.board.hotelsTitle, ui.board.hotelsLead, ui.empty.lead, ui.empty.appTitle, ui.empty.appLead);
-    parts.push(ui.hotelsGuide.title, ui.hotelsGuide.lead);
-    for (const c of ui.hotelsGuide.cards) parts.push(c.title, c.body);
-    parts.push(ui.how.title, ui.how.lead);
-    for (const s of ui.how.steps) parts.push(s.title, s.body);
-    for (const f of ui.faq.items) parts.push(f.q, f.a);
-  } else if (route === '/activities/') {
-    parts.push(ui.board.activitiesTitle, ui.board.activitiesLead, ui.empty.lead, ui.empty.appTitle, ui.empty.appLead);
-    parts.push(ui.activitiesGuide.title, ui.activitiesGuide.lead);
-    for (const c of ui.activitiesGuide.cards) parts.push(c.title, c.body);
-    parts.push(ui.how.title, ui.how.lead);
-    for (const s of ui.how.steps) parts.push(s.title, s.body);
-    for (const f of ui.faq.items) parts.push(f.q, f.a);
-  }
-  return parts.map((t) => `<p>${esc(t)}</p>`).join('');
-}
 
 function walk(dir) {
   let out = [];
@@ -54,6 +27,7 @@ function walk(dir) {
 }
 
 let updated = 0;
+let h1Updated = 0;
 for (const file of walk(DIST)) {
   const rel = path.relative(DIST, file).split(path.sep).join('/');
   const segs = rel.replace(/(^|\/)index\.html$/, '').split('/').filter(Boolean);
@@ -67,7 +41,7 @@ for (const file of walk(DIST)) {
   let html = fs.readFileSync(file, 'utf8');
   let changed = false;
 
-  // Remove closed sibling domains from static links
+  // Remove closed sibling domains from static links.
   const cleaned = html.replace(/<a[^>]+href="https:\/\/(laplandhoteldeals\.com|laplandtours\.online)[^"]*"[^>]*>.*?<\/a>/gi, '');
   if (cleaned !== html) {
     html = cleaned;
@@ -76,21 +50,19 @@ for (const file of walk(DIST)) {
 
   if (route in SEO_META) {
     const meta = SEO_META[route][lang];
-    const pfx = langPrefix ? `/${langPrefix}` : '';
-    const navLinks = [
-      `${pfx}/`, `${pfx}/hotels/`, `${pfx}/activities/`,
-      `${pfx}/flights/`, `${pfx}/cars/`, `${pfx}/packages/`, `${pfx}/summer/`,
-    ].map((href) => `<a href="${href}">${href}</a>`).join(' ');
-    const block = `<div id="lv-prerender"><h1>${esc(meta.h1)}</h1><p>${esc(meta.description)}</p><nav>${navLinks}</nav>${buildBodyParagraphs(route, lang)}</div>`;
-
-    const next = html.replace(/<div id="lv-prerender">[\s\S]*?<\/div>(?=\s*<\/div>|\s*<script|\s*<!--)/, block);
-    if (next !== html) {
-      html = next;
-      changed = true;
-    } else if (html.includes('<div id="lv-prerender">')) {
-      // Fallback: replace just the h1 inside lv-prerender
-      html = html.replace(/(<div id="lv-prerender">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/, `$1${esc(meta.h1)}$2`);
-      changed = true;
+    const start = html.indexOf('<div id="lv-prerender"');
+    if (start >= 0 && meta) {
+      const rest = html.slice(start);
+      const h1Re = /<h1([^>]*)>[\s\S]*?<\/h1>/;
+      if (h1Re.test(rest)) {
+        let next = rest.replace(h1Re, (_m, attrs) => `<h1${attrs}>${esc(meta.h1)}</h1>`);
+        next = next.replace(/(<\/h1>\s*<p[^>]*>)[\s\S]*?(<\/p>)/, (_m, a, b) => `${a}${esc(meta.description)}${b}`);
+        if (next !== rest) {
+          html = html.slice(0, start) + next;
+          changed = true;
+          h1Updated++;
+        }
+      }
     }
   }
 
@@ -99,4 +71,10 @@ for (const file of walk(DIST)) {
     updated++;
   }
 }
-console.log(`[sync-seo-h1] updated ${updated} prerendered HTML files`);
+
+const expected = Object.keys(SEO_META).length * 12;
+console.log(`[sync-seo-h1] updated ${updated} prerendered HTML files, ${h1Updated} H1s (expected ${expected})`);
+if (h1Updated !== expected) {
+  console.error(`[sync-seo-h1] refusing a green build: expected ${expected} H1 updates, got ${h1Updated}`);
+  process.exit(1);
+}
