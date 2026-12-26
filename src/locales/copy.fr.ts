@@ -221,7 +221,7 @@ const fr: SectionCopy = {
       "Le soleil ne se couche pas. Vous pouvez randonner, nager et pagayer.",
     seoTitle: 'Été en Laponie : hébergements sous le soleil de minuit et randonnée',
     seoDesc:
-      'Au cercle polaire, le soleil ne se couche pas pendant 32 jours (6.6–7.7). Sorties soleil de minuit, randonnées dans le Pallas-Yllästunturi et chalets au bord d\'un lac.',
+      'Au cercle polaire, le soleil ne se couche pas du 6 juin au 7 juillet. Sorties soleil de minuit, randonnées à Pallas-Yllästunturi et chalets au bord d\'un lac.',
     offersTitle: 'Hébergements et excursions pour l’été',
     offersFallback: 'Il n\'y a pas encore d\'annonces d\'été.',
     reasonsTitle: 'Trois raisons de venir en été',
