@@ -20,13 +20,21 @@ export default function Nav() {
   const c = COPY[lang].nav;
   const ui = DEALS_UI[lang];
 
+  // Puhelimen valikko: valikko vierii itse, sivu ei vieri alla (Vesa 2.1.2027). Escape sulkee, ja leveäksi käännetty ruutu vapauttaa sivun.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
+    const ennen = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const levea = window.matchMedia('(min-width: 1280px)');
+    const onLeveys = () => { if (levea.matches) setOpen(false); };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    levea.addEventListener('change', onLeveys);
+    return () => {
+      document.body.style.overflow = ennen;
+      document.removeEventListener('keydown', onKey);
+      levea.removeEventListener('change', onLeveys);
+    };
   }, [open]);
 
   useEffect(() => {
