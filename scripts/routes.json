@@ -13,7 +13,21 @@
     "ogImage": "/og/hotels.jpg",
     "ogCard": {
       "hero": "/images/offer-igloo-saariselka.webp",
-      "line": "Live hotel and cabin rates, tonight"
+      "focus": "50% 50%",
+      "line": "Last Minute Rooms and Cabins in Lapland",
+      "lineFi": "Vapaat huoneet ja mökit Lapissa",
+      "lines": {
+        "sv": "Lediga rum och stugor i Lappland",
+        "de": "Freie Zimmer und Hütten in Lappland",
+        "fr": "Chambres et chalets disponibles en Laponie",
+        "it": "Camere e baite libere in Lapponia",
+        "nl": "Vrije kamers en huisjes in Lapland",
+        "es": "Habitaciones y cabañas libres en Laponia",
+        "pt-BR": "Quartos e cabanas livres na Lapônia",
+        "ja": "ラップランドの直前空室",
+        "ko": "라플란드 막판 빈 객실",
+        "zh-CN": "拉普兰近期空房"
+      }
     },
     "harvestFiles": [
       "src/locales/dealsUi.ts"
@@ -45,7 +59,21 @@
     "ogImage": "/og/cars.jpg",
     "ogCard": {
       "hero": "/images/offer-car-ktt.webp",
-      "line": "Rental cars from Lapland's airports"
+      "focus": "50% 62%",
+      "line": "Car hire in Lapland",
+      "lineFi": "Lapin autovuokraus",
+      "lines": {
+        "sv": "Biluthyrning i Lappland",
+        "de": "Mietwagen in Lappland",
+        "fr": "Location de voiture en Laponie",
+        "it": "Autonoleggio in Lapponia",
+        "nl": "Autoverhuur in Lapland",
+        "es": "Alquiler de coches en Laponia",
+        "pt-BR": "Aluguel de carro na Lapônia",
+        "ja": "ラップランドのレンタカー",
+        "ko": "라플란드 렌터카",
+        "zh-CN": "拉普兰租车"
+      }
     }
   },
   {
@@ -80,7 +108,21 @@
     "ogImage": "/og/flights.jpg",
     "ogCard": {
       "hero": "/images/offer-flight-hel-kao.webp",
-      "line": "Helsinki to Lapland, live fares"
+      "focus": "50% 42%",
+      "line": "Flights to Lapland",
+      "lineFi": "Lennot Lappiin",
+      "lines": {
+        "sv": "Flyg till Lappland",
+        "de": "Flüge nach Lappland",
+        "fr": "Vols pour la Laponie",
+        "it": "Voli per la Lapponia",
+        "nl": "Vluchten naar Lapland",
+        "es": "Vuelos a Laponia",
+        "pt-BR": "Voos para a Lapônia",
+        "ja": "ラップランドへのフライト",
+        "ko": "라플란드행 항공편",
+        "zh-CN": "飞往拉普兰的航班"
+      }
     }
   },
   {
@@ -89,7 +131,21 @@
     "ogImage": "/og/activities.jpg",
     "ogCard": {
       "hero": "/images/offer-husky-safaris.webp",
-      "line": "Husky and reindeer tours, live slots"
+      "focus": "50% 76%",
+      "line": "Last Minute Lapland Tours",
+      "lineFi": "Viime hetken retket Lapissa",
+      "lines": {
+        "sv": "Sista minuten-turer i Lappland",
+        "de": "Last-Minute-Touren\nin Lappland",
+        "fr": "Excursions de dernière minute en Laponie",
+        "it": "Escursioni last minute in Lapponia",
+        "nl": "Lastminute-excursies in Lapland",
+        "es": "Excursiones de última hora en Laponia",
+        "pt-BR": "Passeios de última hora na Lapônia",
+        "ja": "ラップランド現地ツアーの\n直前空き枠",
+        "ko": "라플란드 투어 막판 빈자리",
+        "zh-CN": "拉普兰活动近期余位"
+      }
     },
     "harvestFiles": [
       "src/locales/dealsUi.ts"
@@ -112,7 +168,25 @@
         "mode": "localeMap"
       }
     ],
-    "ogImage": "/og/packages.jpg"
+    "ogImage": "/og/packages.jpg",
+    "ogCard": {
+      "hero": "/images/offer-day-trips.webp",
+      "focus": "50% 45%",
+      "line": "Lapland package deals",
+      "lineFi": "Lapin matkapaketit",
+      "lines": {
+        "sv": "Paketerbjudanden i Lappland",
+        "de": "Lappland-Reisebausteine",
+        "fr": "Offres de forfaits en Laponie",
+        "it": "Offerte di pacchetti per la Lapponia",
+        "nl": "Lapland-pakketten",
+        "es": "Paquetes en Laponia",
+        "pt-BR": "Pacotes na Lapônia",
+        "ja": "ラップランドのパッケージ",
+        "ko": "라플란드 패키지 특가",
+        "zh-CN": "拉普兰套餐优惠"
+      }
+    }
   },
   {
     "path": "/summer",
@@ -131,7 +205,25 @@
         "mode": "localeMap"
       }
     ],
-    "ogImage": "/og/summer.jpg"
+    "ogImage": "/og/summer.jpg",
+    "ogCard": {
+      "hero": "/images/offer-summer-midnight-sun.webp",
+      "focus": "50% 60%",
+      "line": "Summer in Lapland, stays and hiking",
+      "lineFi": "Lapin kesä, majoitus ja vaellus",
+      "lines": {
+        "sv": "Sommar i Lappland, boende och vandring",
+        "de": "Lappland im Sommer, Unterkünfte und Wandern",
+        "fr": "Été en Laponie, hébergements et randonnée",
+        "it": "Estate in Lapponia, alloggi e trekking",
+        "nl": "Zomer in Lapland, overnachten en wandelen",
+        "es": "Verano en Laponia, alojamiento y senderismo",
+        "pt-BR": "Verão na Lapônia, hospedagem e trilhas",
+        "ja": "ラップランドの夏、宿泊とハイキング",
+        "ko": "라플란드의 여름, 숙소와 하이킹",
+        "zh-CN": "拉普兰夏季，住宿与徒步"
+      }
+    }
   },
   {
     "path": "/privacy",
@@ -205,7 +297,26 @@
     },
     "harvestFiles": [
       "src/locales/rukaLevi.ts"
-    ]
+    ],
+    "ogImage": "/og/ruka.jpg",
+    "ogCard": {
+      "hero": "/images/offer-ruka-hotels.webp",
+      "focus": "50% 60%",
+      "line": "Last Minute Ruka Deals",
+      "lineFi": "Rukan majoitustarjoukset ja äkkilähdöt",
+      "lines": {
+        "sv": "Sista minuten-erbjudanden i Ruka",
+        "de": "Ruka Last Minute",
+        "fr": "Ruka last minute",
+        "it": "Offerte Ruka last minute",
+        "nl": "Last minute Ruka",
+        "es": "Ofertas de última hora en Ruka",
+        "pt-BR": "Ofertas de última hora em Ruka",
+        "ja": "ルカの直前割引",
+        "ko": "루카 막판 특가",
+        "zh-CN": "鲁卡尾单特价"
+      }
+    }
   },
   {
     "path": "/levi",
@@ -255,6 +366,25 @@
     },
     "harvestFiles": [
       "src/locales/rukaLevi.ts"
-    ]
+    ],
+    "ogImage": "/og/levi.jpg",
+    "ogCard": {
+      "hero": "/images/offer-levi-ski.webp",
+      "focus": "50% 52%",
+      "line": "Last Minute Levi Deals",
+      "lineFi": "Levin hotelli- ja majoitustarjoukset",
+      "lines": {
+        "sv": "Sista minuten-erbjudanden i Levi",
+        "de": "Levi Last Minute",
+        "fr": "Levi last minute",
+        "it": "Offerte Levi last minute",
+        "nl": "Last minute Levi",
+        "es": "Ofertas de última hora en Levi",
+        "pt-BR": "Ofertas de última hora em Levi",
+        "ja": "レヴィの直前割引",
+        "ko": "레비 막판 특가",
+        "zh-CN": "莱维尾单特价"
+      }
+    }
   }
 ]

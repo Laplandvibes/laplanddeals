@@ -31,9 +31,6 @@ jobs:
       - name: Install Playwright (for OG cards & verification)
         run: mkdir -p /tmp/pw && npm --prefix /tmp/pw install --no-save --no-audit --no-fund playwright-core@1.56
 
-      - name: Generate light-mode OG cards
-        run: PW_MODULE=/tmp/pw/node_modules/playwright-core node scripts/make-light-og.mjs
-
       - name: Build site
         run: npm run build
 

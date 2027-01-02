@@ -1,130 +1,673 @@
 {
-  "hotels": {
-    "route": "/hotels",
-    "line": "Live hotel and cabin rates, tonight",
+  "activities": {
+    "route": "/activities",
+    "line": "Last Minute Lapland Tours",
     "kaudet": {
       "summer": {
-        "hero": "/images/offer-igloo-saariselka.webp",
-        "bytes": 215659,
-        "sha256": "1982cfb1cb9f93b1158c1e75c5880cd0fd7c379c1266e931a1ff97e9379a4f39",
-        "heroSha": "ec0e22e2c7127a9e",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 18907,
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 118412,
+        "sha256": "ef7ba186ae0d2b3762d0c28c325d6b2cd867c36cca7f1c1955047a665783234e",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18243,
         "inkBox": [
-          365,
-          28,
-          835,
-          132
+          422,
+          21,
+          777,
+          185
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 66,
-        "centerSq": 75.8,
-        "photoRegion": 75.7,
-        "photoRegionRef": 75.7,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 166.7,
+        "centerSq": 150.2,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 473,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 329,
+          "riveja": 2,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
         "errors": []
       },
       "winter": {
-        "hero": "/images/offer-igloo-saariselka.webp",
-        "bytes": 215659,
-        "sha256": "1982cfb1cb9f93b1158c1e75c5880cd0fd7c379c1266e931a1ff97e9379a4f39",
-        "heroSha": "ec0e22e2c7127a9e",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 18907,
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 118412,
+        "sha256": "ef7ba186ae0d2b3762d0c28c325d6b2cd867c36cca7f1c1955047a665783234e",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18243,
         "inkBox": [
-          365,
-          28,
-          835,
-          132
+          422,
+          21,
+          777,
+          185
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 66,
-        "centerSq": 75.8,
-        "photoRegion": 75.7,
-        "photoRegionRef": 75.7,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 166.7,
+        "centerSq": 150.2,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 473,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 329,
+          "riveja": 2,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
         "errors": [],
         "samaKuinKesa": true
+      }
+    }
+  },
+  "activities-de": {
+    "route": "/activities",
+    "line": "Last-Minute-Touren\nin Lappland",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 120837,
+        "sha256": "de4f54f4bf0fed911265b72d49122044f1d8ea802474dfca3edcbc4babe08fbe",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20474,
+        "inkBox": [
+          373,
+          21,
+          827,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 166.2,
+        "centerSq": 149.1,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 459,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-es": {
+    "route": "/activities",
+    "line": "Excursiones de última hora en Laponia",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 124889,
+        "sha256": "1a259d81908c596f2f73af9395329807c66022d7da9550db04e72672b0c5ef49",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 22891,
+        "inkBox": [
+          350,
+          21,
+          852,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 165.6,
+        "centerSq": 148.1,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 505,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-fi": {
+    "route": "/activities",
+    "line": "Viime hetken retket Lapissa",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 119778,
+        "sha256": "110098ddfc6ab2018bfb4df844e05550ea65594ba8bcd87d42951ae8ae18b6b2",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18887,
+        "inkBox": [
+          422,
+          21,
+          777,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 166.6,
+        "centerSq": 149.9,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 328,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 119778,
+        "sha256": "110098ddfc6ab2018bfb4df844e05550ea65594ba8bcd87d42951ae8ae18b6b2",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18887,
+        "inkBox": [
+          422,
+          21,
+          777,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 166.6,
+        "centerSq": 149.9,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 328,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "activities-fr": {
+    "route": "/activities",
+    "line": "Excursions de dernière minute en Laponie",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 126609,
+        "sha256": "e3cab4600bb4380d4c8d7c8d2190f29d419ea8ce09f6a95bc3ddc8e1adbc4602",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24079,
+        "inkBox": [
+          338,
+          21,
+          864,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 165.3,
+        "centerSq": 147.5,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 529,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-it": {
+    "route": "/activities",
+    "line": "Escursioni last minute in Lapponia",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 122359,
+        "sha256": "a6a444f452fbdfa0e9d7941008c52c6ceb48fbf49dad311db286aa54b7381566",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21303,
+        "inkBox": [
+          385,
+          21,
+          818,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 166,
+        "centerSq": 148.8,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 436,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-ja": {
+    "route": "/activities",
+    "line": "ラップランド現地ツアーの\n直前空き枠",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 124968,
+        "sha256": "0115b39d3577e39b9d37b4bbced13d4e7a2d200d0a498af64919196b7e1444a3",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19380,
+        "inkBox": [
+          342,
+          21,
+          859,
+          179
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 166.6,
+        "centerSq": 149.9,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 44,
+          "tagW": 525,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-ko": {
+    "route": "/activities",
+    "line": "라플란드 투어 막판 빈자리",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 120308,
+        "sha256": "2a3f40015a47a0b8de7db85fd3c0faf9b78e34a8af2b57e193ce85c8f839b52c",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19266,
+        "inkBox": [
+          313,
+          41,
+          884,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 166.4,
+        "centerSq": 149.6,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 581,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-nl": {
+    "route": "/activities",
+    "line": "Lastminute-excursies in Lapland",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 121628,
+        "sha256": "efc7c368ea4105a9f11da7ea6aa67956433cfda0f09c37b20c2f4db3007049a5",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20561,
+        "inkBox": [
+          366,
+          21,
+          833,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 166.2,
+        "centerSq": 149.1,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 472,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-pt-br": {
+    "route": "/activities",
+    "line": "Passeios de última hora na Lapônia",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 123222,
+        "sha256": "a6ddb48eafc02830e058a0cbac5bc899ba96632207d8bdc47203948e33481e8b",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21734,
+        "inkBox": [
+          389,
+          21,
+          813,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 165.9,
+        "centerSq": 148.6,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 428,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-sv": {
+    "route": "/activities",
+    "line": "Sista minuten-turer i Lappland",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 120393,
+        "sha256": "4df938797d5bc55b9c978ced6d44f3b75665d28a188fd736b7fd346c9ab53c1b",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19885,
+        "inkBox": [
+          418,
+          21,
+          780,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 166.4,
+        "centerSq": 149.4,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 366,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "activities-zh-cn": {
+    "route": "/activities",
+    "line": "拉普兰活动近期余位",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-husky-safaris.webp",
+        "bytes": 122150,
+        "sha256": "2f1d9d69fff48fb355418a0ed3dec8cbe03405733304111e724a584a8100a6f8",
+        "heroSha": "cf6d0098bb2f38f1",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19635,
+        "inkBox": [
+          359,
+          41,
+          840,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 166.4,
+        "centerSq": 149.5,
+        "photoRegion": 126,
+        "photoRegionRef": 126,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 486,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
       }
     }
   },
   "cars": {
     "route": "/cars",
-    "line": "Rental cars from Lapland's airports",
+    "line": "Car hire in Lapland",
     "kaudet": {
       "summer": {
         "hero": "/images/offer-car-ktt.webp",
-        "bytes": 176601,
-        "sha256": "801bac68455cbf25e434d45f46af59978e625211cc172966e2348f9cf5177c31",
+        "bytes": 149603,
+        "sha256": "f89710f298ac22306b5c1c2e139ee3e431d984ff81b2c12100f3c34a4718c437",
         "heroSha": "e141f2dfd494c5f2",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 19075,
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16301,
         "inkBox": [
-          358,
-          28,
-          841,
-          132
+          364,
+          44,
+          835,
+          160
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 73.4,
-        "centerSq": 98.9,
-        "photoRegion": 85.7,
-        "photoRegionRef": 85.7,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.9,
+        "centerSq": 144.4,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 486,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 475,
+          "riveja": 1,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
@@ -132,86 +675,630 @@
       },
       "winter": {
         "hero": "/images/offer-car-ktt.webp",
-        "bytes": 176601,
-        "sha256": "801bac68455cbf25e434d45f46af59978e625211cc172966e2348f9cf5177c31",
+        "bytes": 149603,
+        "sha256": "f89710f298ac22306b5c1c2e139ee3e431d984ff81b2c12100f3c34a4718c437",
         "heroSha": "e141f2dfd494c5f2",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 19075,
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16301,
         "inkBox": [
-          358,
-          28,
-          841,
-          132
+          364,
+          44,
+          835,
+          160
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 73.4,
-        "centerSq": 98.9,
-        "photoRegion": 85.7,
-        "photoRegionRef": 85.7,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.9,
+        "centerSq": 144.4,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 486,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 475,
+          "riveja": 1,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
         "errors": [],
         "samaKuinKesa": true
+      }
+    }
+  },
+  "cars-de": {
+    "route": "/cars",
+    "line": "Mietwagen in Lappland",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 153980,
+        "sha256": "3f6051a768595c7a081553047c54f9f622116bbe96cbb635994bd93ff6606e9e",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19503,
+        "inkBox": [
+          307,
+          44,
+          893,
+          161
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.1,
+        "centerSq": 142.9,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 591,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-es": {
+    "route": "/cars",
+    "line": "Alquiler de coches en Laponia",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 155160,
+        "sha256": "983c2de9a311e794ca750c7b552114b23f820509e7339642de47e4e24916b72a",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19507,
+        "inkBox": [
+          386,
+          21,
+          813,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 138.1,
+        "centerSq": 143,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 427,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-fi": {
+    "route": "/cars",
+    "line": "Lapin autovuokraus",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 150836,
+        "sha256": "e9a611d334d8730a7c7efde703ee87e019d75d31988c5bea5f9546f01fd232d9",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16830,
+        "inkBox": [
+          350,
+          44,
+          852,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.8,
+        "centerSq": 144.2,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 505,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 150836,
+        "sha256": "e9a611d334d8730a7c7efde703ee87e019d75d31988c5bea5f9546f01fd232d9",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16830,
+        "inkBox": [
+          350,
+          44,
+          852,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.8,
+        "centerSq": 144.2,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 505,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "cars-fr": {
+    "route": "/cars",
+    "line": "Location de voiture en Laponie",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 155092,
+        "sha256": "39da9730ecce9eefd69ca0542d97e414f0bc47af536c4ced1118ddf6e78700ef",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19378,
+        "inkBox": [
+          388,
+          21,
+          812,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 138.2,
+        "centerSq": 143.1,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 425,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-it": {
+    "route": "/cars",
+    "line": "Autonoleggio in Lapponia",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 154435,
+        "sha256": "3aca5df85917d2391e2439858853ce7de1f9f206d9b79b472dd65be0fa5565a2",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18585,
+        "inkBox": [
+          303,
+          47,
+          896,
+          161
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.4,
+        "centerSq": 143.4,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 50,
+          "tagW": 593,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-ja": {
+    "route": "/cars",
+    "line": "ラップランドのレンタカー",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 150761,
+        "sha256": "90c920fd3f2641551200b191e10174f1c368c9c2d17a57bba20d45a5aa118587",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14611,
+        "inkBox": [
+          312,
+          44,
+          889,
+          153
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 139.3,
+        "centerSq": 145.3,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 588,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-ko": {
+    "route": "/cars",
+    "line": "라플란드 렌터카",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 149260,
+        "sha256": "7163ef98e04b0729307105921ac481d4c755af61523a85798aed62c21bfb97b8",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15203,
+        "inkBox": [
+          422,
+          41,
+          777,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 139.2,
+        "centerSq": 145,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 359,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-nl": {
+    "route": "/cars",
+    "line": "Autoverhuur in Lapland",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 152512,
+        "sha256": "80c8a79a4f33e3cbd8f4650a215dfe079b2a901833c7a4b0b7d80eb9f8c55aa7",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18310,
+        "inkBox": [
+          306,
+          45,
+          891,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.4,
+        "centerSq": 143.5,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 53,
+          "tagW": 587,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-pt-br": {
+    "route": "/cars",
+    "line": "Aluguel de carro na Lapônia",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 154074,
+        "sha256": "de38a20d23385f15dcd8fa1a70d4a1e6eb20676a13acd17ef8f3a6a127227c1e",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18800,
+        "inkBox": [
+          411,
+          21,
+          788,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 138.3,
+        "centerSq": 143.3,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 378,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-sv": {
+    "route": "/cars",
+    "line": "Biluthyrning i Lappland",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 153880,
+        "sha256": "a2448f5e4dafe9485f527f94e4dc250fc5cbcc6e07321cb12383f8a7933e55c9",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19483,
+        "inkBox": [
+          310,
+          44,
+          890,
+          161
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 138.1,
+        "centerSq": 143,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 586,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "cars-zh-cn": {
+    "route": "/cars",
+    "line": "拉普兰租车",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-car-ktt.webp",
+        "bytes": 148387,
+        "sha256": "09aa23d4f239c747840f42403b528ddd8c3d7663fde363dcf5bb353fb32d0167",
+        "heroSha": "e141f2dfd494c5f2",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14121,
+        "inkBox": [
+          422,
+          41,
+          777,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 139.4,
+        "centerSq": 145.4,
+        "photoRegion": 79.3,
+        "photoRegionRef": 79.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 270,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
       }
     }
   },
   "flights": {
     "route": "/flights",
-    "line": "Helsinki to Lapland, live fares",
+    "line": "Flights to Lapland",
     "kaudet": {
       "summer": {
         "hero": "/images/offer-flight-hel-kao.webp",
-        "bytes": 215944,
-        "sha256": "5f601b22642e4e8aa682be59f3404de1216b66e7f2d6e9377e5c0b8dc41a2a35",
+        "bytes": 192631,
+        "sha256": "cd771da211f870667b0e1c49c3872cb8406f6b77b4ba1aa61d3c86b3e1c59239",
         "heroSha": "0c2e4052da5f826c",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 18307,
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16478,
         "inkBox": [
-          375,
-          28,
-          824,
-          132
+          380,
+          44,
+          820,
+          161
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 108.9,
-        "centerSq": 111,
-        "photoRegion": 134.3,
-        "photoRegionRef": 134.3,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.2,
+        "centerSq": 166.2,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 401,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 446,
+          "riveja": 1,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
@@ -219,39 +1306,38 @@
       },
       "winter": {
         "hero": "/images/offer-flight-hel-kao.webp",
-        "bytes": 215944,
-        "sha256": "5f601b22642e4e8aa682be59f3404de1216b66e7f2d6e9377e5c0b8dc41a2a35",
+        "bytes": 192631,
+        "sha256": "cd771da211f870667b0e1c49c3872cb8406f6b77b4ba1aa61d3c86b3e1c59239",
         "heroSha": "0c2e4052da5f826c",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 18307,
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16478,
         "inkBox": [
-          375,
-          28,
-          824,
-          132
+          380,
+          44,
+          820,
+          161
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 108.9,
-        "centerSq": 111,
-        "photoRegion": 134.3,
-        "photoRegionRef": 134.3,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.2,
+        "centerSq": 166.2,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 401,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 446,
+          "riveja": 1,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
@@ -260,90 +1346,3704 @@
       }
     }
   },
-  "activities": {
-    "route": "/activities",
-    "line": "Husky and reindeer tours, live slots",
+  "flights-de": {
+    "route": "/flights",
+    "line": "Flüge nach Lappland",
+    "kieli": "de",
     "kaudet": {
-      "summer": {
-        "hero": "/images/offer-husky-safaris.webp",
-        "bytes": 106909,
-        "sha256": "7e5ab23ca6cb5f8ec92b216efc4adcdf2a8b563b45a2fa8475767e2fa06e63a8",
-        "heroSha": "cf6d0098bb2f38f1",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 18998,
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 194504,
+        "sha256": "4240033b22dbae2848de77f4a96a69b4ce4572198572af30d0a02d81f92d70e1",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17989,
         "inkBox": [
-          358,
-          28,
-          842,
-          132
+          342,
+          44,
+          859,
+          161
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 106.5,
-        "centerSq": 105.9,
-        "photoRegion": 131,
-        "photoRegionRef": 131,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 171.8,
+        "centerSq": 165.5,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 487,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 523,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-es": {
+    "route": "/flights",
+    "line": "Vuelos a Laponia",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 191658,
+        "sha256": "0329066aaceec8959f5f0b612bd88c39c28d526b83b549eaee52f6a2863ac043",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15396,
+        "inkBox": [
+          386,
+          44,
+          814,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.5,
+        "centerSq": 166.7,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 429,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-fi": {
+    "route": "/flights",
+    "line": "Lennot Lappiin",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 190014,
+        "sha256": "dee100c95cd15b14660276040e3b98dfb5ce89b62b08a1020bcc251e706230c8",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14625,
+        "inkBox": [
+          416,
+          44,
+          785,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.7,
+        "centerSq": 167.1,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 374,
+          "riveja": 1,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
         "errors": []
       },
       "winter": {
-        "hero": "/images/offer-husky-safaris.webp",
-        "bytes": 106909,
-        "sha256": "7e5ab23ca6cb5f8ec92b216efc4adcdf2a8b563b45a2fa8475767e2fa06e63a8",
-        "heroSha": "cf6d0098bb2f38f1",
-        "bandH": 168,
-        "photoPct": 73.3,
-        "ink": 18998,
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 190014,
+        "sha256": "dee100c95cd15b14660276040e3b98dfb5ce89b62b08a1020bcc251e706230c8",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14625,
         "inkBox": [
-          358,
-          28,
-          842,
-          132
+          416,
+          44,
+          785,
+          160
         ],
         "sanamerkki": "virallinen",
         "safe": true,
         "palkki": "yla",
         "xVapaa": true,
-        "accentP10": 5.06,
-        "accentMed": 5.06,
-        "whiteP10": 17.08,
-        "whiteMed": 17.08,
-        "mean": 106.5,
-        "centerSq": 105.9,
-        "photoRegion": 131,
-        "photoRegionRef": 131,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.7,
+        "centerSq": 167.1,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
         "overlayPixels": 0,
         "maxDiff": 0,
         "fit": {
-          "size": 74,
-          "lines": 1,
-          "ts": 30,
-          "tagW": 487,
-          "fits": true,
-          "bandH": 168
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 374,
+          "riveja": 1,
+          "fits": true
         },
         "contrastOk": true,
         "zeroOverlay": true,
         "errors": [],
         "samaKuinKesa": true
+      }
+    }
+  },
+  "flights-fr": {
+    "route": "/flights",
+    "line": "Vols pour la Laponie",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 193622,
+        "sha256": "b9af7d8ca834f1e7db907c9e95e79ea2eb8c22e2ffdca26b0ddc6954ade93502",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16834,
+        "inkBox": [
+          345,
+          44,
+          854,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.1,
+        "centerSq": 166.1,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 510,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-it": {
+    "route": "/flights",
+    "line": "Voli per la Lapponia",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 193594,
+        "sha256": "bf868fe06d0a214790221e4bd16af234a5d31c9cf3c64856769e11dea12c39b3",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16921,
+        "inkBox": [
+          352,
+          44,
+          848,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.1,
+        "centerSq": 166,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 497,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-ja": {
+    "route": "/flights",
+    "line": "ラップランドへのフライト",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 193326,
+        "sha256": "f1b7a0f5e41e857513b28fb2da4f2465133f92e57e6f077504f91566c0a509c9",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14413,
+        "inkBox": [
+          312,
+          44,
+          887,
+          153
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.71,
+        "whiteMed": 11.79,
+        "mean": 172.7,
+        "centerSq": 167.2,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 588,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-ko": {
+    "route": "/flights",
+    "line": "라플란드행 항공편",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 194407,
+        "sha256": "cbf5f252875c93131f442063c807dc569296225fe5bfc3c38d6c022394129c9f",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16812,
+        "inkBox": [
+          399,
+          41,
+          799,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.1,
+        "centerSq": 166.1,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 409,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-nl": {
+    "route": "/flights",
+    "line": "Vluchten naar Lapland",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 195075,
+        "sha256": "4af8becf03c06ff4ae7944cfab48cce26ef85b1d2653e3ed7cce94bdb079cb35",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18218,
+        "inkBox": [
+          313,
+          44,
+          884,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 171.8,
+        "centerSq": 165.4,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 575,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-pt-br": {
+    "route": "/flights",
+    "line": "Voos para a Lapônia",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 193982,
+        "sha256": "48a1b2b1dc77ce2b5a5836e359dc09379ddf76f03551ef58edd1f71add0bbe4c",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16894,
+        "inkBox": [
+          346,
+          44,
+          854,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.1,
+        "centerSq": 166,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 509,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-sv": {
+    "route": "/flights",
+    "line": "Flyg till Lappland",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 192389,
+        "sha256": "6768d074d441070f60504e0792c3ec9b9aef9baedfb40b46213cf83c203b59fb",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16429,
+        "inkBox": [
+          389,
+          44,
+          812,
+          161
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.2,
+        "centerSq": 166.3,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 429,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "flights-zh-cn": {
+    "route": "/flights",
+    "line": "飞往拉普兰的航班",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-flight-hel-kao.webp",
+        "bytes": 197133,
+        "sha256": "4655092ea7d696ded398cc740ebdc21c691481449e238c91b1001b26b9e43a90",
+        "heroSha": "0c2e4052da5f826c",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17852,
+        "inkBox": [
+          386,
+          41,
+          814,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 171.9,
+        "centerSq": 165.6,
+        "photoRegion": 134.5,
+        "photoRegionRef": 134.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 432,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels": {
+    "route": "/hotels",
+    "line": "Last Minute Rooms and Cabins in Lapland",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 208350,
+        "sha256": "091f7ec796fe7f6aaaa6029a9941f051fe36cd906e9f0bfd70be8fe1338b846b",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24581,
+        "inkBox": [
+          349,
+          21,
+          850,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 135.6,
+        "centerSq": 131.2,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 504,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 208350,
+        "sha256": "091f7ec796fe7f6aaaa6029a9941f051fe36cd906e9f0bfd70be8fe1338b846b",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24581,
+        "inkBox": [
+          349,
+          21,
+          850,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 135.6,
+        "centerSq": 131.2,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 504,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "hotels-de": {
+    "route": "/hotels",
+    "line": "Freie Zimmer und Hütten in Lappland",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 205543,
+        "sha256": "7b2f4172202211cf132149ff9b433e74710c0c461700b33f7963220d8a2a4ffb",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 22638,
+        "inkBox": [
+          385,
+          21,
+          815,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 136.1,
+        "centerSq": 132,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 435,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-es": {
+    "route": "/hotels",
+    "line": "Habitaciones y cabañas libres en Laponia",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 209146,
+        "sha256": "bb3ecf5cec3a1996bec669b284313184c199813250d5079b17d2abf077f9a704",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24425,
+        "inkBox": [
+          327,
+          21,
+          875,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 135.6,
+        "centerSq": 131.2,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 551,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-fi": {
+    "route": "/hotels",
+    "line": "Vapaat huoneet ja mökit Lapissa",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 204387,
+        "sha256": "dd94e5cea2abce5d61dd817e58e164a2f67fa0523dcc6172b35bbb66ece578ae",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20948,
+        "inkBox": [
+          415,
+          21,
+          785,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 136.5,
+        "centerSq": 132.8,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 371,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 204387,
+        "sha256": "dd94e5cea2abce5d61dd817e58e164a2f67fa0523dcc6172b35bbb66ece578ae",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20948,
+        "inkBox": [
+          415,
+          21,
+          785,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 136.5,
+        "centerSq": 132.8,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 371,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "hotels-fr": {
+    "route": "/hotels",
+    "line": "Chambres et chalets disponibles en Laponie",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 210353,
+        "sha256": "025c120f84d5fa9d2a04774ef58d7f9841da48aa8e04362fa362d7afe2c23c5b",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 25706,
+        "inkBox": [
+          337,
+          21,
+          863,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 135.4,
+        "centerSq": 130.7,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 528,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-it": {
+    "route": "/hotels",
+    "line": "Camere e baite libere in Lapponia",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 204160,
+        "sha256": "da539f25995b84d62e5e41b670181ccd659c1f551ba178715c163b931ce1b4b4",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21128,
+        "inkBox": [
+          398,
+          21,
+          804,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 136.5,
+        "centerSq": 132.8,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 410,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-ja": {
+    "route": "/hotels",
+    "line": "ラップランドの直前空室",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 202799,
+        "sha256": "206e3c6516020967d2d6b9250d135ddfd59bed5b9824da3c6b415bc2485ff7d5",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18532,
+        "inkBox": [
+          310,
+          41,
+          894,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 137,
+        "centerSq": 133.9,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 594,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-ko": {
+    "route": "/hotels",
+    "line": "라플란드 막판 빈 객실",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 200497,
+        "sha256": "91d2fb748e7282898b06b00bb2a679ec990dea649305507d294473beca8f85c1",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17418,
+        "inkBox": [
+          363,
+          41,
+          835,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 137.3,
+        "centerSq": 134.4,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 481,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-nl": {
+    "route": "/hotels",
+    "line": "Vrije kamers en huisjes in Lapland",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 204688,
+        "sha256": "b7a3cedf009a351311e49d774cc9662d0a80d44c79b75cd007831e7acb2cca89",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21342,
+        "inkBox": [
+          397,
+          21,
+          803,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 136.4,
+        "centerSq": 132.7,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 411,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-pt-br": {
+    "route": "/hotels",
+    "line": "Quartos e cabanas livres na Lapônia",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 205549,
+        "sha256": "9b7ec008fc53dd191a315acc1af9d872fc7a6fe3b9f58161132cdf1bf3bf99c0",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21887,
+        "inkBox": [
+          385,
+          21,
+          815,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 136.2,
+        "centerSq": 132.4,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 432,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-sv": {
+    "route": "/hotels",
+    "line": "Lediga rum och stugor i Lappland",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 203956,
+        "sha256": "758b69ea631738f56b8296f34b095778c2dc79c397a8e6936401349c008c2ec1",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20985,
+        "inkBox": [
+          402,
+          21,
+          796,
+          186
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 136.5,
+        "centerSq": 132.8,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 398,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "hotels-zh-cn": {
+    "route": "/hotels",
+    "line": "拉普兰近期空房",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-igloo-saariselka.webp",
+        "bytes": 200377,
+        "sha256": "5747819e288090275e8acc66d1af1b401d130fa41ff8194bc39153db7738b85b",
+        "heroSha": "ec0e22e2c7127a9e",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17103,
+        "inkBox": [
+          413,
+          41,
+          785,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 137.4,
+        "centerSq": 134.5,
+        "photoRegion": 77.5,
+        "photoRegionRef": 77.5,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 378,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi": {
+    "route": "/levi",
+    "line": "Last Minute Levi Deals",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 83749,
+        "sha256": "41ccf166c4f4f2939002cb5ec61bb34430290c1aae6d83034eb9bca62f1d4dbd",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18334,
+        "inkBox": [
+          320,
+          44,
+          882,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 121.7,
+        "centerSq": 117.8,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 567,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 83749,
+        "sha256": "41ccf166c4f4f2939002cb5ec61bb34430290c1aae6d83034eb9bca62f1d4dbd",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18334,
+        "inkBox": [
+          320,
+          44,
+          882,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 121.7,
+        "centerSq": 117.8,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 567,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "levi-de": {
+    "route": "/levi",
+    "line": "Levi Last Minute",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 80057,
+        "sha256": "1e651afceb4f55cc9f17f518083a50f2f37d28e4cb7af0de854ad8503acda0d9",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15235,
+        "inkBox": [
+          397,
+          44,
+          805,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 122.4,
+        "centerSq": 119.2,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 412,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-es": {
+    "route": "/levi",
+    "line": "Ofertas de última hora en Levi",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 86506,
+        "sha256": "9fe0d2de5e5473eb3639f9081d0dc43f739c83599f2e323a2c43271337ab84bf",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19274,
+        "inkBox": [
+          403,
+          21,
+          798,
+          176
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 121.5,
+        "centerSq": 117.4,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 396,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-fi": {
+    "route": "/levi",
+    "line": "Levin hotelli- ja majoitustarjoukset",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 90203,
+        "sha256": "3118485d88ba60994df6f8d5f049ccfcf843e02861883746a8cd15db7f11a59a",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21884,
+        "inkBox": [
+          383,
+          21,
+          819,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 120.9,
+        "centerSq": 116.2,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 439,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 90203,
+        "sha256": "3118485d88ba60994df6f8d5f049ccfcf843e02861883746a8cd15db7f11a59a",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21884,
+        "inkBox": [
+          383,
+          21,
+          819,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 120.9,
+        "centerSq": 116.2,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 439,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "levi-fr": {
+    "route": "/levi",
+    "line": "Levi last minute",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 79439,
+        "sha256": "69bc8400ceb912f24e7a8b64b3a1d46717e8bcc9962ee705f526bcc95fc08aa1",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14726,
+        "inkBox": [
+          405,
+          44,
+          797,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 122.6,
+        "centerSq": 119.5,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 396,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-it": {
+    "route": "/levi",
+    "line": "Offerte Levi last minute",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 84444,
+        "sha256": "9bcc9c167c2bc3b47bcb0c3ef2ef2b3c83e107497935e6bc45c2c4fadeaaacf8",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18549,
+        "inkBox": [
+          307,
+          44,
+          893,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 121.6,
+        "centerSq": 117.7,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 588,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-ja": {
+    "route": "/levi",
+    "line": "レヴィの直前割引",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 82864,
+        "sha256": "fc99f2f6a2480b920080afa9d06ca13024a542763d7c0e1e8564e64f307a7fae",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16176,
+        "inkBox": [
+          394,
+          41,
+          808,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 122.2,
+        "centerSq": 118.8,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 432,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-ko": {
+    "route": "/levi",
+    "line": "레비 막판 특가",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 78917,
+        "sha256": "79e25b4f552c97f8e4d0d155dfe1b523c1d56e29b451ec87328b08f8cf60a6e9",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14121,
+        "inkBox": [
+          422,
+          41,
+          777,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.71,
+        "whiteMed": 11.81,
+        "mean": 122.7,
+        "centerSq": 119.8,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 321,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-nl": {
+    "route": "/levi",
+    "line": "Last minute Levi",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 79758,
+        "sha256": "02072796650c6f9b3554c54252eb99ba67e37cd38ddd15806c3725737959850b",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14844,
+        "inkBox": [
+          398,
+          44,
+          804,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 122.5,
+        "centerSq": 119.4,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 410,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-pt-br": {
+    "route": "/levi",
+    "line": "Ofertas de última hora em Levi",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 86746,
+        "sha256": "9bc587242f50b3419abaf1f24a930f22145f08c384b93df9511a35d986dc5918",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19545,
+        "inkBox": [
+          403,
+          21,
+          798,
+          176
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 121.4,
+        "centerSq": 117.3,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 396,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-sv": {
+    "route": "/levi",
+    "line": "Sista minuten-erbjudanden i Levi",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 88437,
+        "sha256": "4cca5a9d7f7c8005eeae71ea9cf17407052fa032297ac909948cc6e2ed11b32b",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20935,
+        "inkBox": [
+          390,
+          21,
+          810,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 121.1,
+        "centerSq": 116.6,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 423,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "levi-zh-cn": {
+    "route": "/levi",
+    "line": "莱维尾单特价",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-levi-ski.webp",
+        "bytes": 82668,
+        "sha256": "9ed5afd57b6d2a57a86b16a6c28ba5e4d26ad4002911b4f547bfa6d0a6e9d117",
+        "heroSha": "50a3b3099fc3cbad",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16294,
+        "inkBox": [
+          422,
+          41,
+          777,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 122.2,
+        "centerSq": 118.8,
+        "photoRegion": 52.1,
+        "photoRegionRef": 52.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 324,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages": {
+    "route": "/packages",
+    "line": "Lapland package deals",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 190114,
+        "sha256": "6c0d283121039b5f4c427bb089b0ff4dc9eaa5ba33bae9f15d7c58de22c76881",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19064,
+        "inkBox": [
+          311,
+          44,
+          891,
+          161
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 160.6,
+        "centerSq": 140.7,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 584,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 190114,
+        "sha256": "6c0d283121039b5f4c427bb089b0ff4dc9eaa5ba33bae9f15d7c58de22c76881",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19064,
+        "inkBox": [
+          311,
+          44,
+          891,
+          161
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 160.6,
+        "centerSq": 140.7,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 584,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "packages-de": {
+    "route": "/packages",
+    "line": "Lappland-Reisebausteine",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 191285,
+        "sha256": "b3eb194a69ea63c8965b45ac117c410900c8152718d85c3d78f1d041aacf71a0",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18617,
+        "inkBox": [
+          305,
+          47,
+          896,
+          158
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 160.8,
+        "centerSq": 141,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 595,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-es": {
+    "route": "/packages",
+    "line": "Paquetes en Laponia",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 187763,
+        "sha256": "95dad0a27608752862672512186d88fdee3f51c3d9d9a01b2a91591d1b110b41",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17394,
+        "inkBox": [
+          339,
+          44,
+          863,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161,
+        "centerSq": 141.5,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 528,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-fi": {
+    "route": "/packages",
+    "line": "Lapin matkapaketit",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 187848,
+        "sha256": "79d1d440e4bef1382fa8e8a2ad720693cc1913154e6069f57151df95bf018182",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17306,
+        "inkBox": [
+          357,
+          44,
+          845,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161.1,
+        "centerSq": 141.6,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 492,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 187848,
+        "sha256": "79d1d440e4bef1382fa8e8a2ad720693cc1913154e6069f57151df95bf018182",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17306,
+        "inkBox": [
+          357,
+          44,
+          845,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161.1,
+        "centerSq": 141.6,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 492,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "packages-fr": {
+    "route": "/packages",
+    "line": "Offres de forfaits en Laponie",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 191380,
+        "sha256": "b0ae35dc4ea1b6c93a3ec1df2b437645911a232f52cca809d15e5158e027f8df",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19009,
+        "inkBox": [
+          407,
+          21,
+          793,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 160.7,
+        "centerSq": 140.8,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 389,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-it": {
+    "route": "/packages",
+    "line": "Offerte di pacchetti per la Lapponia",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 195754,
+        "sha256": "33c38037e6896d11d9380aabd7605dc24d169d9658faafc7350dff15b3c8632f",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 22099,
+        "inkBox": [
+          378,
+          21,
+          822,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 159.9,
+        "centerSq": 139.4,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 446,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-ja": {
+    "route": "/packages",
+    "line": "ラップランドのパッケージ",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 188193,
+        "sha256": "7531cf6a1de24a8268c72c8746753e9e7a3ae429bc775cdbf513e15b932ac64c",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 14430,
+        "inkBox": [
+          313,
+          44,
+          891,
+          153
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.71,
+        "whiteMed": 11.79,
+        "mean": 161.8,
+        "centerSq": 143,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 587,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-ko": {
+    "route": "/packages",
+    "line": "라플란드 패키지 특가",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 188906,
+        "sha256": "f12acc606ff6aadf7260e6b0e896e83d428455c3b5aea7083c61f86eb0e35c7c",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17177,
+        "inkBox": [
+          369,
+          41,
+          833,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161.1,
+        "centerSq": 141.6,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 470,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-nl": {
+    "route": "/packages",
+    "line": "Lapland-pakketten",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 187409,
+        "sha256": "23abbe01c46a7d7ff2cb701f6baff36ff97280354bf5553a4f111b4b404ad5d9",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17079,
+        "inkBox": [
+          359,
+          44,
+          842,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161.1,
+        "centerSq": 141.7,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 489,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-pt-br": {
+    "route": "/packages",
+    "line": "Pacotes na Lapônia",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 187549,
+        "sha256": "654c26c379ca385e0411a8fff476a657635792e355f0402a68f3ec50e60f4f91",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16790,
+        "inkBox": [
+          356,
+          44,
+          846,
+          160
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161.2,
+        "centerSq": 141.8,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 494,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-sv": {
+    "route": "/packages",
+    "line": "Paketerbjudanden i Lappland",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 192146,
+        "sha256": "d76dc9563fe1de3d08d4961af991e44a41878906cc976c2152d262e393f8010d",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20207,
+        "inkBox": [
+          388,
+          21,
+          813,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 160.4,
+        "centerSq": 140.2,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 430,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "packages-zh-cn": {
+    "route": "/packages",
+    "line": "拉普兰套餐优惠",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-day-trips.webp",
+        "bytes": 190526,
+        "sha256": "a39633aa7fb26bca74cbadb7c4a56a45bc40a18e2e71b5218ba05542d46278a2",
+        "heroSha": "0260172ffab52fbe",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17531,
+        "inkBox": [
+          413,
+          41,
+          786,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 161,
+        "centerSq": 141.5,
+        "photoRegion": 116.3,
+        "photoRegionRef": 116.3,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 378,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka": {
+    "route": "/ruka",
+    "line": "Last Minute Ruka Deals",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 191143,
+        "sha256": "c265a9f75f2882c5d0cf884dfedd9b7e3e698adcdc0570fe7f248b4852fe5c80",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19241,
+        "inkBox": [
+          306,
+          44,
+          896,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 179.9,
+        "centerSq": 178.2,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 594,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 191143,
+        "sha256": "c265a9f75f2882c5d0cf884dfedd9b7e3e698adcdc0570fe7f248b4852fe5c80",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19241,
+        "inkBox": [
+          306,
+          44,
+          896,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 179.9,
+        "centerSq": 178.2,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 594,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "ruka-de": {
+    "route": "/ruka",
+    "line": "Ruka Last Minute",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 187274,
+        "sha256": "0f55d66a174014f72a11e6943c3a58887e287f19b8a4f82aa71256fdf2327a81",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 16077,
+        "inkBox": [
+          384,
+          44,
+          818,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 180.7,
+        "centerSq": 179.7,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 439,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-es": {
+    "route": "/ruka",
+    "line": "Ofertas de última hora en Ruka",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 193769,
+        "sha256": "3b26db863748edf158a81093aa345b25c434d9bcac3f8ff867392d2796f58836",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 19992,
+        "inkBox": [
+          403,
+          21,
+          798,
+          176
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 179.7,
+        "centerSq": 177.9,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 396,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-fi": {
+    "route": "/ruka",
+    "line": "Rukan majoitustarjoukset ja äkkilähdöt",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 203550,
+        "sha256": "fe339f31c245e3083aa7f7a46d61ffb033986a8a30070b93c40dad829b5b15b7",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24757,
+        "inkBox": [
+          311,
+          22,
+          892,
+          184
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 178.7,
+        "centerSq": 176,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 48,
+          "tagW": 584,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 203550,
+        "sha256": "fe339f31c245e3083aa7f7a46d61ffb033986a8a30070b93c40dad829b5b15b7",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24757,
+        "inkBox": [
+          311,
+          22,
+          892,
+          184
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 178.7,
+        "centerSq": 176,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 48,
+          "tagW": 584,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "ruka-fr": {
+    "route": "/ruka",
+    "line": "Ruka last minute",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 186962,
+        "sha256": "6bb098cc4189e840de12bc58a6c184db232006ac7a346c7afd9a008b9ec35dee",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15571,
+        "inkBox": [
+          392,
+          44,
+          810,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 180.8,
+        "centerSq": 179.9,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 423,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-it": {
+    "route": "/ruka",
+    "line": "Offerte Ruka last minute",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 191279,
+        "sha256": "9ab23df1751eebc2924499a6e4770048b3b80dd620da6eb8f4982b7dc00354c5",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18431,
+        "inkBox": [
+          305,
+          45,
+          895,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 180.1,
+        "centerSq": 178.6,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 52,
+          "tagW": 592,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-ja": {
+    "route": "/ruka",
+    "line": "ルカの直前割引",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 189176,
+        "sha256": "a5232e27e3b3214445949398cf6a28ae5c8e32bf23ab8d6190465fb2c65196a8",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15934,
+        "inkBox": [
+          414,
+          41,
+          780,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 180.7,
+        "centerSq": 179.7,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 376,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-ko": {
+    "route": "/ruka",
+    "line": "루카 막판 특가",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 185831,
+        "sha256": "86bc268b932933aee9f9b6cac9d930e099899812d818b55a315cbba9953567fe",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 13816,
+        "inkBox": [
+          422,
+          41,
+          777,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.77,
+        "whiteMed": 11.81,
+        "mean": 181.2,
+        "centerSq": 180.7,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 321,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-nl": {
+    "route": "/ruka",
+    "line": "Last minute Ruka",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 186892,
+        "sha256": "b5efd3ba1d81517c29ead121d04dce4b6d277cf2b38c88a081420f0fe40c30eb",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15637,
+        "inkBox": [
+          385,
+          44,
+          818,
+          151
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 180.8,
+        "centerSq": 179.9,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 437,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-pt-br": {
+    "route": "/ruka",
+    "line": "Ofertas de última hora em Ruka",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 193888,
+        "sha256": "95a202f86d1c136455c750bf31bd8dd974e61a0326bd74a6c0c9e5afc5477552",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20200,
+        "inkBox": [
+          403,
+          21,
+          798,
+          176
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 179.7,
+        "centerSq": 177.8,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 396,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-sv": {
+    "route": "/ruka",
+    "line": "Sista minuten-erbjudanden i Ruka",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 195371,
+        "sha256": "cdf446968b7071a7bc4cc571d01be9dbdc5365d1cdad199de361bc91165b6fa3",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21667,
+        "inkBox": [
+          378,
+          21,
+          823,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 179.3,
+        "centerSq": 177.1,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 447,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "ruka-zh-cn": {
+    "route": "/ruka",
+    "line": "鲁卡尾单特价",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-ruka-hotels.webp",
+        "bytes": 187854,
+        "sha256": "fbc935a10db5d105c13d1b3f2a5af1d0507c89dad46e0e3f02d3d5780ace1470",
+        "heroSha": "b4e74c4f7ef93d56",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 15547,
+        "inkBox": [
+          422,
+          41,
+          777,
+          155
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 180.8,
+        "centerSq": 179.9,
+        "photoRegion": 148.1,
+        "photoRegionRef": 148.1,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 324,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer": {
+    "route": "/summer",
+    "line": "Summer in Lapland, stays and hiking",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 175690,
+        "sha256": "d3a39bf4eb0cf36beba205e5ee4736824b7e4f345fb21bb3efc570e1a166260b",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 22488,
+        "inkBox": [
+          371,
+          21,
+          828,
+          186
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 172.4,
+        "centerSq": 163.7,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 459,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 175690,
+        "sha256": "d3a39bf4eb0cf36beba205e5ee4736824b7e4f345fb21bb3efc570e1a166260b",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 22488,
+        "inkBox": [
+          371,
+          21,
+          828,
+          186
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 172.4,
+        "centerSq": 163.7,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 459,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "summer-de": {
+    "route": "/summer",
+    "line": "Lappland im Sommer, Unterkünfte und Wandern",
+    "kieli": "de",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 185216,
+        "sha256": "4647a0f7e72b35021099218220429284477969c692f0a3e3b3692a0f854666c7",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 27087,
+        "inkBox": [
+          308,
+          22,
+          892,
+          176
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 171.4,
+        "centerSq": 161.8,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 48,
+          "tagW": 587,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-es": {
+    "route": "/summer",
+    "line": "Verano en Laponia, alojamiento y senderismo",
+    "kieli": "es",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 179569,
+        "sha256": "ca5daac37bfc6fc7e1bb7e7004d780a8353daf9da3ec1e0c19fc17400b8ed2f1",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 25643,
+        "inkBox": [
+          304,
+          21,
+          896,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 171.7,
+        "centerSq": 162.3,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 594,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-fi": {
+    "route": "/summer",
+    "line": "Lapin kesä, majoitus ja vaellus",
+    "kieli": "fi",
+    "kaudet": {
+      "summer": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 172816,
+        "sha256": "569b0873c86eb2b7a73480ad44ccb84443cd8239f80fc46d2518cb4d093d65be",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20096,
+        "inkBox": [
+          389,
+          21,
+          813,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 173,
+        "centerSq": 164.8,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 427,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      },
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 172816,
+        "sha256": "569b0873c86eb2b7a73480ad44ccb84443cd8239f80fc46d2518cb4d093d65be",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 20096,
+        "inkBox": [
+          389,
+          21,
+          813,
+          185
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 173,
+        "centerSq": 164.8,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 427,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": [],
+        "samaKuinKesa": true
+      }
+    }
+  },
+  "summer-fr": {
+    "route": "/summer",
+    "line": "Été en Laponie, hébergements et randonnée",
+    "kieli": "fr",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 181664,
+        "sha256": "08b914babb8a20351b9598a01a76c03a07c3ec5dcdbb50ac5c0223b9afb34b36",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 22382,
+        "inkBox": [
+          310,
+          26,
+          892,
+          180
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.6,
+        "centerSq": 163.9,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 44,
+          "tagW": 585,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-it": {
+    "route": "/summer",
+    "line": "Estate in Lapponia, alloggi e trekking",
+    "kieli": "it",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 176436,
+        "sha256": "5bb66fce12f657630ba37a1215bda28786c8c965ba645682db628693d5fb1a5c",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 23148,
+        "inkBox": [
+          386,
+          21,
+          816,
+          186
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.81,
+        "mean": 172.3,
+        "centerSq": 163.4,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 434,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-ja": {
+    "route": "/summer",
+    "line": "ラップランドの夏、宿泊とハイキング",
+    "kieli": "ja",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 174380,
+        "sha256": "f413c387d1022436c0055bf23208ecf002684c4324805aa502858ccf9ed99e2e",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 17396,
+        "inkBox": [
+          407,
+          21,
+          777,
+          179
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.69,
+        "whiteMed": 11.81,
+        "mean": 173.8,
+        "centerSq": 166.2,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 44,
+          "tagW": 396,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-ko": {
+    "route": "/summer",
+    "line": "라플란드의 여름, 숙소와 하이킹",
+    "kieli": "ko",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 173537,
+        "sha256": "f50225a4a75bed8879ca351f3d1212a2035509518b71bc1087f447005465fa3f",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 18202,
+        "inkBox": [
+          307,
+          46,
+          891,
+          156
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.25,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 173.5,
+        "centerSq": 165.8,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 46,
+          "tagW": 593,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-nl": {
+    "route": "/summer",
+    "line": "Zomer in Lapland, overnachten en wandelen",
+    "kieli": "nl",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 182304,
+        "sha256": "3006dc395a03fafa4b7f67e6457f587c68e09025f72c929c6409c5af5ff3dd42",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24748,
+        "inkBox": [
+          308,
+          22,
+          891,
+          176
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 172,
+        "centerSq": 162.9,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 48,
+          "tagW": 586,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-pt-br": {
+    "route": "/summer",
+    "line": "Verão na Lapônia, hospedagem e trilhas",
+    "kieli": "pt-BR",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 177773,
+        "sha256": "34b0dc6a5edb14329648e75d6366d6a95770727233df165f0b0e090b8c0573ff",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 23953,
+        "inkBox": [
+          355,
+          21,
+          847,
+          186
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 172.1,
+        "centerSq": 163.1,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 496,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-sv": {
+    "route": "/summer",
+    "line": "Sommar i Lappland, boende och vandring",
+    "kieli": "sv",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 177724,
+        "sha256": "acbbb72abea0948a09877abb8a77f7a7df08a6a40f8ba4f027245675a6ebd14a",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 24454,
+        "inkBox": [
+          360,
+          21,
+          842,
+          186
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.27,
+        "accentMed": 3.28,
+        "whiteP10": 11.67,
+        "whiteMed": 11.79,
+        "mean": 172,
+        "centerSq": 162.8,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 49,
+          "tagW": 485,
+          "riveja": 2,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
+      }
+    }
+  },
+  "summer-zh-cn": {
+    "route": "/summer",
+    "line": "拉普兰夏季，住宿与徒步",
+    "kieli": "zh-CN",
+    "kaudet": {
+      "winter": {
+        "hero": "/images/offer-summer-midnight-sun.webp",
+        "bytes": 175151,
+        "sha256": "3cbef875595f7f2bf3bf354b91b33179ab465061592485e4ec409cde23a6ebbd",
+        "heroSha": "7a576c0c1d5610aa",
+        "vari": "vaalea",
+        "photoPct": 60.8,
+        "ink": 21229,
+        "inkBox": [
+          305,
+          41,
+          894,
+          158
+        ],
+        "sanamerkki": "virallinen",
+        "safe": true,
+        "palkki": "yla",
+        "xVapaa": true,
+        "accentP10": 3.25,
+        "accentMed": 3.27,
+        "whiteP10": 11.69,
+        "whiteMed": 11.79,
+        "mean": 172.7,
+        "centerSq": 164.2,
+        "photoRegion": 137.4,
+        "photoRegionRef": 137.4,
+        "overlayPixels": 0,
+        "maxDiff": 0,
+        "fit": {
+          "logoH": 44,
+          "ts": 54,
+          "tagW": 594,
+          "riveja": 1,
+          "fits": true
+        },
+        "contrastOk": true,
+        "zeroOverlay": true,
+        "errors": []
       }
     }
   }
